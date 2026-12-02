@@ -704,3 +704,32 @@ for all nine conditions and retail's application-only turn. Independent review
 confirms every emitted bound covers the actual Phoenix span timestamps. The
 existing import receipt hash is unchanged. Production-page verification follows
 publication; no Phoenix restart or import is needed.
+
+### Published Phoenix link verification
+
+Implementation [`96ea00cc18646d972354b78a4e0ae5865be9d024`](https://github.com/syseeker/persona-simulation-lab/commit/96ea00cc18646d972354b78a4e0ae5865be9d024)
+is pushed to `origin/dev`. Only the owned guide on port 5193 was refreshed, with
+dotenv disabled and no inference credentials. Actual Chromium checks verified
+**eight rendered guide anchors**, **nine emitted condition project targets** and
+**ten native trace detail views**. The managed condition's URL is checked through
+the read-only execution API; this follow-up adds no managed lesson UI. Retail
+Turn 2 still shows zero displayed scopes and links to the full baseline range.
+Project tables expose exactly their expected trace IDs. Phoenix's bare trace
+routes retain their existing table behavior; selecting the matching visible row
+opens its detail panel. This is recorded separately from direct-panel navigation.
+
+The all-projects URL with fixed 22–23 November UTC bounds displays all ten trace
+groups after a prior Last 7 Days selection. Browser checks produced zero page
+errors or blocked requests. Read-only snapshots match all **94 span IDs, mapped
+parents, native nanosecond attributes and displayed timestamps** to the retained
+import. The receipt remains byte-identical and Phoenix retains owned PID 164577;
+no restart, import, session fabrication or model/deployment execution occurred.
+
+Receipts are under `.private/review/2026-12-02-phoenix-range/`, including
+`browser-verification.json`, `response-scope-verification.json` and the API
+snapshots. All 1,043 unrelated tracked files and 389 native files matched their
+baseline hashes before publication. The seven staged files passed the scope and
+credential scan. The complete 65,838-byte pre-W7 audit prefix retains SHA-256
+`aa41c8c43ad32446f4c385a1c28d3d7529fcd53620fa1aba2ec88941d6fb59e3`.
+The documentation-only completion commit records these checks; `main` remains
+`b49cd85b506848e2d3ac64372387b7c9408adb33`.

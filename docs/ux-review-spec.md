@@ -559,7 +559,7 @@ preserves error responses, retries, scope and the production-page receipts.
 
 ## Historical Phoenix visibility · 2 December 2026
 
-**UX-20261202-P01 — Implementing:** screenshot
+**UX-20261202-P01 — Verified:** screenshot
 `codex-clipboard-9eab5417-c130-4b22-9533-d716e8ec8ae3.png` shows the Phoenix
 project page with Last 7 Days selected and zero counters. Verify the retained
 data before changing anything. Read-only inspection confirms all 94 spans and
@@ -568,3 +568,10 @@ Carry an absolute historical range in the guide's project/trace links so the
 records stay visible over time. Preserve original timestamps, unknown ends,
 session-ID absence, import receipts and database contents. Verify both the
 project list and actual condition trace views without reimport or inference.
+
+Implementation `96ea00c` is published to `dev`. All eight rendered guide anchors
+carry the correct fixed range; the nine emitted condition project URLs show the
+expected trace IDs, and all ten trace details open from their visible rows. The
+fixed project-list window shows all ten groups. All 94 retained IDs, parents and
+timestamps match the import, with no page errors, reimport or Phoenix restart.
+The date issue is resolved; zero sessions remains an accurate absent-ID result.

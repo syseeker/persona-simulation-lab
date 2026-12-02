@@ -699,3 +699,19 @@ fixed 22–23 November UTC range. Sessions remain zero because session IDs were
 not recorded. The empty default project is separate from the nine lab projects.
 No missing data, timestamp rewrite or reimport is required. Baseline `4931bcb`
 and this complete preceding audit prefix are saved before the scoped link fix.
+
+Implementation `96ea00cc18646d972354b78a4e0ae5865be9d024` is published to
+`origin/dev`; only the owned guide was refreshed. All eight rendered Phoenix
+anchors, nine API condition project targets and ten trace detail views passed
+actual browser inspection. The fixed project-list range shows all ten groups.
+Selecting a visible native row opens its trace detail; bare trace routes retain
+their prior table behavior. All 94 span identities, mapped parents and timestamps
+match the retained import. Phoenix's process and import receipt remain unchanged,
+with zero page errors, imports or inference during inspection.
+
+Focused tests and independent response checks passed. All 1,043 unrelated tracked
+files and 389 native files retained their hashes; the seven-file staged-content
+scan found no credential exposure. This entire pre-round 65,838-byte audit prefix
+retains SHA-256 `aa41c8c43ad32446f4c385a1c28d3d7529fcd53620fa1aba2ec88941d6fb59e3`.
+The documentation-only completion records actual production verification while
+leaving `main`, immutable packs and the original session-ID absence unchanged.

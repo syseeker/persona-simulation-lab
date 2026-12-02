@@ -2,7 +2,7 @@
 
 ## Authority and current state
 
-**2 December 2026 — W7, Verified; production-page check pending:** the user
+**2 December 2026 — W7, Complete for developer review:** the user
 reported zero traces on Phoenix's project page. Read-only API and browser checks
 confirm all 94 spans / ten trace groups / nine projects are present, with original
 22 November timestamps excluded by the selected Last 7 Days filter. Preserve
@@ -10,7 +10,13 @@ those timestamps and the existing import. Carry fixed historical bounds in the
 guide's condition links and document the project-list range. Sessions remain
 zero because the records contain no session IDs. Baseline `4931bcb` is saved under
 `.private/history/2026-12-02-phoenix-range/`. Change only links, focused checks and
-supporting documentation; no restart, reimport, inference or fabricated sessions.
+supporting documentation; no Phoenix restart, reimport, inference or fabricated sessions.
+Implementation `96ea00c` is published to `dev`; only the owned guide was refreshed.
+All eight rendered guide anchors, nine condition project views and ten trace
+detail views passed actual browser inspection. The fixed project-list range
+shows all ten trace groups, and all 94 imported span identities/times remain
+unchanged. Phoenix itself was not restarted. The commit containing this entry
+records the documentation-only completion.
 
 **2 December 2026 — W6, Complete for developer review:** audited every current guide navigation
 link, including lesson, component, operation, condition and Metadata targets.
@@ -94,7 +100,7 @@ Before a round, read this plan and the relevant specification, preserve a recove
 | A1 | Correct audit findings 1, 2, 3 and 6 | Complete | Read-only audit of `a4a5f73` | [Implementation 4881f79](https://github.com/syseeker/persona-simulation-lab/commit/4881f79166c5b751ecb5200c82391c53a1cc41cb) is pushed to `dev`; [original and full updated reports](docs/audits/2026-11-22-integration-audit.md) include the publication receipt. Findings 4/5/A9 and user acceptance remain open. |
 | W5 | Integration Map spacing, flow and labels | Complete for developer review | W4 baseline `c01883f` | [Implementation ce0c10c](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7); [verification](docs/verification.md#integration-map-readability--2-december-2026). All 60 map states and the refreshed production page passed; `main` unchanged. |
 | W6 | Guide link reliability and full navigation audit | Complete for developer review | W5 baseline `5cb56c4` | [Implementation bc903ab](https://github.com/syseeker/persona-simulation-lab/commit/bc903ab48e916a765747bf8723150675fbc6b2c8); [verification](docs/verification.md#guide-link-audit--2-december-2026). All 438 rendered targets and 230 internal Metadata actions verified; 35 persistent viewer failures mitigated. |
-| W7 | Keep historical Phoenix traces visible | Verified; production check pending | W6 baseline `4931bcb` | All 94 spans / ten trace groups confirmed; condition links carry recorded absolute bounds. Focused regressions and independent response-scope checks passed. |
+| W7 | Keep historical Phoenix traces visible | Complete for developer review | W6 baseline `4931bcb` | [Implementation 96ea00c](https://github.com/syseeker/persona-simulation-lab/commit/96ea00cc18646d972354b78a4e0ae5865be9d024); [verification](docs/verification.md#historical-phoenix-date-filter--2-december-2026). Nine project views, ten trace details and all 94 retained spans verified. |
 
 ### A1 — Scoped audit corrections
 
@@ -381,7 +387,16 @@ changes documentation only. Developer acceptance remains open.
   Phoenix project page; distinguish absent session IDs from missing traces.
 - [x] Add fixed recorded bounds to existing condition/project/trace links,
   including managed and application-only-turn inspection.
-- [ ] Verify focused regressions and actual condition links without import,
+- [x] Verify focused regressions and actual condition links without import,
   database writes, inference or Phoenix restart.
-- [ ] Recheck protection hashes and staged content; publish to `dev`, retain
+- [x] Recheck protection hashes and staged content; publish to `dev`, retain
   `main`, and refresh only the owned guide as needed.
+
+W7 publication: `96ea00cc18646d972354b78a4e0ae5865be9d024` is pushed to
+`origin/dev`. The owned port-5193 guide now emits recorded fixed dates. Browser
+checks passed all eight rendered anchors, nine project targets, ten trace detail
+views and the all-projects page with ten visible trace groups. Phoenix remains
+the same owned process, with all 94 original records and the import receipt
+unchanged. Code tests, independent response comparison and the seven-file
+publication scan passed. The subsequent documentation-only completion preserves
+`main` and records the production results; it does not assert user acceptance.
