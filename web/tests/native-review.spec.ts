@@ -87,7 +87,12 @@ for (const scenario of scenarios) test(`${scenario}: verify the promoted origina
     await expect(facts).toContainText('There is no Fabric invocation or new course lookup');
     await page.getByRole('button', {name: 'Turn 3', exact: true}).click();
   }
-  await expect(facts.getByText("This turn's Fabric result", {exact: true})).toHaveCount(1);
+  if (scenario === 'dreamjob') {
+    await expect(facts.getByTestId('original-advisor-reply')).toContainText('ORIGINAL SAVED ADVISOR REPLY');
+    await expect(facts.getByTestId('historical-delivered-reply')).not.toHaveAttribute('open');
+  } else {
+    await expect(facts.getByText("This turn's Fabric result", {exact: true})).toHaveCount(1);
+  }
   await page.getByRole('button', {name: 'Explain NeMo Fabric: Build the typed FabricConfig', exact: true}).click();
   const config = page.getByTestId('journey-panel').getByRole('link', {name: 'its effective settings ↗', exact: true});
   await expect(config).toHaveAttribute('href', new RegExp(`/recordings/captures/${scenario}/${runId}/`));

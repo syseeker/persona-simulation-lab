@@ -92,9 +92,10 @@ test('routing and historical trace readers expose measured work without starting
   await page.goto('/');await page.getByLabel('Scenario',{exact:true}).selectOption('dreamjob');await stage(page,7);
   await page.getByRole('button',{name:'Detailed',exact:true}).click();
   const selector=page.getByLabel('Routing comparison condition',{exact:true});
-  await expect(selector.locator('option')).toHaveCount(5);
-  await expect(selector).toContainText('MiniMax fixed');await expect(selector).toContainText('Automatic choice: MiniMax or Mistral');
-  await expect(page.getByTestId('scenario-facts')).toContainText('24 of 24 criterion rows');
+  await expect(selector.locator('option')).toHaveCount(3);
+  await expect(selector).toContainText('MiniMax fixed');await expect(selector).toContainText('Mistral fixed');await expect(selector).toContainText('Automatic: MiniMax or Mistral');
+  await expect(page.getByTestId('original-evaluation-summary')).toContainText('11 of 11');
+  await expect(page.getByTestId('scenario-facts')).not.toContainText('24 of 24');
   await expect(page.getByTestId('scenario-facts')).toContainText('4 admitted');
   await expect(page.locator('[data-component="routing"]')).toHaveAttribute('data-active','false');
   await expect(page.locator('.integration-edge[data-id="litellm-routing-request"]')).toHaveCount(1);

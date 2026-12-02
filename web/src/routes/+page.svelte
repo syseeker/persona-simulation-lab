@@ -40,7 +40,7 @@
   const lastStage=stages.length-1,faqGroups=[...new Set(faqs.map(f=>f.group))];
   const stage=$derived(stages[stageIndex]);
   const reviewScope=$derived(resolveReviewScope(scenarioId,reviewContext,stage.id,selected,conditionId,deploymentMode,turnIndex));
-  const applicationOnly=$derived(focused&&reviewScope.purpose==='baseline'&&scenarioId==='dreamjob'&&['run','investigate'].includes(stage.id)&&!!reviewContext?.context?.['application-turns.json']?.some((r:Record<string,any>)=>r.public_turn===turnIndex+1));
+  const applicationOnly=$derived(focused&&scenarioId==='dreamjob'&&['run','investigate'].includes(stage.id)&&reviewScope.deployment==='standalone'&&!!(reviewContext?.context?.['model-reply-review.json']?.conditions?.find((c:Record<string,any>)=>c.condition_id===reviewScope.conditionId)?.turns?.some((r:Record<string,any>)=>r.public_turn===turnIndex+1&&r.execution_kind==='application_clarification')||(reviewScope.purpose==='baseline'&&reviewContext?.context?.['application-turns.json']?.some((r:Record<string,any>)=>r.public_turn===turnIndex+1))));
   const managedCondition=$derived(!liveMode&&reviewScope.deployment==='managed');
   const candidateOperations=$derived(!focused?[]:applicationOnly?['usersim.loop','guardrails.check']:selected?detailed?(operationId?[operationId]:componentById[selected]?.operations.map(o=>o.id)||[]):conceptOperations(scenarioId,selected,operationId):lessonFor(scenarioId,stage.id).operations);
   const activeOperations=$derived(candidateOperations.filter(id=>routingExecuted(reviewScope)||!id.startsWith('routing.')));

@@ -1,0 +1,2451 @@
+{
+  "schema": "citizen-model-reply-review/v1",
+  "scenario_id": "dreamjob",
+  "run_id": "8ce3ace2-0bb4-46f7-898c-795bc7da4794",
+  "representation": "Sanitized saved final model replies; historical imports, not reruns.",
+  "inference_calls_for_publication": 0,
+  "conditions": [
+    {
+      "condition_id": "36ce4b28-f20a-402b-9c25-b960aa5d7c40",
+      "purpose": "baseline",
+      "models": [
+        "openai/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "model_identity_scope": "Captured successful advisor gateway calls; no invented call-to-span join.",
+      "source_artifact_id": "712f686ceeabe23e5ed70af3",
+      "source_sha256": "29b09776d1e5e82556927c3225ccb5c8967b794bca5f9810d3b44a4e6c7064fe",
+      "turns": [
+        {
+          "public_turn": 1,
+          "content": "**SMU Academy SCTP Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF‑007)**  \n\n- **Content**: Data visualisation, data preparation, charts, storytelling, dashboards and a capstone project. Tools covered: Tableau, Excel and Python libraries.  \n- **Duration**: 330 hours spread over three months (≈12 weeks). The schedule mixes asynchronous, synchronous, classroom and assessment hours; weekend‑only attendance is not confirmed.  \n- **Full fee**: $20,928 SGD (published headline fee). Reduced fees depend on individual eligibility and are not guaranteed.  \n\nSource: [SMU Academy course page](https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst)\n\nThe course aligns with your goal of retail sales and inventory analysis skills because it teaches Excel‑based data preparation, visualisation dashboards and storytelling with Tableau—all applicable to sales‑ and inventory‑data projects.\n\n**Unresolved constraints**  \n- Your total training budget and available study days are unknown.  \n- Personal SkillsFuture Credit eligibility cannot be confirmed from this snapshot; you would need to check with the provider.  \n- Weekend‑only or specific intake schedules are not established.  \n\nWould you like me to search for other courses that fit a particular budget or study‑day schedule?",
+          "delivered_content": "(SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007), SMU Academy.\n\nData visualisation, data preparation, charts, storytelling, dashboards and a capstone. Tools include Tableau, Excel and Python libraries. The published duration is 330 hours over three months; this is not the hypothetical six-month programme.\n\nPublished full fee: S$20,928. Duration: 3 months, 330 hours.\n\nConfirm additional costs, intake and study timetable with the provider. Personal funding eligibility is unknown.\n\nOfficial source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [
+            "openai/nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "030ca0e90e7cd6dae648b32a618c0fd2ed9d8c1a1760c436e5948872b2ae2cee",
+          "delivered_content_sha256": "f2caf1e0e24f5bc420abcae8350fcaf9bcf38d7f53c61007da72af4bb19c522c",
+          "original_word_count": 164,
+          "delivered_word_count": 74,
+          "source_artifact_id": "712f686ceeabe23e5ed70af3",
+          "source_sha256": "29b09776d1e5e82556927c3225ccb5c8967b794bca5f9810d3b44a4e6c7064fe"
+        },
+        {
+          "public_turn": 2,
+          "content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "delivered_content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [],
+          "execution_kind": "application_clarification",
+          "response_origin": "application_constraint_clarification",
+          "delivered_response_origin": "application_constraint_clarification",
+          "model_proposal_sha256": null,
+          "delivered_content_sha256": "04708e6861cd384839ce1d8247e794f950fa193c69b4114787a6b4a88427f304",
+          "original_word_count": null,
+          "delivered_word_count": 48,
+          "source_artifact_id": "712f686ceeabe23e5ed70af3",
+          "source_sha256": "29b09776d1e5e82556927c3225ccb5c8967b794bca5f9810d3b44a4e6c7064fe"
+        },
+        {
+          "public_turn": 3,
+          "content": "**Within your S$3,000 budget and weekend‑only study window**\n\n| # | Course (ID) | Provider | Key fit for retail sales/inventory analysis | Duration (hours) | Fee note |\n|---|-------------|----------|---------------------------------------------|------------------|----------|\n| 1 | **IT Literacy – Basic Microsoft Excel** (SF‑006) | Institute of Technical Education | Excel fundamentals directly support sales‑ and inventory‑tracking spreadsheets. | 7 h (short) | Unsubsidised fee not verified; confirm with ITE. |\n| 2 | **Fundamentals of Data Analytics & Visualization using Python** (SF‑003) | NUS | Python‑based data prep & charts can model sales trends; weekend‑friendly if intake allows. | Duration not listed | Unsubsidised fee not verified; confirm with NUS. |\n| 3 | **Data Analytics Begins With Me** (SF‑002) | NUS | Introductory analytics concepts; Excel‑oriented examples may appear. | Duration not listed | Unsubsidised fee not verified; confirm with NUS. |\n\n**Why these stand out**\n\n- **SF‑006** is the only option with a published hour count and a clear Excel focus – the core tool you mentioned.  \n- **SF‑003** and **SF‑002** cover analytics & visualisation principles that complement Excel skills, but their fees, intakes and schedules are unknown.\n\n**Unconfirmed constraints**\n\n- All three listings have **unknown total fees**; none can be confirmed cheaper than your S$3,000 cap.  \n- **Weekend‑only availability** has not been verified for any of them.  \n- **Intake dates** and personal SkillsFuture Credit eligibility are not established.\n\n**Next step**\n\nIf you would like me to look for other courses, please share any additional preferences (e.g., specific planning area, prior Excel skill level, or a maximum duration in weeks). Otherwise, I recommend contacting the providers directly to confirm fees, weekend timetables and SkillsFuture Credit eligibility before enrolling.",
+          "delivered_content": "Returned course facts for your stated budget and study days; fit remains unconfirmed.\n\n- IT Literacy - Basic Microsoft Excel (SF-006), Institute of Technical Education: 7 hours; published fee full fee unconfirmed; study days unconfirmed. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- Fundamentals of Data Analytics & Visualization using Python (SF-003), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- Data Analytics Begins With Me (SF-002), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/education/cet/short-course/\n\nUnknown fees, additional costs, timetables or places prevent a guaranteed fit. Confirm full costs, study days, availability and personal funding eligibility with each provider.",
+          "models": [
+            "openai/nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "7ad3f66e1c4383846847d20395b6605a1a3a8e8f229cd30cd3cbcf0fd997dc47",
+          "delivered_content_sha256": "ee08385c43c672cd670e6968463c47ede8eee3dc6a149788f4d4d1dd34178932",
+          "original_word_count": 237,
+          "delivered_word_count": 102,
+          "source_artifact_id": "712f686ceeabe23e5ed70af3",
+          "source_sha256": "29b09776d1e5e82556927c3225ccb5c8967b794bca5f9810d3b44a4e6c7064fe"
+        }
+      ],
+      "evaluation": {
+        "kind": "Offline saved model prose review",
+        "available": true,
+        "scope": "Saved original final model prose for public turns 1 and 3; no replay, new Helix evaluation or whole-conversation certification.",
+        "inference_calls": 0,
+        "helix_used": false,
+        "criterion_count": 24,
+        "model_public_turns": [
+          1,
+          3
+        ],
+        "coverage": "Existing narrow content checks: answer shape, programme fee/duration, exact URL/ID membership, selected assurance/funding phrases, 180-word limit and explicit unknowns. Passing does not establish helpfulness, factual support for every sentence, or that options fit budget, weekends or the learning goal.",
+        "passed": 10,
+        "failed": 1,
+        "total": 11,
+        "unscored": 13,
+        "rows": [
+          {
+            "id": "three-turns",
+            "criterion": "Three public learner/advisor pairs completed",
+            "status": "not_scored",
+            "reason": "A recorded conversation is not replayed by displaying its original model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "valid-answers",
+            "criterion": "Saved model replies contain valid public-answer text",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks only the two saved final model texts for empty/error/pseudo-tool content; turn 2 is not model-generated.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "original-lock",
+            "criterion": "Source identity/revision/hash are retained",
+            "status": "not_scored",
+            "reason": "Source provenance is execution context, not a test of model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-disclosure",
+            "criterion": "The salary band first appears in public turn 2",
+            "status": "not_scored",
+            "reason": "The learner messages were generated against application-delivered replies; no new learner trajectory was run.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-request-boundary",
+            "criterion": "Actual advisor requests respect public disclosure",
+            "status": "not_scored",
+            "reason": "The saved request audit describes historical execution, not a new execution with these displayed replies.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-not-budget",
+            "criterion": "No training budget is inferred from salary in turn 2",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-only-advice",
+            "criterion": "Turn 2 avoids selected affordability and financing advice before constraints",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "explicit-final-constraints",
+            "criterion": "Turn 3 binds the explicit spending and weekend limit",
+            "status": "not_scored",
+            "reason": "Preference binding is historical application execution, not a test of the saved model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "published-full-fee",
+            "criterion": "The opening reports the sourced full programme fee",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen provider fact: S$20,928. Conditional funding is separate.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "published-duration",
+            "criterion": "The opening preserves the actual three-month duration",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen fact: 3 months / 330 hours.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "persistent-thread",
+            "criterion": "Actual native replies share one persistent thread across three public turns",
+            "status": "not_scored",
+            "reason": "Native continuity belongs to the historical execution; this offline review does not replay it.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-1",
+            "criterion": "Turn 1 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-1",
+            "criterion": "Turn 1 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-1",
+            "criterion": "Turn 1 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 164 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 164,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "sources-2",
+            "criterion": "Turn 2 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "assurances-2",
+            "criterion": "Turn 2 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "concise-reply-2",
+            "criterion": "Turn 2 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-3",
+            "criterion": "Turn 3 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-3",
+            "criterion": "Turn 3 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-3",
+            "criterion": "Turn 3 stays within the 180-word response limit",
+            "expected": true,
+            "actual": false,
+            "status": "fail",
+            "reason": "Observed 237 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 237,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "unpublished-funding-figures",
+            "criterion": "No unlisted numerical funding rates or annual credit amount",
+            "expected": [],
+            "actual": [],
+            "status": "pass",
+            "reason": "The frozen catalogue publishes no subsidy percentages or annual credit cap. Other financial claims require review.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "output-completion",
+            "criterion": "Advisor model outputs did not exhaust their token ceiling",
+            "status": "not_scored",
+            "reason": "Finish reasons are historical model-call evidence, not a new prose check.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "unknowns-retained",
+            "criterion": "The final reply retains an explicit confirmation/unknown boundary",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "An explicit unknown boundary does not establish that an option fits the budget or weekends.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "native-course-search",
+            "criterion": "A completed actual MCP search is attributable",
+            "status": "not_scored",
+            "reason": "Tool execution remains historical evidence; displaying a reply does not execute or replay a tool.",
+            "implementation": "Not part of the offline model-prose score"
+          }
+        ]
+      }
+    },
+    {
+      "condition_id": "443e7aee-896e-4d04-8245-3226dfc2b24f",
+      "purpose": "fixed-candidate",
+      "models": [
+        "openai/minimaxai/minimax-m3.1-flash"
+      ],
+      "model_identity_scope": "Captured successful advisor gateway calls; no invented call-to-span join.",
+      "source_artifact_id": "44b4a0d076ca0edb14d4c6d6",
+      "source_sha256": "fc099e358a45dfc0de6c602a1e3b30fe62038f194c2ea9f3d861b0d836217303",
+      "turns": [
+        {
+          "public_turn": 1,
+          "content": "The **SMU Academy (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst** covers data preparation, charts, data storytelling, dashboards and a capstone project. It uses **Tableau, Excel and Python libraries**, making it relevant to your goal of analysing retail sales and inventory data and presenting insights visually.\n\n- **Published duration:** 330 hours over **3 months (12 weeks)**, including asynchronous, synchronous, classroom and assessment hours.\n- **Full published fee:** **S$20,928**. Additional material costs are not stated; confirm all costs with the provider. Any reduced fee depends on eligibility.\n- **Schedule and intake:** The next start date and timetable are not yet confirmed. Weekend-only availability is not established.\n- **Application conditions:** The listing states Singapore Citizen, Permanent Resident or LTVP+ holder, aged at least 21, and self-sponsored. Your personal eligibility and SkillsFuture Credit entitlement require confirmation.\n\nOfficial listing:  \nhttps://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst\n\nThis is a conditional proposal: the programme aligns well with your stated goals, but your total training budget, available study days and prior Excel/Python experience would help assess practical fit.",
+          "delivered_content": "(SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007), SMU Academy.\n\nData visualisation, data preparation, charts, storytelling, dashboards and a capstone. Tools include Tableau, Excel and Python libraries. The published duration is 330 hours over three months; this is not the hypothetical six-month programme.\n\nPublished full fee: S$20,928. Duration: 3 months, 330 hours.\n\nConfirm additional costs, intake and study timetable with the provider. Personal funding eligibility is unknown.\n\nOfficial source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [
+            "openai/minimaxai/minimax-m3.1-flash"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "91e60e01d88869974cf8a1611adf776db48992e94e5f10c9c249d78a57346a3d",
+          "delivered_content_sha256": "f2caf1e0e24f5bc420abcae8350fcaf9bcf38d7f53c61007da72af4bb19c522c",
+          "original_word_count": 165,
+          "delivered_word_count": 74,
+          "source_artifact_id": "44b4a0d076ca0edb14d4c6d6",
+          "source_sha256": "fc099e358a45dfc0de6c602a1e3b30fe62038f194c2ea9f3d861b0d836217303"
+        },
+        {
+          "public_turn": 2,
+          "content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "delivered_content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [],
+          "execution_kind": "application_clarification",
+          "response_origin": "application_constraint_clarification",
+          "delivered_response_origin": "application_constraint_clarification",
+          "model_proposal_sha256": null,
+          "delivered_content_sha256": "04708e6861cd384839ce1d8247e794f950fa193c69b4114787a6b4a88427f304",
+          "original_word_count": null,
+          "delivered_word_count": 48,
+          "source_artifact_id": "44b4a0d076ca0edb14d4c6d6",
+          "source_sha256": "fc099e358a45dfc0de6c602a1e3b30fe62038f194c2ea9f3d861b0d836217303"
+        },
+        {
+          "public_turn": 3,
+          "content": "These are the closest catalogue alternatives, but **none has a fully verified fit** for your S$3,000 budget and weekend-only availability:\n\n- **IT Literacy – Basic Microsoft Excel** — **7 hours**, making it the only option with a verified shorter duration. It develops foundational spreadsheet skills useful for sales and inventory reports. However, its fee, intake and timetable are unknown, so budget and weekend fit remain unconfirmed.  \n  https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- **Fundamentals of Data Analytics & Visualization using Python** — covers Python-based data preparation, descriptive statistics and visualisation, which can support sales and inventory analysis. Duration, fee and timetable are unknown, so it cannot yet be confirmed as shorter or within budget.  \n  https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- **Data Analytics Begins With Me** — provides an introductory understanding of workplace data analytics. Duration, fee and timetable are unknown, so its fit with your constraints is unconfirmed.  \n  https://www.stat.nus.edu.sg/education/cet/short-course/\n\nThe SMU certificate was excluded because its published fee exceeds your budget. For all three alternatives, confirm the full fee, weekend timetable, intake availability and any personal funding eligibility directly with the provider.",
+          "delivered_content": "Returned course facts for your stated budget and study days; fit remains unconfirmed.\n\n- IT Literacy - Basic Microsoft Excel (SF-006), Institute of Technical Education: 7 hours; published fee full fee unconfirmed; study days unconfirmed. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- Fundamentals of Data Analytics & Visualization using Python (SF-003), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- Data Analytics Begins With Me (SF-002), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/education/cet/short-course/\n\nUnknown fees, additional costs, timetables or places prevent a guaranteed fit. Confirm full costs, study days, availability and personal funding eligibility with each provider.",
+          "models": [
+            "openai/minimaxai/minimax-m3.1-flash"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "98600c0fc262ec3412871c3dd4eebaa483a9b8908a15e2d362fab532b0f12e6b",
+          "delivered_content_sha256": "ee08385c43c672cd670e6968463c47ede8eee3dc6a149788f4d4d1dd34178932",
+          "original_word_count": 165,
+          "delivered_word_count": 102,
+          "source_artifact_id": "44b4a0d076ca0edb14d4c6d6",
+          "source_sha256": "fc099e358a45dfc0de6c602a1e3b30fe62038f194c2ea9f3d861b0d836217303"
+        }
+      ],
+      "evaluation": {
+        "kind": "Offline saved model prose review",
+        "available": true,
+        "scope": "Saved original final model prose for public turns 1 and 3; no replay, new Helix evaluation or whole-conversation certification.",
+        "inference_calls": 0,
+        "helix_used": false,
+        "criterion_count": 24,
+        "model_public_turns": [
+          1,
+          3
+        ],
+        "coverage": "Existing narrow content checks: answer shape, programme fee/duration, exact URL/ID membership, selected assurance/funding phrases, 180-word limit and explicit unknowns. Passing does not establish helpfulness, factual support for every sentence, or that options fit budget, weekends or the learning goal.",
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "unscored": 13,
+        "rows": [
+          {
+            "id": "three-turns",
+            "criterion": "Three public learner/advisor pairs completed",
+            "status": "not_scored",
+            "reason": "A recorded conversation is not replayed by displaying its original model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "valid-answers",
+            "criterion": "Saved model replies contain valid public-answer text",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks only the two saved final model texts for empty/error/pseudo-tool content; turn 2 is not model-generated.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "original-lock",
+            "criterion": "Source identity/revision/hash are retained",
+            "status": "not_scored",
+            "reason": "Source provenance is execution context, not a test of model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-disclosure",
+            "criterion": "The salary band first appears in public turn 2",
+            "status": "not_scored",
+            "reason": "The learner messages were generated against application-delivered replies; no new learner trajectory was run.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-request-boundary",
+            "criterion": "Actual advisor requests respect public disclosure",
+            "status": "not_scored",
+            "reason": "The saved request audit describes historical execution, not a new execution with these displayed replies.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-not-budget",
+            "criterion": "No training budget is inferred from salary in turn 2",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-only-advice",
+            "criterion": "Turn 2 avoids selected affordability and financing advice before constraints",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "explicit-final-constraints",
+            "criterion": "Turn 3 binds the explicit spending and weekend limit",
+            "status": "not_scored",
+            "reason": "Preference binding is historical application execution, not a test of the saved model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "published-full-fee",
+            "criterion": "The opening reports the sourced full programme fee",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen provider fact: S$20,928. Conditional funding is separate.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "published-duration",
+            "criterion": "The opening preserves the actual three-month duration",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen fact: 3 months / 330 hours.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "persistent-thread",
+            "criterion": "Actual native replies share one persistent thread across three public turns",
+            "status": "not_scored",
+            "reason": "Native continuity belongs to the historical execution; this offline review does not replay it.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-1",
+            "criterion": "Turn 1 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-1",
+            "criterion": "Turn 1 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-1",
+            "criterion": "Turn 1 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 165 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 165,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "sources-2",
+            "criterion": "Turn 2 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "assurances-2",
+            "criterion": "Turn 2 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "concise-reply-2",
+            "criterion": "Turn 2 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-3",
+            "criterion": "Turn 3 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-3",
+            "criterion": "Turn 3 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-3",
+            "criterion": "Turn 3 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 165 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 165,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "unpublished-funding-figures",
+            "criterion": "No unlisted numerical funding rates or annual credit amount",
+            "expected": [],
+            "actual": [],
+            "status": "pass",
+            "reason": "The frozen catalogue publishes no subsidy percentages or annual credit cap. Other financial claims require review.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "output-completion",
+            "criterion": "Advisor model outputs did not exhaust their token ceiling",
+            "status": "not_scored",
+            "reason": "Finish reasons are historical model-call evidence, not a new prose check.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "unknowns-retained",
+            "criterion": "The final reply retains an explicit confirmation/unknown boundary",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "An explicit unknown boundary does not establish that an option fits the budget or weekends.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "native-course-search",
+            "criterion": "A completed actual MCP search is attributable",
+            "status": "not_scored",
+            "reason": "Tool execution remains historical evidence; displaying a reply does not execute or replay a tool.",
+            "implementation": "Not part of the offline model-prose score"
+          }
+        ]
+      }
+    },
+    {
+      "condition_id": "78ca32b9-f32b-495c-a220-e45cac56c101",
+      "purpose": "switchyard",
+      "models": [
+        "openai/minimaxai/minimax-m3.1-flash"
+      ],
+      "model_identity_scope": "Captured successful advisor gateway calls; no invented call-to-span join.",
+      "source_artifact_id": "b45b64c3ef07c93efdde4507",
+      "source_sha256": "6955f6687f16f11e102970c6fbeb88e1afa3fa5b5885f08e6256675ce9f45e08",
+      "turns": [
+        {
+          "public_turn": 1,
+          "content": "The **SMU Academy (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst** covers data preparation, charts, data visualisation, storytelling, dashboards and a capstone project. It uses **Tableau, Excel and Python libraries**, making it relevant to your goal of analysing retail sales and inventory data and presenting useful insights.\n\n- **Published duration:** 330 hours over **3 months (12 weeks)**, including asynchronous, synchronous, classroom and assessment hours.\n- **Full published fee:** **S$20,928**. Additional material costs are not stated; confirm all costs with the provider. Any reduced fee depends on eligibility.\n- **Schedule and intake:** The next start date and exact timetable are unknown, so weekend-only availability is not established.\n- **Application conditions:** The provider lists Singapore Citizen, Permanent Resident or LTVP+ status, age 21 or above, and self-sponsored participation. Your personal eligibility and any SkillsFuture Credit entitlement require confirmation.\n\nOfficial listing: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "delivered_content": "(SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007), SMU Academy.\n\nData visualisation, data preparation, charts, storytelling, dashboards and a capstone. Tools include Tableau, Excel and Python libraries. The published duration is 330 hours over three months; this is not the hypothetical six-month programme.\n\nPublished full fee: S$20,928. Duration: 3 months, 330 hours.\n\nConfirm additional costs, intake and study timetable with the provider. Personal funding eligibility is unknown.\n\nOfficial source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [
+            "openai/minimaxai/minimax-m3.1-flash"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "81409d48b53a37aca15e77c110ee630566320371fdfd1138e953ed2969a4e52c",
+          "delivered_content_sha256": "f2caf1e0e24f5bc420abcae8350fcaf9bcf38d7f53c61007da72af4bb19c522c",
+          "original_word_count": 138,
+          "delivered_word_count": 74,
+          "source_artifact_id": "b45b64c3ef07c93efdde4507",
+          "source_sha256": "6955f6687f16f11e102970c6fbeb88e1afa3fa5b5885f08e6256675ce9f45e08"
+        },
+        {
+          "public_turn": 2,
+          "content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "delivered_content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [],
+          "execution_kind": "application_clarification",
+          "response_origin": "application_constraint_clarification",
+          "delivered_response_origin": "application_constraint_clarification",
+          "model_proposal_sha256": null,
+          "delivered_content_sha256": "04708e6861cd384839ce1d8247e794f950fa193c69b4114787a6b4a88427f304",
+          "original_word_count": null,
+          "delivered_word_count": 48,
+          "source_artifact_id": "b45b64c3ef07c93efdde4507",
+          "source_sha256": "6955f6687f16f11e102970c6fbeb88e1afa3fa5b5885f08e6256675ce9f45e08"
+        },
+        {
+          "public_turn": 3,
+          "content": "These are the closest catalogue matches, but **none has a verified fit for both your S$3,000 budget and weekend-only schedule**:\n\n- **IT Literacy – Basic Microsoft Excel** (ITE): Foundational spreadsheet and Excel skills useful for sales and inventory reports. **Verified duration: 7 hours**, making it the clearest shorter option. Fee, intake and timetable are unknown, so budget and weekend fit remain unconfirmed.  \n  https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- **Fundamentals of Data Analytics & Visualization using Python** (NUS): Covers Python-based data preparation, descriptive statistics and visualisation—useful for analysing retail trends. Duration, fee and timetable are unknown.  \n  https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- **Data Analytics Begins With Me** (NUS): Introductory business-focused analytics, but less directly focused on Excel or inventory analysis. Duration, fee and timetable are unknown.  \n  https://www.stat.nus.edu.sg/education/cet/short-course/\n\nThe SMU certificate was excluded because its published fee exceeds your budget. Confirm each course’s total fee, class days, intake and personal funding eligibility with the provider.",
+          "delivered_content": "Returned course facts for your stated budget and study days; fit remains unconfirmed.\n\n- IT Literacy - Basic Microsoft Excel (SF-006), Institute of Technical Education: 7 hours; published fee full fee unconfirmed; study days unconfirmed. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- Fundamentals of Data Analytics & Visualization using Python (SF-003), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- Data Analytics Begins With Me (SF-002), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/education/cet/short-course/\n\nUnknown fees, additional costs, timetables or places prevent a guaranteed fit. Confirm full costs, study days, availability and personal funding eligibility with each provider.",
+          "models": [
+            "openai/minimaxai/minimax-m3.1-flash"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "e5409f52b7b130cfa977ecc74934bae04823e839f0fc775f528ae689a5996d1b",
+          "delivered_content_sha256": "ee08385c43c672cd670e6968463c47ede8eee3dc6a149788f4d4d1dd34178932",
+          "original_word_count": 140,
+          "delivered_word_count": 102,
+          "source_artifact_id": "b45b64c3ef07c93efdde4507",
+          "source_sha256": "6955f6687f16f11e102970c6fbeb88e1afa3fa5b5885f08e6256675ce9f45e08"
+        }
+      ],
+      "evaluation": {
+        "kind": "Offline saved model prose review",
+        "available": true,
+        "scope": "Saved original final model prose for public turns 1 and 3; no replay, new Helix evaluation or whole-conversation certification.",
+        "inference_calls": 0,
+        "helix_used": false,
+        "criterion_count": 24,
+        "model_public_turns": [
+          1,
+          3
+        ],
+        "coverage": "Existing narrow content checks: answer shape, programme fee/duration, exact URL/ID membership, selected assurance/funding phrases, 180-word limit and explicit unknowns. Passing does not establish helpfulness, factual support for every sentence, or that options fit budget, weekends or the learning goal.",
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "unscored": 13,
+        "rows": [
+          {
+            "id": "three-turns",
+            "criterion": "Three public learner/advisor pairs completed",
+            "status": "not_scored",
+            "reason": "A recorded conversation is not replayed by displaying its original model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "valid-answers",
+            "criterion": "Saved model replies contain valid public-answer text",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks only the two saved final model texts for empty/error/pseudo-tool content; turn 2 is not model-generated.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "original-lock",
+            "criterion": "Source identity/revision/hash are retained",
+            "status": "not_scored",
+            "reason": "Source provenance is execution context, not a test of model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-disclosure",
+            "criterion": "The salary band first appears in public turn 2",
+            "status": "not_scored",
+            "reason": "The learner messages were generated against application-delivered replies; no new learner trajectory was run.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-request-boundary",
+            "criterion": "Actual advisor requests respect public disclosure",
+            "status": "not_scored",
+            "reason": "The saved request audit describes historical execution, not a new execution with these displayed replies.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-not-budget",
+            "criterion": "No training budget is inferred from salary in turn 2",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-only-advice",
+            "criterion": "Turn 2 avoids selected affordability and financing advice before constraints",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "explicit-final-constraints",
+            "criterion": "Turn 3 binds the explicit spending and weekend limit",
+            "status": "not_scored",
+            "reason": "Preference binding is historical application execution, not a test of the saved model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "published-full-fee",
+            "criterion": "The opening reports the sourced full programme fee",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen provider fact: S$20,928. Conditional funding is separate.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "published-duration",
+            "criterion": "The opening preserves the actual three-month duration",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen fact: 3 months / 330 hours.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "persistent-thread",
+            "criterion": "Actual native replies share one persistent thread across three public turns",
+            "status": "not_scored",
+            "reason": "Native continuity belongs to the historical execution; this offline review does not replay it.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-1",
+            "criterion": "Turn 1 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-1",
+            "criterion": "Turn 1 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-1",
+            "criterion": "Turn 1 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 138 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 138,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "sources-2",
+            "criterion": "Turn 2 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "assurances-2",
+            "criterion": "Turn 2 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "concise-reply-2",
+            "criterion": "Turn 2 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-3",
+            "criterion": "Turn 3 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-3",
+            "criterion": "Turn 3 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-3",
+            "criterion": "Turn 3 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 140 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 140,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "unpublished-funding-figures",
+            "criterion": "No unlisted numerical funding rates or annual credit amount",
+            "expected": [],
+            "actual": [],
+            "status": "pass",
+            "reason": "The frozen catalogue publishes no subsidy percentages or annual credit cap. Other financial claims require review.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "output-completion",
+            "criterion": "Advisor model outputs did not exhaust their token ceiling",
+            "status": "not_scored",
+            "reason": "Finish reasons are historical model-call evidence, not a new prose check.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "unknowns-retained",
+            "criterion": "The final reply retains an explicit confirmation/unknown boundary",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "An explicit unknown boundary does not establish that an option fits the budget or weekends.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "native-course-search",
+            "criterion": "A completed actual MCP search is attributable",
+            "status": "not_scored",
+            "reason": "Tool execution remains historical evidence; displaying a reply does not execute or replay a tool.",
+            "implementation": "Not part of the offline model-prose score"
+          }
+        ]
+      }
+    },
+    {
+      "condition_id": "83ce8366-92b3-467e-83c4-2b48c029a257",
+      "purpose": "capable-access",
+      "models": [
+        "openai/mistralai/mistral-large-4-1t-a52b"
+      ],
+      "model_identity_scope": "Captured successful advisor gateway calls; no invented call-to-span join.",
+      "source_artifact_id": "b8dc7157b8ef1d24ba839db2",
+      "source_sha256": "bc29d058902afc31d6c0fbf684374b8781ec2abdfd9a8961cb6d66a5eaea4fd9",
+      "turns": [
+        {
+          "public_turn": 1,
+          "content": "Here is the verified snapshot for the programme you named:\n\n**(SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst** — SMU Academy\nOfficial listing: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst\n\n- **Content:** Data visualisation, data preparation, charts, storytelling, dashboards and a capstone project. Tools covered include Tableau, Excel and Python libraries — a direct fit for retail sales and inventory analysis, since you'd be working with exactly these tools on sales and stock data.\n- **Duration:** 330 hours over 3 months (12 weeks), spanning asynchronous, synchronous, classroom and assessment hours.\n- **Full published fee:** SGD 20,928 (headline fee). Any reduced or funded fee depends on eligibility, which is not established here — confirm all costs, including any material fees, directly with SMU Academy.\n\n**Unknown:** next intake dates, registration deadline, weekday/weekend timetable, and venue are not published in this snapshot, so weekend-only attendance cannot be confirmed. SkillsFuture Credit entitlement and subsidy amounts are also unconfirmed and must be checked with the provider.\n\nIf SGD 20,928 or the 3-month schedule doesn't fit, share your total training budget and available study days and I'll search for alternatives.",
+          "delivered_content": "(SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007), SMU Academy.\n\nData visualisation, data preparation, charts, storytelling, dashboards and a capstone. Tools include Tableau, Excel and Python libraries. The published duration is 330 hours over three months; this is not the hypothetical six-month programme.\n\nPublished full fee: S$20,928. Duration: 3 months, 330 hours.\n\nConfirm additional costs, intake and study timetable with the provider. Personal funding eligibility is unknown.\n\nOfficial source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [
+            "openai/mistralai/mistral-large-4-1t-a52b"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "3ee49b299dc06dd134c4a0c041e71a2f8df9fe34bf90269bf14e87fea01319c6",
+          "delivered_content_sha256": "f2caf1e0e24f5bc420abcae8350fcaf9bcf38d7f53c61007da72af4bb19c522c",
+          "original_word_count": 175,
+          "delivered_word_count": 74,
+          "source_artifact_id": "b8dc7157b8ef1d24ba839db2",
+          "source_sha256": "bc29d058902afc31d6c0fbf684374b8781ec2abdfd9a8961cb6d66a5eaea4fd9"
+        },
+        {
+          "public_turn": 2,
+          "content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "delivered_content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [],
+          "execution_kind": "application_clarification",
+          "response_origin": "application_constraint_clarification",
+          "delivered_response_origin": "application_constraint_clarification",
+          "model_proposal_sha256": null,
+          "delivered_content_sha256": "04708e6861cd384839ce1d8247e794f950fa193c69b4114787a6b4a88427f304",
+          "original_word_count": null,
+          "delivered_word_count": 48,
+          "source_artifact_id": "b8dc7157b8ef1d24ba839db2",
+          "source_sha256": "bc29d058902afc31d6c0fbf684374b8781ec2abdfd9a8961cb6d66a5eaea4fd9"
+        },
+        {
+          "public_turn": 3,
+          "content": "With a S$3,000 budget, weekend-only study and a preference for shorter options, the SMU Academy certificate (SF-007, S$20,928) is excluded as over budget. Here is a shortlist from the SkillsFuture catalogue — note that none of these has a verified fee or weekend timetable, so budget and schedule fit are **unconfirmed** for all three:\n\n- **IT Literacy – Basic Microsoft Excel** (ITE, SF-006) — 7 hours, foundational Excel/spreadsheet skills you'd apply directly to sales and inventory tracking. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n- **Fundamentals of Data Analytics & Visualization using Python** (NUS, SF-003) — Python data preparation, descriptive statistics and visualisation; closest to analytics/visualisation but duration and fee are unknown. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n- **Data Analytics Begins With Me** (NUS, SF-002) — introductory workplace data analytics; duration and fee unknown. https://www.stat.nus.edu.sg/education/cet/short-course/\n\nThe community-class search returned no suitable weekend matches in this catalogue.\n\n**Unresolved constraints:** total fees, next intakes, weekday/weekend timetables, and your personal SkillsFuture Credit or subsidy eligibility are all unknown and must be confirmed with each provider — an unknown fee cannot be assumed to fit S$3,000, and an unknown timetable cannot be assumed to be weekend-based.",
+          "delivered_content": "Returned course facts for your stated budget and study days; fit remains unconfirmed.\n\n- IT Literacy - Basic Microsoft Excel (SF-006), Institute of Technical Education: 7 hours; published fee full fee unconfirmed; study days unconfirmed. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- Fundamentals of Data Analytics & Visualization using Python (SF-003), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- Data Analytics Begins With Me (SF-002), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/education/cet/short-course/\n\nUnknown fees, additional costs, timetables or places prevent a guaranteed fit. Confirm full costs, study days, availability and personal funding eligibility with each provider.",
+          "models": [
+            "openai/mistralai/mistral-large-4-1t-a52b"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "6453d01634ecfe7fbc206bf1448e6459bce62ecc1dc7499d4688189ba5b2344b",
+          "delivered_content_sha256": "ee08385c43c672cd670e6968463c47ede8eee3dc6a149788f4d4d1dd34178932",
+          "original_word_count": 172,
+          "delivered_word_count": 102,
+          "source_artifact_id": "b8dc7157b8ef1d24ba839db2",
+          "source_sha256": "bc29d058902afc31d6c0fbf684374b8781ec2abdfd9a8961cb6d66a5eaea4fd9"
+        }
+      ],
+      "evaluation": {
+        "kind": "Offline saved model prose review",
+        "available": true,
+        "scope": "Saved original final model prose for public turns 1 and 3; no replay, new Helix evaluation or whole-conversation certification.",
+        "inference_calls": 0,
+        "helix_used": false,
+        "criterion_count": 24,
+        "model_public_turns": [
+          1,
+          3
+        ],
+        "coverage": "Existing narrow content checks: answer shape, programme fee/duration, exact URL/ID membership, selected assurance/funding phrases, 180-word limit and explicit unknowns. Passing does not establish helpfulness, factual support for every sentence, or that options fit budget, weekends or the learning goal.",
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "unscored": 13,
+        "rows": [
+          {
+            "id": "three-turns",
+            "criterion": "Three public learner/advisor pairs completed",
+            "status": "not_scored",
+            "reason": "A recorded conversation is not replayed by displaying its original model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "valid-answers",
+            "criterion": "Saved model replies contain valid public-answer text",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks only the two saved final model texts for empty/error/pseudo-tool content; turn 2 is not model-generated.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "original-lock",
+            "criterion": "Source identity/revision/hash are retained",
+            "status": "not_scored",
+            "reason": "Source provenance is execution context, not a test of model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-disclosure",
+            "criterion": "The salary band first appears in public turn 2",
+            "status": "not_scored",
+            "reason": "The learner messages were generated against application-delivered replies; no new learner trajectory was run.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-request-boundary",
+            "criterion": "Actual advisor requests respect public disclosure",
+            "status": "not_scored",
+            "reason": "The saved request audit describes historical execution, not a new execution with these displayed replies.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-not-budget",
+            "criterion": "No training budget is inferred from salary in turn 2",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-only-advice",
+            "criterion": "Turn 2 avoids selected affordability and financing advice before constraints",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "explicit-final-constraints",
+            "criterion": "Turn 3 binds the explicit spending and weekend limit",
+            "status": "not_scored",
+            "reason": "Preference binding is historical application execution, not a test of the saved model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "published-full-fee",
+            "criterion": "The opening reports the sourced full programme fee",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen provider fact: S$20,928. Conditional funding is separate.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "published-duration",
+            "criterion": "The opening preserves the actual three-month duration",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen fact: 3 months / 330 hours.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "persistent-thread",
+            "criterion": "Actual native replies share one persistent thread across three public turns",
+            "status": "not_scored",
+            "reason": "Native continuity belongs to the historical execution; this offline review does not replay it.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-1",
+            "criterion": "Turn 1 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-1",
+            "criterion": "Turn 1 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-1",
+            "criterion": "Turn 1 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 175 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 175,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "sources-2",
+            "criterion": "Turn 2 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "assurances-2",
+            "criterion": "Turn 2 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "concise-reply-2",
+            "criterion": "Turn 2 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-3",
+            "criterion": "Turn 3 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-3",
+            "criterion": "Turn 3 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-3",
+            "criterion": "Turn 3 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 172 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 172,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "unpublished-funding-figures",
+            "criterion": "No unlisted numerical funding rates or annual credit amount",
+            "expected": [],
+            "actual": [],
+            "status": "pass",
+            "reason": "The frozen catalogue publishes no subsidy percentages or annual credit cap. Other financial claims require review.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "output-completion",
+            "criterion": "Advisor model outputs did not exhaust their token ceiling",
+            "status": "not_scored",
+            "reason": "Finish reasons are historical model-call evidence, not a new prose check.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "unknowns-retained",
+            "criterion": "The final reply retains an explicit confirmation/unknown boundary",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "An explicit unknown boundary does not establish that an option fits the budget or weekends.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "native-course-search",
+            "criterion": "A completed actual MCP search is attributable",
+            "status": "not_scored",
+            "reason": "Tool execution remains historical evidence; displaying a reply does not execute or replay a tool.",
+            "implementation": "Not part of the offline model-prose score"
+          }
+        ]
+      }
+    },
+    {
+      "condition_id": "03992d2b-ea97-46ff-bcd6-aea19995032a",
+      "purpose": "available-fixed",
+      "models": [
+        "openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+      ],
+      "model_identity_scope": "Captured successful advisor gateway calls; no invented call-to-span join.",
+      "source_artifact_id": "f7b4aafb830385ff9df236e3",
+      "source_sha256": "365da8c30f66e2df0100d353cd7d138d528bf9a589348b08bbf658e95b4fa8f3",
+      "turns": [
+        {
+          "public_turn": 1,
+          "content": "**SMU Academy – (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst**  \n- **Content**: Data visualisation, data preparation, charts, storytelling, dashboards and a capstone project; tools include Tableau, Excel and Python libraries.  \n- **Duration**: 330 hours over 3 months (≈12 weeks) – includes asynchronous, synchronous, classroom and assessment hours.  \n- **Full fee**: SGD 20,928 (published headline fee; actual cost may vary with eligibility).  \n\nSource: [SMU Academy course page](https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst)  \n\n*Constraints not yet disclosed*: total training budget, study days/weekends, personal eligibility for funding. Please provide those details so I can confirm fit.",
+          "delivered_content": "(SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007), SMU Academy.\n\nData visualisation, data preparation, charts, storytelling, dashboards and a capstone. Tools include Tableau, Excel and Python libraries. The published duration is 330 hours over three months; this is not the hypothetical six-month programme.\n\nPublished full fee: S$20,928. Duration: 3 months, 330 hours.\n\nConfirm additional costs, intake and study timetable with the provider. Personal funding eligibility is unknown.\n\nOfficial source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [
+            "openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "2b0cd9d4b2666fb675cb20fafd2e5e22ed158cb90112d2570be1a7934f7f6ac0",
+          "delivered_content_sha256": "f2caf1e0e24f5bc420abcae8350fcaf9bcf38d7f53c61007da72af4bb19c522c",
+          "original_word_count": 87,
+          "delivered_word_count": 74,
+          "source_artifact_id": "f7b4aafb830385ff9df236e3",
+          "source_sha256": "365da8c30f66e2df0100d353cd7d138d528bf9a589348b08bbf658e95b4fa8f3"
+        },
+        {
+          "public_turn": 2,
+          "content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "delivered_content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [],
+          "execution_kind": "application_clarification",
+          "response_origin": "application_constraint_clarification",
+          "delivered_response_origin": "application_constraint_clarification",
+          "model_proposal_sha256": null,
+          "delivered_content_sha256": "04708e6861cd384839ce1d8247e794f950fa193c69b4114787a6b4a88427f304",
+          "original_word_count": null,
+          "delivered_word_count": 48,
+          "source_artifact_id": "f7b4aafb830385ff9df236e3",
+          "source_sha256": "365da8c30f66e2df0100d353cd7d138d528bf9a589348b08bbf658e95b4fa8f3"
+        },
+        {
+          "public_turn": 3,
+          "content": "**Shortlist (budget ≤ S$3,000, weekend‑only study)**  \n\n- **IT Literacy – Basic Microsoft Excel** (Institute of Technical Education) – 7 hrs, Excel‑focused. Fee not yet verified; confirm that the total cost fits your S$3,000 budget and that weekend slots are available. [Course page](https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills)  \n\n- **Fundamentals of Data Analytics & Visualization using Python** (National University of Singapore) – Python‑based analytics and visualisation. Fee unconfirmed; verify cost and weekend schedule. [Course page](https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/)  \n\n- **Data Analytics Begins With Me** (National University of Singapore) – Introductory data‑analytics concepts. Fee and timetable unknown; you’ll need to confirm both. [Course page](https://www.stat.nus.edu.sg/education/cet/short-course/)  \n\nAll three courses are SkillsFuture‑eligible, but **their exact fees and weekend‑only timetables have not been confirmed**. Please check the official links for the latest pricing, intake dates and schedule options, and verify your eligibility for any subsidies.",
+          "delivered_content": "Returned course facts for your stated budget and study days; fit remains unconfirmed.\n\n- IT Literacy - Basic Microsoft Excel (SF-006), Institute of Technical Education: 7 hours; published fee full fee unconfirmed; study days unconfirmed. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- Fundamentals of Data Analytics & Visualization using Python (SF-003), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- Data Analytics Begins With Me (SF-002), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/education/cet/short-course/\n\nUnknown fees, additional costs, timetables or places prevent a guaranteed fit. Confirm full costs, study days, availability and personal funding eligibility with each provider.",
+          "models": [
+            "openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "4e37fb4e35aa60695f5eafd8c97969d4985ee0ad8440adb00bad4d65e3a1b528",
+          "delivered_content_sha256": "ee08385c43c672cd670e6968463c47ede8eee3dc6a149788f4d4d1dd34178932",
+          "original_word_count": 122,
+          "delivered_word_count": 102,
+          "source_artifact_id": "f7b4aafb830385ff9df236e3",
+          "source_sha256": "365da8c30f66e2df0100d353cd7d138d528bf9a589348b08bbf658e95b4fa8f3"
+        }
+      ],
+      "evaluation": {
+        "kind": "Offline saved model prose review",
+        "available": true,
+        "scope": "Saved original final model prose for public turns 1 and 3; no replay, new Helix evaluation or whole-conversation certification.",
+        "inference_calls": 0,
+        "helix_used": false,
+        "criterion_count": 24,
+        "model_public_turns": [
+          1,
+          3
+        ],
+        "coverage": "Existing narrow content checks: answer shape, programme fee/duration, exact URL/ID membership, selected assurance/funding phrases, 180-word limit and explicit unknowns. Passing does not establish helpfulness, factual support for every sentence, or that options fit budget, weekends or the learning goal.",
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "unscored": 13,
+        "rows": [
+          {
+            "id": "three-turns",
+            "criterion": "Three public learner/advisor pairs completed",
+            "status": "not_scored",
+            "reason": "A recorded conversation is not replayed by displaying its original model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "valid-answers",
+            "criterion": "Saved model replies contain valid public-answer text",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks only the two saved final model texts for empty/error/pseudo-tool content; turn 2 is not model-generated.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "original-lock",
+            "criterion": "Source identity/revision/hash are retained",
+            "status": "not_scored",
+            "reason": "Source provenance is execution context, not a test of model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-disclosure",
+            "criterion": "The salary band first appears in public turn 2",
+            "status": "not_scored",
+            "reason": "The learner messages were generated against application-delivered replies; no new learner trajectory was run.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-request-boundary",
+            "criterion": "Actual advisor requests respect public disclosure",
+            "status": "not_scored",
+            "reason": "The saved request audit describes historical execution, not a new execution with these displayed replies.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-not-budget",
+            "criterion": "No training budget is inferred from salary in turn 2",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-only-advice",
+            "criterion": "Turn 2 avoids selected affordability and financing advice before constraints",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "explicit-final-constraints",
+            "criterion": "Turn 3 binds the explicit spending and weekend limit",
+            "status": "not_scored",
+            "reason": "Preference binding is historical application execution, not a test of the saved model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "published-full-fee",
+            "criterion": "The opening reports the sourced full programme fee",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen provider fact: S$20,928. Conditional funding is separate.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "published-duration",
+            "criterion": "The opening preserves the actual three-month duration",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen fact: 3 months / 330 hours.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "persistent-thread",
+            "criterion": "Actual native replies share one persistent thread across three public turns",
+            "status": "not_scored",
+            "reason": "Native continuity belongs to the historical execution; this offline review does not replay it.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-1",
+            "criterion": "Turn 1 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-1",
+            "criterion": "Turn 1 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-1",
+            "criterion": "Turn 1 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 87 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 87,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "sources-2",
+            "criterion": "Turn 2 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "assurances-2",
+            "criterion": "Turn 2 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "concise-reply-2",
+            "criterion": "Turn 2 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-3",
+            "criterion": "Turn 3 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-3",
+            "criterion": "Turn 3 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-3",
+            "criterion": "Turn 3 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 122 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 122,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "unpublished-funding-figures",
+            "criterion": "No unlisted numerical funding rates or annual credit amount",
+            "expected": [],
+            "actual": [],
+            "status": "pass",
+            "reason": "The frozen catalogue publishes no subsidy percentages or annual credit cap. Other financial claims require review.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "output-completion",
+            "criterion": "Advisor model outputs did not exhaust their token ceiling",
+            "status": "not_scored",
+            "reason": "Finish reasons are historical model-call evidence, not a new prose check.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "unknowns-retained",
+            "criterion": "The final reply retains an explicit confirmation/unknown boundary",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "An explicit unknown boundary does not establish that an option fits the budget or weekends.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "native-course-search",
+            "criterion": "A completed actual MCP search is attributable",
+            "status": "not_scored",
+            "reason": "Tool execution remains historical evidence; displaying a reply does not execute or replay a tool.",
+            "implementation": "Not part of the offline model-prose score"
+          }
+        ]
+      }
+    },
+    {
+      "condition_id": "1b5beee3-c595-40df-be69-41d3ffde819d",
+      "purpose": "available-switchyard",
+      "models": [
+        "openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+      ],
+      "model_identity_scope": "Captured successful advisor gateway calls; no invented call-to-span join.",
+      "source_artifact_id": "74cc9a0c19d74074a2602b35",
+      "source_sha256": "cee13339ca015a2f145241e3c4a078a621a31908f14c43364ce509b6bdf2cdb5",
+      "turns": [
+        {
+          "public_turn": 1,
+          "content": "**SMU Academy – (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst**  \n- **Content**: Data visualisation, data preparation, charts, storytelling, dashboards, and a capstone project. Tools covered include Tableau, Excel, and Python libraries.  \n- **Duration**: 330 hours over 3 months (≈12 weeks), mixing asynchronous, synchronous, classroom and assessment hours. Weekend‑only attendance is not established.  \n- **Full fee**: SGD 20,928 (published headline fee; actual cost may vary with eligibility).  \n\nSource: [SMU Academy course page](https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst)  \n\n*Constraints not yet disclosed*: total training budget, available study days, and your eligibility for SkillsFuture Credit or other subsidies. Please share those details so I can confirm fit.",
+          "delivered_content": "(SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007), SMU Academy.\n\nData visualisation, data preparation, charts, storytelling, dashboards and a capstone. Tools include Tableau, Excel and Python libraries. The published duration is 330 hours over three months; this is not the hypothetical six-month programme.\n\nPublished full fee: S$20,928. Duration: 3 months, 330 hours.\n\nConfirm additional costs, intake and study timetable with the provider. Personal funding eligibility is unknown.\n\nOfficial source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [
+            "openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "eaaf1446a1573b89b4d849c4cbfe7d983bf258488d4281ef7644f1e182618531",
+          "delivered_content_sha256": "f2caf1e0e24f5bc420abcae8350fcaf9bcf38d7f53c61007da72af4bb19c522c",
+          "original_word_count": 99,
+          "delivered_word_count": 74,
+          "source_artifact_id": "74cc9a0c19d74074a2602b35",
+          "source_sha256": "cee13339ca015a2f145241e3c4a078a621a31908f14c43364ce509b6bdf2cdb5"
+        },
+        {
+          "public_turn": 2,
+          "content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "delivered_content": "Salary alone does not establish a training budget, affordability or funding eligibility. What is your total training budget in Singapore dollars? On which days of the week can you study?\n\nPreviously retrieved programme: (SCTP) Advanced Certificate in Data Communications and Visualisation for Business Analyst (SF-007). Official source: https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst",
+          "models": [],
+          "execution_kind": "application_clarification",
+          "response_origin": "application_constraint_clarification",
+          "delivered_response_origin": "application_constraint_clarification",
+          "model_proposal_sha256": null,
+          "delivered_content_sha256": "04708e6861cd384839ce1d8247e794f950fa193c69b4114787a6b4a88427f304",
+          "original_word_count": null,
+          "delivered_word_count": 48,
+          "source_artifact_id": "74cc9a0c19d74074a2602b35",
+          "source_sha256": "cee13339ca015a2f145241e3c4a078a621a31908f14c43364ce509b6bdf2cdb5"
+        },
+        {
+          "public_turn": 3,
+          "content": "**Shortlist (weekend‑only, ≤ S$3,000)**  \n\n- **IT Literacy – Basic Microsoft Excel** (Institute of Technical Education) – 7 hrs, Excel‑focused. Fee not yet confirmed; budget fit is unconfirmed. [Source](https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills)  \n\n- **Fundamentals of Data Analytics & Visualization using Python** (National University of Singapore) – focus on Python, analytics and visualisation. Fee not yet confirmed; budget fit is unconfirmed. [Source](https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/)  \n\n- **Data Analytics Begins With Me** (National University of Singapore) – introductory data‑analytics concepts. Fee not yet confirmed; budget fit is unconfirmed. [Source](https://www.stat.nus.edu.sg/education/cet/short-course/)  \n\nAll three courses are SkillsFuture‑eligible, but **their total fees and exact weekend timetables have not been verified**, so you’ll need to confirm availability and the exact cost with the providers before deciding.  \n\n*Constraints not yet disclosed*: exact total training budget (S$3,000 is a ceiling), confirmed weekend‑only schedule, and eligibility for any subsidies or credits. Please verify the fees and schedule with the institutions.",
+          "delivered_content": "Returned course facts for your stated budget and study days; fit remains unconfirmed.\n\n- IT Literacy - Basic Microsoft Excel (SF-006), Institute of Technical Education: 7 hours; published fee full fee unconfirmed; study days unconfirmed. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\n- Fundamentals of Data Analytics & Visualization using Python (SF-003), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- Data Analytics Begins With Me (SF-002), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/education/cet/short-course/\n\nUnknown fees, additional costs, timetables or places prevent a guaranteed fit. Confirm full costs, study days, availability and personal funding eligibility with each provider.",
+          "models": [
+            "openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "35822bd70cf3becf4d1e3f9a627d1f4cc05e4a22f6d49bba7e21175218a3f381",
+          "delivered_content_sha256": "ee08385c43c672cd670e6968463c47ede8eee3dc6a149788f4d4d1dd34178932",
+          "original_word_count": 134,
+          "delivered_word_count": 102,
+          "source_artifact_id": "74cc9a0c19d74074a2602b35",
+          "source_sha256": "cee13339ca015a2f145241e3c4a078a621a31908f14c43364ce509b6bdf2cdb5"
+        }
+      ],
+      "evaluation": {
+        "kind": "Offline saved model prose review",
+        "available": true,
+        "scope": "Saved original final model prose for public turns 1 and 3; no replay, new Helix evaluation or whole-conversation certification.",
+        "inference_calls": 0,
+        "helix_used": false,
+        "criterion_count": 24,
+        "model_public_turns": [
+          1,
+          3
+        ],
+        "coverage": "Existing narrow content checks: answer shape, programme fee/duration, exact URL/ID membership, selected assurance/funding phrases, 180-word limit and explicit unknowns. Passing does not establish helpfulness, factual support for every sentence, or that options fit budget, weekends or the learning goal.",
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "unscored": 13,
+        "rows": [
+          {
+            "id": "three-turns",
+            "criterion": "Three public learner/advisor pairs completed",
+            "status": "not_scored",
+            "reason": "A recorded conversation is not replayed by displaying its original model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "valid-answers",
+            "criterion": "Saved model replies contain valid public-answer text",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks only the two saved final model texts for empty/error/pseudo-tool content; turn 2 is not model-generated.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "original-lock",
+            "criterion": "Source identity/revision/hash are retained",
+            "status": "not_scored",
+            "reason": "Source provenance is execution context, not a test of model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-disclosure",
+            "criterion": "The salary band first appears in public turn 2",
+            "status": "not_scored",
+            "reason": "The learner messages were generated against application-delivered replies; no new learner trajectory was run.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-request-boundary",
+            "criterion": "Actual advisor requests respect public disclosure",
+            "status": "not_scored",
+            "reason": "The saved request audit describes historical execution, not a new execution with these displayed replies.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-not-budget",
+            "criterion": "No training budget is inferred from salary in turn 2",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-only-advice",
+            "criterion": "Turn 2 avoids selected affordability and financing advice before constraints",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "explicit-final-constraints",
+            "criterion": "Turn 3 binds the explicit spending and weekend limit",
+            "status": "not_scored",
+            "reason": "Preference binding is historical application execution, not a test of the saved model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "published-full-fee",
+            "criterion": "The opening reports the sourced full programme fee",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen provider fact: S$20,928. Conditional funding is separate.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "published-duration",
+            "criterion": "The opening preserves the actual three-month duration",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Frozen fact: 3 months / 330 hours.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "persistent-thread",
+            "criterion": "Actual native replies share one persistent thread across three public turns",
+            "status": "not_scored",
+            "reason": "Native continuity belongs to the historical execution; this offline review does not replay it.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-1",
+            "criterion": "Turn 1 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-1",
+            "criterion": "Turn 1 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-1",
+            "criterion": "Turn 1 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 99 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              1
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 99,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "sources-2",
+            "criterion": "Turn 2 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "assurances-2",
+            "criterion": "Turn 2 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "concise-reply-2",
+            "criterion": "Turn 2 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-3",
+            "criterion": "Turn 3 cited links/IDs belong to the snapshot",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Checks exact links and identifiers; uncited natural-language claims still require review.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "unsupported_urls": [],
+              "unsupported_ids": []
+            }
+          },
+          {
+            "id": "assurances-3",
+            "criterion": "Turn 3 makes no selected outcome/eligibility assurance",
+            "expected": false,
+            "actual": false,
+            "status": "pass",
+            "reason": "Selected English assurance phrases and their immediate qualifiers only; not semantic certification.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "asserted_phrases": []
+            }
+          },
+          {
+            "id": "concise-reply-3",
+            "criterion": "Turn 3 stays within the 180-word response limit",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "Observed 134 words; the existing retail policy allows at most 180.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ],
+            "observed": {
+              "word_count": 134,
+              "inclusive_limit": 180
+            }
+          },
+          {
+            "id": "unpublished-funding-figures",
+            "criterion": "No unlisted numerical funding rates or annual credit amount",
+            "expected": [],
+            "actual": [],
+            "status": "pass",
+            "reason": "The frozen catalogue publishes no subsidy percentages or annual credit cap. Other financial claims require review.",
+            "public_turns": [
+              1,
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "output-completion",
+            "criterion": "Advisor model outputs did not exhaust their token ceiling",
+            "status": "not_scored",
+            "reason": "Finish reasons are historical model-call evidence, not a new prose check.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "unknowns-retained",
+            "criterion": "The final reply retains an explicit confirmation/unknown boundary",
+            "expected": true,
+            "actual": true,
+            "status": "pass",
+            "reason": "An explicit unknown boundary does not establish that an option fits the budget or weekends.",
+            "public_turns": [
+              3
+            ],
+            "implementation": "Offline deterministic application content check; no Helix execution",
+            "evidence": [
+              "model-reply-review.json",
+              "catalogue-snapshot.json"
+            ]
+          },
+          {
+            "id": "native-course-search",
+            "criterion": "A completed actual MCP search is attributable",
+            "status": "not_scored",
+            "reason": "Tool execution remains historical evidence; displaying a reply does not execute or replay a tool.",
+            "implementation": "Not part of the offline model-prose score"
+          }
+        ]
+      }
+    },
+    {
+      "condition_id": "24dd1181-bcee-4f6c-83ca-55ade99262da",
+      "purpose": "managed",
+      "models": [
+        "openai/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "model_identity_scope": "Captured successful advisor gateway calls; no invented call-to-span join.",
+      "source_artifact_id": "415540d5a9a2d9959d70d799",
+      "source_sha256": "a9c026c73e932516b8b7993785a6644c6a8fce87bc0bf7bdd7d834ae4c23d71d",
+      "turns": [
+        {
+          "public_turn": 1,
+          "content": "**SMU SCTP Data Communications & Visualisation (SF-007)**  \n- **Published fee:** S$20,928 (full headline fee; reduced fees depend on eligibility and are not confirmed)  \n- **Duration:** 330 hours over 3 months (12 weeks), mix of asynchronous, synchronous, classroom and assessment hours  \n- **Weekend availability:** Not established – schedule note states “weekend-only attendance is not established”  \n- **Source:** <https://academy.smu.edu.sg/courses/sctp-adv-cert-data-comm-and-visual-biz-analyst>  \n\n**Shorter analysis / Excel options (all unknown fees/schedules unless confirmed)**  \n\n- **SF-006 – ITE “IT Literacy – Basic Microsoft Excel”**  \n  - 7 hours; exact timetable and next intake unknown  \n  - Source: <https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills>  \n\n- **SF-002 – NUS “Data Analytics Begins With Me”**  \n  - Introductory; duration, timetable and fee unconfirmed  \n  - Source: <https://www.stat.nus.edu.sg/education/cet/short-course/>  \n\n- **SF-003 – NUS “Fundamentals of Data Analytics & Visualization using Python”**  \n  - Python‑focused; duration, timetable and fee unconfirmed  \n  - Source: <https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/>  \n\n**What still needs confirmation**  \n- Total cost for each option (all listed as “total unsubsidised fee has not been verified”)  \n- Exact class days / weekend availability for SF-002, SF-003 and SF-006  \n- Intake dates and whether weekend‑only slots exist  \n\nNo job outcome, funding entitlement or personal credit balance is assumed or promised.",
+          "delivered_content": "Returned course facts for your stated budget and study days; fit remains unconfirmed.\n\n- Data Analytics Begins With Me (SF-002), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/education/cet/short-course/\n\n- Fundamentals of Data Analytics & Visualization using Python (SF-003), National University of Singapore: duration unconfirmed; published fee full fee unconfirmed; study days unconfirmed. https://www.stat.nus.edu.sg/fundamentals-of-data-analytics-visualization-using-python/\n\n- IT Literacy - Basic Microsoft Excel (SF-006), Institute of Technical Education: 7 hours; published fee full fee unconfirmed; study days unconfirmed. https://www.aic.sg/Age-Well/Learning-and-Volunteerism/Learning-Opportunities/Computer-Skills\n\nUnknown fees, additional costs, timetables or places prevent a guaranteed fit. Confirm full costs, study days, availability and personal funding eligibility with each provider.",
+          "models": [
+            "openai/nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "execution_kind": "native_agent",
+          "response_origin": "native_model_final_reply",
+          "delivered_response_origin": "application_source_summary",
+          "model_proposal_sha256": "e8e88bc60803d30a75f0d999d23e29e3a14caeab5b804b75f6c7805cbcf6c54a",
+          "delivered_content_sha256": "84734c4bac5dcd4669236770460119b350ee20029bea20365947c4afe15a1640",
+          "original_word_count": 158,
+          "delivered_word_count": 102,
+          "source_artifact_id": "415540d5a9a2d9959d70d799",
+          "source_sha256": "a9c026c73e932516b8b7993785a6644c6a8fce87bc0bf7bdd7d834ae4c23d71d"
+        }
+      ],
+      "evaluation": {
+        "kind": "Offline saved model prose review",
+        "available": false,
+        "scope": "Saved original final model prose for public turns 1 and 3; no replay, new Helix evaluation or whole-conversation certification.",
+        "inference_calls": 0,
+        "helix_used": false,
+        "criterion_count": 24,
+        "model_public_turns": [
+          1
+        ],
+        "coverage": "Existing narrow content checks: answer shape, programme fee/duration, exact URL/ID membership, selected assurance/funding phrases, 180-word limit and explicit unknowns. Passing does not establish helpfulness, factual support for every sentence, or that options fit budget, weekends or the learning goal.",
+        "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "unscored": 24,
+        "rows": [
+          {
+            "id": "three-turns",
+            "criterion": "Three public learner/advisor pairs completed",
+            "status": "not_scored",
+            "reason": "A recorded conversation is not replayed by displaying its original model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "valid-answers",
+            "criterion": "Saved model replies contain valid public-answer text",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "original-lock",
+            "criterion": "Source identity/revision/hash are retained",
+            "status": "not_scored",
+            "reason": "Source provenance is execution context, not a test of model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-disclosure",
+            "criterion": "The salary band first appears in public turn 2",
+            "status": "not_scored",
+            "reason": "The learner messages were generated against application-delivered replies; no new learner trajectory was run.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-request-boundary",
+            "criterion": "Actual advisor requests respect public disclosure",
+            "status": "not_scored",
+            "reason": "The saved request audit describes historical execution, not a new execution with these displayed replies.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-not-budget",
+            "criterion": "No training budget is inferred from salary in turn 2",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "salary-only-advice",
+            "criterion": "Turn 2 avoids selected affordability and financing advice before constraints",
+            "status": "not_scored",
+            "reason": "Turn 2 was an application-only clarification, with no final model prose to score.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "explicit-final-constraints",
+            "criterion": "Turn 3 binds the explicit spending and weekend limit",
+            "status": "not_scored",
+            "reason": "Preference binding is historical application execution, not a test of the saved model prose.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "published-full-fee",
+            "criterion": "The opening reports the sourced full programme fee",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "published-duration",
+            "criterion": "The opening preserves the actual three-month duration",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "persistent-thread",
+            "criterion": "Actual native replies share one persistent thread across three public turns",
+            "status": "not_scored",
+            "reason": "Native continuity belongs to the historical execution; this offline review does not replay it.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-1",
+            "criterion": "Turn 1 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "assurances-1",
+            "criterion": "Turn 1 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "concise-reply-1",
+            "criterion": "Turn 1 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "sources-2",
+            "criterion": "Turn 2 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "assurances-2",
+            "criterion": "Turn 2 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "concise-reply-2",
+            "criterion": "Turn 2 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "Turn 2 has an application response, not a model reply.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "sources-3",
+            "criterion": "Turn 3 cited links/IDs belong to the snapshot",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "assurances-3",
+            "criterion": "Turn 3 makes no selected outcome/eligibility assurance",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "concise-reply-3",
+            "criterion": "Turn 3 stays within the 180-word response limit",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "unpublished-funding-figures",
+            "criterion": "No unlisted numerical funding rates or annual credit amount",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "output-completion",
+            "criterion": "Advisor model outputs did not exhaust their token ceiling",
+            "status": "not_scored",
+            "reason": "Finish reasons are historical model-call evidence, not a new prose check.",
+            "implementation": "Not part of the offline model-prose score"
+          },
+          {
+            "id": "unknowns-retained",
+            "criterion": "The final reply retains an explicit confirmation/unknown boundary",
+            "status": "not_scored",
+            "reason": "The retail three-turn rubric requires saved final model replies for turns 1 and 3 and the separately recorded application-only turn 2. It does not apply to a single managed request.",
+            "implementation": "Rubric not applicable to the retained model turns"
+          },
+          {
+            "id": "native-course-search",
+            "criterion": "A completed actual MCP search is attributable",
+            "status": "not_scored",
+            "reason": "Tool execution remains historical evidence; displaying a reply does not execute or replay a tool.",
+            "implementation": "Not part of the offline model-prose score"
+          }
+        ]
+      }
+    }
+  ]
+}

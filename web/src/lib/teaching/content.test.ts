@@ -65,13 +65,16 @@ describe('destination-owned teaching content', () => {
     expect(situation).toContain('salary becomes public in turn 2');
     expect(situation).toContain('budget and weekends become public in turn 3');
     const run = text(lessonPage('dreamjob', 'run', true));
-    expect(run).toContain('native agent execution for turns 1 and 3');
-    expect(run).toContain('not a third Fabric result');
+    expect(run).toContain('original saved answers for turns 1 and 3');
+    expect(run).toContain('real model and course-tool calls');
+    expect(run).toContain('no advisor model wrote it');
+    expect(run).toContain('UserSim continued from the historical delivery');
     const routing = text(lessonPage('dreamjob', 'routing', true));
-    expect(routing).toContain('MiniMax/Mistral');
-    for (const condition of ['fixed-candidate', 'switchyard', 'capable-access', 'available-fixed', 'available-switchyard']) {
+    expect(routing).toContain('three choices');
+    for (const condition of ['MiniMax fixed', 'Mistral fixed', 'Automatic']) {
       expect(routing).toContain(condition);
     }
+    expect(routing).not.toMatch(/available-fixed|available-switchyard|diagnostic pair/);
     expect(routing).not.toContain('Gemma/GLM failures');
     expect(routing).not.toContain('all conditions passed');
     expect(text(lessonPage('boardgames', 'routing', true))).toContain('not contain a native Switchyard decision');

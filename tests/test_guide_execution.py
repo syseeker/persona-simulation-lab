@@ -1,4 +1,5 @@
 """Public execution inspection stays condition-scoped and never reads native I/O."""
+import copy
 import json
 from urllib.parse import parse_qsl, urlparse
 
@@ -14,8 +15,8 @@ def test_retail_baseline_accounting_does_not_include_comparison_calls(monkeypatc
     assert result['usage']['summary']['calls'] == 16
     assert result['run_usage'] == {'calls': 42, 'scope': 'whole-run'}
     assert result['usage']['summary']['known_tokens'] == 27983
-    assert result['condition_span_count'] == len(result['spans']) == 10
-    assert result['correlation']['status'] == 'condition-only'
+    assert result['condition_span_count'] == 10 and len(result['spans']) == 5
+    assert result['correlation']['status'] == 'turn-linked'
     assert result['inference_calls_for_inspection'] == 0
     assert result['coverage'][-1]['status'] == 'not-established'
     assert all('input.value' not in row and 'annotated_request' not in row for row in result['spans'])
@@ -42,6 +43,131 @@ def test_application_clarification_has_no_native_subtree():
     assert result['condition_span_count'] == 10
     assert result['usage']['scope'] == 'condition'
     assert result['usage']['summary']['calls'] == 16
+
+
+@pytest.mark.parametrize(('purpose', 'third_spans', 'third_tools'), [
+    ('baseline', 5, 1), ('fixed-candidate', 5, 1), ('capable-access', 8, 3), ('switchyard', 5, 1),
+])
+def test_core_conditions_link_each_turn_to_its_own_native_request_and_tools(purpose, third_spans, third_tools, monkeypatch):
+    monkeypatch.setattr(guide, '_phoenix_running', lambda: False)
+    conditions = guide.guide_metadata.metadata('dreamjob')['conditions']
+    condition = next(c for c in conditions if c['purpose'] == purpose)
+    whole = guide.execution('dreamjob', condition['id'])
+    first, clarification, third = [guide.execution('dreamjob', condition['id'], public_turn=turn) for turn in (1, 2, 3)]
+    assert [result['selected_turn']['number'] for result in (first, clarification, third)] == [1, 2, 3]
+    assert len(first['spans']) == 5 and len(third['spans']) == third_spans
+    assert [tool['name'] for tool in first['tools']] == ['get_course_details']
+    assert [tool['name'] for tool in third['tools']] == ['search_courses'] * third_tools
+    assert first['tools'][0]['arguments'] == {'course_id': 'SF-007'}
+    assert all(tool['arguments']['budget_sgd'] == 3000 for tool in third['tools'])
+    assert set(row['id'] for row in first['spans']).isdisjoint(row['id'] for row in third['spans'])
+    assert {row['id'] for row in first['spans'] + third['spans']} == {row['id'] for row in whole['spans']}
+    for turn, result in ((1, first), (3, third)):
+        join = result['correlation']
+        assert join['status'] == 'turn-linked' and join['public_turn'] == turn
+        assert join['request_id'].startswith('request-')
+        assert join['invocation_id'].startswith('invocation-') and join['runtime_id'].startswith('runtime-')
+        roots = [row for row in result['spans'] if row['id'] in join['root_scope_ids']]
+        assert len(roots) == 1 and roots[0]['name'] == 'deepagents-request'
+        assert roots[0]['parent_id'] == join['thread_id'] and roots[0]['parent_available'] is False
+        assert set(join['tool_scope_ids']) == {tool['scope_uuid'] for tool in result['tools']}
+        assert result['usage'] == whole['usage'] and result['condition_span_count'] == len(whole['spans'])
+        assert result['phoenix'] == whole['phoenix'] and result['inference_calls_for_inspection'] == 0
+        assert {row['id']: row['started_at'] for row in result['spans']} == {
+            row['id']: row['started_at'] for row in whole['spans'] if row['id'] in {s['id'] for s in result['spans']}}
+    assert first['correlation']['request_id'] != third['correlation']['request_id']
+    assert first['correlation']['invocation_id'] != third['correlation']['invocation_id']
+    assert first['selected_turn']['input'] != third['selected_turn']['input']
+    assert clarification['spans'] == clarification['tools'] == []
+    assert clarification['correlation']['status'] == 'application-only'
+    assert clarification['selected_turn']['agent_invoked'] is False
+    assert clarification['usage'] == whole['usage']
+
+
+def test_mistral_third_turn_keeps_all_three_observed_search_results():
+    condition = next(c for c in guide.guide_metadata.metadata('dreamjob')['conditions'] if c['purpose'] == 'capable-access')
+    result = guide.execution('dreamjob', condition['id'], public_turn=3)
+    assert {tool['scope_uuid'] for tool in result['tools']} == {
+        '01a2032c-12bb-7421-b254-9d2af23de0cd', '01a2032c-12bb-7421-b254-9d3834df00ba',
+        '01a2032c-8e65-7163-a161-3b5c02893c90'}
+    assert len(result['tools']) == 3
+    assert any(tool.get('result', {}).get('matches') == [] for tool in result['tools'])
+    assert sum(bool(tool.get('result', {}).get('matches')) for tool in result['tools']) == 2
+
+
+def test_managed_condition_has_only_its_own_single_saved_turn():
+    condition = next(c for c in guide.guide_metadata.metadata('dreamjob')['conditions'] if c['purpose'] == 'managed')
+    result = guide.execution('dreamjob', condition['id'], public_turn=1)
+    assert result['selected_turn']['number'] == 1
+    assert result['selected_turn']['input'] is None
+    assert len(result['spans']) == 12 and result['correlation']['status'] == 'condition-only'
+    for turn in (2, 3):
+        with pytest.raises(ValueError, match='no such public turn'):
+            guide.execution('dreamjob', condition['id'], public_turn=turn)
+
+
+@pytest.mark.parametrize('change', ['request', 'thread', 'turn', 'runtime', 'missing', 'missing-anchor'])
+def test_missing_or_conflicting_public_joins_remain_explicitly_condition_scoped(monkeypatch, change):
+    original = guide._published
+
+    def changed(inventory, cid, requirement):
+        rows = copy.deepcopy(original(inventory, cid, requirement))
+        if requirement == 'CAP-FAB-06':
+            if change == 'request':
+                rows[0]['result']['request_id'] = 'different-request'
+            elif change == 'thread':
+                rows[0]['thread_id'] = 'different-thread'
+            elif change == 'turn':
+                rows[0]['turn'] = 3
+            elif change == 'runtime':
+                rows[0]['result']['output']['runtime_id'] = 'different-runtime'
+            elif change == 'missing':
+                rows = []
+        if change == 'missing-anchor' and requirement == 'CAP-REL-02':
+            rows[0]['scopes'] = [s for s in rows[0]['scopes'] if s['category'] != 'tool']
+        return rows
+
+    monkeypatch.setattr(guide, '_published', changed)
+    result = guide.execution('dreamjob', public_turn=1)
+    assert result['correlation']['status'] == 'condition-only'
+    assert len(result['spans']) == result['condition_span_count']
+    assert result['selected_turn']['number'] == 1
+    assert 'No per-turn' in result['correlation']['explanation']
+
+
+def test_shared_request_roots_never_claim_turn_specific_execution(monkeypatch):
+    original = guide._condition_conversation
+
+    def shared(trace, run_id, condition):
+        rows = copy.deepcopy(original(trace, run_id, condition))
+        replies = [row for row in rows if row['role'] == 'assistant']
+        replies[2]['response_policy']['native_tool_evidence'] = replies[0]['response_policy']['native_tool_evidence']
+        return rows
+
+    monkeypatch.setattr(guide, '_condition_conversation', shared)
+    result = guide.execution('dreamjob', public_turn=1)
+    assert result['correlation']['status'] == 'condition-only'
+    assert len(result['spans']) == 10
+
+
+def test_turn_join_uses_recorded_ids_even_if_record_order_changes(monkeypatch):
+    original = guide._published
+
+    def reordered(inventory, cid, requirement):
+        rows = copy.deepcopy(original(inventory, cid, requirement))
+        rows.reverse()
+        if requirement == 'CAP-REL-02':
+            for row in rows:
+                row['scopes'].reverse()
+                row['tools'].reverse()
+        return rows
+
+    monkeypatch.setattr(guide, '_published', reordered)
+    first, third = [guide.execution('dreamjob', public_turn=turn) for turn in (1, 3)]
+    assert first['correlation']['status'] == third['correlation']['status'] == 'turn-linked'
+    assert [tool['name'] for tool in first['tools']] == ['get_course_details']
+    assert [tool['name'] for tool in third['tools']] == ['search_courses']
+    assert len(first['spans']) == len(third['spans']) == 5
 
 
 @pytest.mark.parametrize('turn', [True, 0, 4, '01', '../2'])
@@ -133,6 +259,12 @@ def test_all_recorded_conditions_link_to_their_historical_days_including_managed
     clarification = guide.execution('dreamjob', baseline['condition_id'], public_turn=2)
     assert clarification['spans'] == [] and clarification['condition_span_count'] == 10
     assert clarification['phoenix'] == first['phoenix']
+    for condition in inventories[-1]['conditions']:
+        if condition['purpose'] not in {'baseline', 'fixed-candidate', 'capable-access', 'switchyard'}:
+            continue
+        views = [guide.execution('dreamjob', condition['id'], public_turn=turn) for turn in (1, 2, 3)]
+        assert views[0]['phoenix'] == views[1]['phoenix'] == views[2]['phoenix']
+        assert all(view['phoenix']['available'] for view in views)
     assert path.read_bytes() == receipt_before
 
 

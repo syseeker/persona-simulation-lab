@@ -16,6 +16,16 @@ Local Helix 0.9.1 scores application-defined expected/observed values over froze
 
 Retail first checks whether a decision needs missing budget or study days. That branch can return a clarification before Fabric/model/tool dispatch. Genuine agent invocations preserve the native proposal, then the application renders only validated returned course facts before output Guardrails. Delivery is confirmed only after those checks pass. Subsequent native requests acknowledge the actual previous delivery; original proposals remain separate native evidence. This application boundary adds no model calls and is separate from NeMo behavioural checks. Delivered-response scoring and selected proposal-rule findings have separate scopes.
 
+The retail review UI now defaults to the original saved model answers on turns
+1 and 3, with a selector for the baseline and each comparison condition. A new
+sanitized supplement exposes final answer text without raw prompts or reasoning;
+the immutable execution packs retain their original bytes. Historical application
+deliveries remain expandable because UserSim continued from that text. The UI
+separately reports eleven applicable offline content checks of the originals,
+including failures. It removes the old application-delivery score from the UI;
+the underlying historical files are unchanged. This is a review change, with no new model execution or
+change to the recorded runtime's response policy.
+
 The [North Star](project-goals.md) is unchanged: teach the whole citizen application through understandable behaviour, integration code and evidence. The user authorised the [shared foundation and photography gate](../PLAN.md) after the isolated wireframe.
 
 The guide has Why NeMo Stack, Integration Map, Q&A, Datasets and Metadata in repository `web/`. It uses one curated demo per scenario, with explicit missing/failed states and no latest-run fallback. **Simulate a Session** opens prerequisite-checked execution; start is separate from playback. All three selected demos have complete scenario-specific capture packs. Selected scenario/lesson/operation/turn and layout preferences survive reload; the curated recording supplies its actual configuration. Live IDs are stored per scenario; switching scenarios cannot relabel a running condition. Workload ownership is independent of inspection.

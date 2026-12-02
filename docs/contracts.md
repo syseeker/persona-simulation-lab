@@ -30,6 +30,17 @@ Output lives under ignored `runs/journeys/RUN_ID/`; its episode subdirectory ret
 
 `recordings/guide-context/SCENARIO/RUN/` contains allowlisted offline projections of the same terminal native run. Its manifest binds every file hash to the unchanged original recording manifest. The reader rejects symlinks, unsafe names, changed bytes and a mismatching scenario/run. New configuration, lifecycle, UserSim setup/outcome and normalized-result projections exclude private source rows, simulator prompts, provider credentials and reasoning. These are additional projections, not new execution or changed historical results.
 
+Retail original-answer review adds a separately hash-bound supplement under
+`recordings/model-reply-review/SCENARIO/RUN/`. The lesson response exposes its
+reviewed final model answers by exact condition and public turn, alongside the
+historical application-delivered text and an offline review of applicable content
+criteria. The browser never reads raw `runs/` paths or model prompts. Turn 2
+remains application-generated; UserSim's later messages and original quality
+judgments still refer to the historical delivered conversation. Original-answer
+review neither rewrites that history nor reassigns its Helix scores. The old
+replacement-text score is removed from the UI at the user's request.
+The existing response schema and CLI/worker protocol versions are unchanged.
+
 The diagram levels share stable component/operation IDs, but each lesson, conceptual block/action and technical library/operation owns its authored explanation. Selecting an operation preserves lesson position and the exact clicked title; no parent lesson facts or generic checklist are copied into every destination. Calling-code, configuration and result links are embedded where their purpose is explained. Architecture links belong to library pages. No generic source file substitutes for missing configuration or an unimplemented integration. Source metadata distinguishes committed bytes matching the recording, changed bytes and uncaptured references; opening a link never changes workload ownership.
 
 `metadata?scenario_id=photography|boardgames|dreamjob` accepts only the selected scenario, never a run/path supplied by the caller. It returns `citizen-guide-metadata/v1` with the canonical `run_id`, availability notice, condition identities and registry-backed rows. Rows carry requirement/module/lesson IDs, expected filenames, availability, privacy, condition purpose/status and artifact descriptors. The six UI columns are **Module · Steps · YAML/JSON file · Status · Location · Apply to scenario**. Scenario/condition filters and module/file/status search operate on this response without executing a library.
@@ -132,6 +143,15 @@ include native hierarchy/timing, approved tool facts, separate condition usage,
 correlation limits, coverage and an optional owned local Phoenix link. They never
 read private model payloads for the browser. An application-only turn has no
 fabricated native agent subtree; condition-wide usage remains labelled as such.
+
+For the four ordinary retail conditions, `public_turn` selects the condition's
+own saved conversation. A `turn-linked` response requires a matching captured
+Fabric request/result, that turn's retained native tool UUIDs and native parent
+links to a unique request root. Turn 1 shows its programme-details subtree and
+Turn 3 its alternatives-search subtree; Turn 2 is application-only. Missing,
+ambiguous or shared roots remain explicitly `condition-only`, rather than being
+assigned by timestamp or list position. Condition totals, gateway accounting
+and Phoenix time ranges continue to cover the complete condition.
 
 The existing Metadata v1 contract gains additive producer, consumer, direction,
 purpose, source_schema, representation and shared-condition descriptions. The

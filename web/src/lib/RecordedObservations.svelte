@@ -1,12 +1,15 @@
 <script lang="ts">
   import {renderMarkdown} from './markdown';
   import type {ReviewScope} from './reviewScope';
-  import {conditionInfo} from './reviewScope';
+  import {conditionInfo,visibleReviewConditions} from './reviewScope';
   import ExecutionViewer from './ExecutionViewer.svelte';
   let {stageId,scenarioId,context,scope,detailed=false,turnIndex=$bindable(0),conditionId=$bindable('')}:{stageId:string;scenarioId:string;context:Record<string,any>|null;scope:ReviewScope;detailed?:boolean;turnIndex?:number;conditionId?:string}=$props();
   const extra=$derived(context?.context||{}),trace=$derived(context?.trace);
   const routing=$derived(extra['routing-comparison.json']);
-  const comparison=$derived(routing?.conditions?.find((c:Record<string,any>)=>c.condition_id===conditionId)||routing?.conditions?.[0]);
+  const routingConditions=$derived(visibleReviewConditions<Record<string,any>>(routing?.conditions||[],false));
+  const comparison=$derived(routingConditions.find(c=>c.condition_id===conditionId)||routingConditions[0]);
+  const replyConditions=$derived(visibleReviewConditions<Record<string,any>>(extra['model-reply-review.json']?.conditions||[]));
+  const replyReview=$derived(extra['model-reply-review.json']?.conditions?.find((c:Record<string,any>)=>c.condition_id===scope.conditionId));
   $effect(()=>{if(stageId==='routing'&&comparison&&conditionId!==comparison.condition_id)conditionId=comparison.condition_id;});
   const managed=$derived(scope.deployment==='managed');
   const policy=$derived(extra[managed?'platform-effective-policy.json':'effective-policy.json']);
@@ -24,29 +27,44 @@
   const categories=['Functional behaviour','Factual grounding','Safety and privacy constraints','Provenance and execution','Output limits'];
 </script>
 
+{#snippet originalChecks(review:Record<string,any>|undefined)}
+  {#if review?.evaluation?.available}{@const evaluation=review.evaluation}
+    <p data-testid="original-evaluation-summary"><strong>{evaluation.passed} of {evaluation.total} applicable checks on the original model replies passed; {evaluation.failed} failed.</strong> Another {evaluation.unscored} criteria are not scored for these replies.</p>
+    <p>{evaluation.scope} These offline checks inspect saved text and frozen course facts. They made zero model requests and do not rerun Helix or certify overall answer quality.</p>
+    {#each categories as group}{@const rows=evaluation.rows.filter((r:Record<string,any>)=>category(r.id)===group&&(r.status==='pass'||r.status==='fail'))}{#if rows.length}<details class="category" open><summary>{group} · {rows.filter((r:Record<string,any>)=>r.status==='pass').length}/{rows.length} checked</summary>{#each rows as criterion}<details class="criterion"><summary>{criterion.criterion}<span>{criterion.status}</span></summary><dl><div><dt>Expected</dt><dd>{text(criterion.expected)}</dd></div><div><dt>Observed</dt><dd>{text(criterion.actual)}</dd></div></dl><p>{criterion.reason}</p>{#if criterion.coverage}<p class="small">Coverage: {criterion.coverage}</p>{/if}</details>{/each}</details>{/if}{/each}
+    {@const unscored=evaluation.rows.filter((r:Record<string,any>)=>r.status==='not_scored')}
+    {#if unscored.length}<details data-testid="unscored-model-criteria"><summary>{unscored.length} application/execution criteria not scored for model prose</summary>{#each unscored as criterion}<details class="criterion"><summary>{criterion.criterion}<span>not scored</span></summary><p>{criterion.reason}</p></details>{/each}</details>{/if}
+  {:else}<p data-testid="original-evaluation-unavailable">{review?.evaluation?.reason||'No applicable original-model reply evaluation is available for this condition.'}</p>{/if}
+{/snippet}
+
 {#if stageId==='investigate'}
   <ExecutionViewer {scope} {detailed} bind:turnIndex bind:conditionId />
 {:else if stageId==='evaluate'}
-  {#if trace?.evaluation}
+  {#if scenarioId==='dreamjob'}
+    {#if replyConditions.length}<label>Advisor condition<select aria-label="Evaluation advisor condition" value={scope.conditionId||''} onchange={event=>{conditionId=event.currentTarget.value;turnIndex=0;}}>{#each replyConditions as c}<option value={c.condition_id}>{c.purpose==='baseline'?'Nemotron fixed · original run':conditionInfo(c.purpose).label}</option>{/each}</select></label>{/if}
+    {@render originalChecks(replyReview)}
+  {:else if trace?.evaluation}
     <p><strong>{trace.evaluation.passed} of {trace.evaluation.total} {trace.evaluation.helix_used?'Helix-scored application criteria':'application assertions'} passed.</strong> These are checks written by the lab’s developers for this scenario. The number counts criterion results, not model requests.</p>
     <p>The checks compare saved answers with the stated task, source facts and execution records. {trace.evaluation.helix_used?'Application code extracts expected and observed values; Helix ExactMatch scores their equality.':'Application code evaluates these assertions directly.'} Scoring these saved results made zero additional model requests.</p>
     {#each categories as group}{@const rows=trace.evaluation.rows.filter((r:Record<string,any>)=>category(r.id)===group)}{#if rows.length}<details class="category" open><summary>{group} · {rows.filter((r:Record<string,any>)=>r.status==='pass').length}/{rows.length}</summary>{#each rows as criterion}<details class="criterion"><summary>{criterion.criterion}<span>{criterion.status}</span></summary><dl><div><dt>Expected</dt><dd>{text(criterion.expected)}</dd></div><div><dt>Observed</dt><dd>{text(criterion.actual)}</dd></div></dl><p>{criterion.reason}</p>{#if criterion.coverage}<p class="small">Coverage: {criterion.coverage}</p>{/if}</details>{/each}</details>{/if}{/each}
     <p class="small">Coverage: {trace.evaluation.coverage}</p>
     <p>Tokens and request durations are measured in Investigate execution. These runs did not evaluate latency targets, monetary savings, every factual statement, general safety or the quality of advice for all learners.</p>
-    {#if extra['helix-job.json']}<h4>Local scoring and the durable Helix job</h4><p>The local SDK result and the Platform job score the same {extra['helix-job.json'].criteria} saved criterion rows. The durable job adds submission, status tracking and a retained result; it does not add another set of independent answer-quality tests.</p><dl><div><dt>Durable job</dt><dd>{extra['helix-job.json'].job_name||'Not submitted'}</dd></div><div><dt>Recorded status</dt><dd>{extra['helix-job.json'].status} · no generation target</dd></div></dl>{/if}
+  {:else}<p>No evaluation result is published for this scenario.</p>{/if}
+  {#if scenarioId!=='dreamjob'||scope.purpose==='baseline'}
     {@const flags=extra['usersim-quality-flags.json']||[]}
-    <h4>UserSim’s separate answer-quality assessment</h4>
-    <p>During the conversation, UserSim’s judge assessed whether each delivered reply answered the learner’s question coherently and helpfully. It flagged {flags.length} {flags.length===1?'reply':'replies'}. This is a different question from whether the saved answer obeys a particular application rule. One configured assistant attempt means a flagged reply is preserved rather than replaced.</p>
+    <h4>UserSim’s {scenarioId==='dreamjob'?'historical delivered-answer':'separate answer-quality'} assessment</h4>
+    <p>During the {scenarioId==='dreamjob'?'original baseline ':''}conversation, UserSim’s judge assessed whether each delivered reply answered the learner’s question coherently and helpfully. It flagged {flags.length} {flags.length===1?'reply':'replies'}. {scenarioId==='dreamjob'?'Those judgments concern the historical application-delivered replies, not the original model prose now displayed.':'This is a different question from whether the saved answer obeys a particular application rule. One configured assistant attempt means a flagged reply is preserved rather than replaced.'}</p>
     {#if scenarioId==='boardgames'&&flags.length}<p>Here, an honest catalogue no-match can pass the grounding checks while the quality judge finds that the reply gives too little practical help. Both results tell us something useful about the same answer.</p>{:else if scenarioId==='dreamjob'&&flags.length}<p>Here, asking for the missing training budget respects the application’s constraint policy. The quality judge still flags that clarification because it does not answer the learner’s financing question. The third reply also retains its recorded helpfulness disagreement; passing the application checks does not erase it.</p>{/if}
     {#if flags.length}<details><summary>Read the {flags.length} recorded judge {flags.length===1?'reason':'reasons'}</summary>{#each flags as flag}<p><strong>Turn {Number(flag.turn_idx)+1}: judge rated “{flag.rating}”</strong><br />{flag.detail}</p>{/each}</details>{/if}
     <p class="small">UserSim also judges generated learner messages for relevance and role consistency. Those learner checks, answer-quality judgments and later application/Helix scoring have separate owners and results.</p>
-  {:else}<p>No evaluation result is published for this scenario.</p>{/if}
+  {:else}<p class="small">The saved UserSim quality flags belong to the original baseline’s application-delivered conversation. They are not judgments of this comparison’s original model replies.</p>{/if}
 {:else if stageId==='routing'}
-  {#if routing?.conditions?.length}
-    <label>Comparison condition<select aria-label="Routing comparison condition" value={comparison?.condition_id} onchange={event=>conditionId=event.currentTarget.value}>{#each routing.conditions as c}<option value={c.condition_id}>{conditionInfo(c.label).label} · {c.status}</option>{/each}</select></label>
+  {#if routingConditions.length}
+    <label>Comparison condition<select aria-label="Routing comparison condition" value={comparison?.condition_id} onchange={event=>conditionId=event.currentTarget.value}>{#each routingConditions as c}<option value={c.condition_id}>{conditionInfo(c.label).label} · {c.status}</option>{/each}</select></label>
     {#if comparison}{@const c=comparison}{@const m=metrics(c.usage||[])}
       <p>{conditionInfo(c.label).description} Each condition receives the same three saved public messages and catalogue, with fresh advisor memory. Public Turn 2 is the application’s clarification.</p>
-      <dl><div><dt>Execution</dt><dd>{c.status}; cleanup {c.cleanup_confirmed?'confirmed':'not confirmed'}</dd></div><div><dt>Provider models</dt><dd>{(c.actual_selected_models||[]).join(', ')||'Model identity not captured'}</dd></div><div><dt>Model attempts</dt><dd>{m.attempts} admitted · {m.attempts-m.failed} completed · {m.failed} failed</dd></div><div><dt>Routing decisions</dt><dd>{c.native_decisions.length}{c.native_decisions.length?' actual Switchyard selections':' · fixed routing bypasses Switchyard'}</dd></div><div><dt>Saved-answer checks</dt><dd>{c.evaluation?`${c.evaluation.passed} of ${c.evaluation.total} criterion rows passed`:'Not completed'}</dd></div><div><dt>Known token usage</dt><dd>{num(m.tokens)} tokens{m.unknown?` + ${m.unknown} attempt(s) with unknown usage`:''}</dd></div><div><dt>Request durations</dt><dd>{num(m.ms/1000)} seconds summed across recorded attempts</dd></div><div><dt>Retry waiting</dt><dd>{num(m.wait)} seconds separately recorded</dd></div></dl>
+      <dl><div><dt>Execution</dt><dd>{c.status}; cleanup {c.cleanup_confirmed?'confirmed':'not confirmed'}</dd></div><div><dt>Provider models</dt><dd>{(c.actual_selected_models||[]).join(', ')||'Model identity not captured'}</dd></div><div><dt>Model attempts</dt><dd>{m.attempts} admitted · {m.attempts-m.failed} completed · {m.failed} failed</dd></div><div><dt>Routing decisions</dt><dd>{c.native_decisions.length}{c.native_decisions.length?' actual Switchyard selections':' · fixed routing bypasses Switchyard'}</dd></div><div><dt>Known token usage</dt><dd>{num(m.tokens)} tokens{m.unknown?` + ${m.unknown} attempt(s) with unknown usage`:''}</dd></div><div><dt>Request durations</dt><dd>{num(m.ms/1000)} seconds summed across recorded attempts</dd></div><div><dt>Retry waiting</dt><dd>{num(m.wait)} seconds separately recorded</dd></div></dl>
+      {@render originalChecks(replyReview)}
       <p class="small">These are measurements from one recorded trial per condition. Request-duration sums exclude application/tool time and retry waiting; they are not end-to-end latency or a benchmark. Monetary cost was not recorded.</p>
       {#if c.native_decisions.length}<h4>Observed selections</h4>{#each choices(c.native_decisions) as [model,count]}<p>{model} was selected {count} of {c.native_decisions.length} times.</p>{/each}<p class="small">The saved records retain the chosen model, not a per-decision explanation or confidence. Repeated selection establishes what happened; it does not establish an optimal policy.</p><details><summary>Individual recorded decisions</summary>{#each c.native_decisions as decision,i}<p class="small">Decision {i+1}: {decision.decision?.selected_model_id||'Identity not retained'}</p>{/each}</details>{/if}
       {#if c.error}<p>{c.error_type}: {c.error}</p>{/if}
@@ -65,7 +83,7 @@
 {:else if stageId==='deploy'}
   <h4>{managed?'Helix-managed OpenShell session':'Standalone OpenShell execution'}</h4>
   {#if managed}<p>Helix registered the application package, deployed it with its OpenShell executor, opened a fresh session and invoked one public request. Helix owns sandbox creation and deletion in this condition. This does not host a different language model or resume UserSim’s private conversation.</p><dl><div><dt>Managed result</dt><dd>{platform?.status} · cleanup {platform?.cleanup_confirmed?'confirmed':'not confirmed'}</dd></div><div><dt>Session input</dt><dd>{text(platform?.public_preferences)}</dd></div><div><dt>Memory</dt><dd>Fresh session; local memory resumed: {text(platform?.local_memory_resumed)}; private persona in image: {text(platform?.private_persona_in_image)}</dd></div></dl>
-    {#if platform?.reply}<details><summary>Read the saved managed reply</summary><div class="conversation-message advisor">{@html renderMarkdown(platform.reply)}</div></details>{/if}
+    {#if replyReview?.turns?.[0]}{@const original=replyReview.turns[0]}<h4>Original saved managed advisor reply</h4><p class="small">{original.models?.join(', ')||'Model identity not captured'}{typeof original.original_word_count==='number'?` · ${original.original_word_count} words`:''}</p><div class="conversation-message advisor original-model-prose" data-testid="original-managed-reply">{@html renderMarkdown(original.content,{tables:true})}</div>{#if original.delivered_content!==original.content}<details><summary>Historical application-delivered managed reply</summary><div class="conversation-message advisor">{@html renderMarkdown(original.delivered_content||'No delivered reply retained.')}</div></details>{/if}{:else if platform?.reply}<details><summary>Historical application-delivered managed reply · original model reply unavailable</summary><div class="conversation-message advisor">{@html renderMarkdown(platform.reply)}</div></details>{/if}
   {:else}<p>The application created this sandbox directly through OpenShell. The citizen advisor, selected harness and course tools ran inside it. UserSim, the trusted supervisor and the credentialed model gateway stayed outside.</p>{/if}
   {#if managed}<p>For this managed condition, input/output Guardrails ran at the host caller boundary. The selected map shows that placement.</p>{/if}
   <h4>Effective access policy</h4>
@@ -77,5 +95,6 @@
 {/if}
 
 <style>
+  .original-model-prose{overflow-x:auto}.original-model-prose :global(table){width:100%;min-width:480px;border-collapse:collapse}.original-model-prose :global(th),.original-model-prose :global(td){padding:7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
   h4{font-size:14px;margin:17px 0 9px}p{line-height:1.75}dl{font-size:12px;margin:12px 0}dl div{padding:9px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(100px,.65fr) minmax(0,1.5fr);gap:14px}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.small{font-size:11px}.fact{padding:12px 14px;border:1px solid var(--line);border-radius:5px;margin:12px 0}.category{margin:18px 0}.criterion{margin:9px 0}.criterion summary{display:flex;justify-content:space-between;gap:12px}.criterion summary span{font-size:11px;color:var(--teal)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;padding:12px;max-height:380px;overflow:auto;font-size:11px}ul{font-size:12px;line-height:1.75;padding-left:20px}
 </style>

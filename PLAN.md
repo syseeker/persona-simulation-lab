@@ -2,6 +2,36 @@
 
 ## Authority and current state
 
+**2 December 2026 — W9, Verified candidate for developer review:** the user requests original saved
+MiniMax, Mistral and Nemotron answers in the retail UI instead of the
+application-rendered replacements, and correction of the misleading 24/24
+presentation. Publish only reviewed final answer text in a new hash-bound
+supplement; preserve immutable recordings, original proposals, application
+deliveries and the fact that UserSim continued from those historical deliveries.
+Keep Turn 2 explicitly application-generated. Evaluate saved original answers
+offline where supported, with the exact scope and actual results; never assume
+a model passed the old delivered-response checks. The user's subsequent
+correction removes the historical 24/24 result from the UI entirely; existing
+recording files remain unchanged. A further review keeps routing to MiniMax
+fixed, Mistral fixed and automatic selection; execution also retains the original
+fixed-model run. Hide the two separate Nemotron diagnostics from ordinary review
+selectors and make all four standalone conditions' turn controls consistent.
+The repeated Turn 1/3 view is fixed through matched Fabric identities, captured
+tool UUIDs and native parent links; condition-wide evidence stays explicitly
+labelled where a join is absent.
+Keep conditions isolated and
+preserve native failures, unknown measurements and UserSim judgments. Baseline
+`56ef5fa` is recoverable under
+`.private/history/2026-12-02-original-retail-replies/`. No inference, scenario
+reruns, deployment, Phoenix changes, SDK upgrades or unrelated UI changes are
+included. Verify, publish to `dev`, and refresh only the owned guide.
+Candidate gates pass: 169 Python tests, 82 frontend tests, Svelte diagnostics,
+build, six focused browser cases and all 54 lesson/view pages. Original-answer
+checks report Nemotron 10/11 (237-word Turn 3), with MiniMax fixed, Mistral fixed
+and Automatic each 11/11; the historical replacement-text score is not shown.
+Independent preservation/privacy and turn-attribution reviews report no blockers.
+Publication and production refresh results follow after completion.
+
 **2 December 2026 — W8, Complete for developer review:** the
 user found the raw-content destination hard to read and explicitly requested
 normal GitHub views. This supersedes W6's raw-host navigation choice. Restore

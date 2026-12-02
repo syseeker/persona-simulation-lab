@@ -32,6 +32,15 @@ Open **Metadata** to compare **Module · Steps · YAML/JSON file · Status · Lo
 
 Comparison configuration/results stay bound to their condition. Run-owned routing summaries are identified as shared aggregates; they do not replace a comparison's own settings or native records. Changing lessons clears the comparison selection. Raw private-run APIs remain compatible; future live-log presentation is deferred.
 
+Retail's ordinary advisor and execution selectors contain four choices: the
+original fixed Nemotron run, MiniMax fixed, Mistral fixed and Automatic. Step 7
+compares only the latter three. The two separate Nano diagnostics stay in the
+historical evidence inventory. Every retained standalone choice has Turns 1–3:
+the programme lookup, an application clarification without an advisor call, and
+the alternatives search. Step 5 now shows each native turn's own captured
+subtree when its request/result and tool IDs establish the join. Gateway usage
+and Phoenix links still cover the whole selected condition.
+
 ## Start with photography
 
 The request is simple: a beginner photography class on Saturday, within S$50 before funding. The preset uses Fabric with Deep Agents and a fixed model through LiteLLM.
@@ -54,7 +63,7 @@ The [current verification](verification.md) identifies this implementation's act
 
 **Build skills for my dream job** uses Fabric/Deep Agents, source-seeded Data Designer hypotheses, native Guardrails, Helix scoring/jobs and managed deployment. Its baseline is fixed Nemotron. Separate fixed-candidate/Switchyard conditions replay the exact saved public messages into fresh runtimes. A brand ambition motivates retail sales, spreadsheet or inventory learning; the application has no verified employer-requirements feed.
 
-In the selected retail demo, [`8ce3ace2-0bb4-46f7-898c-795bc7da4794`](../recordings/dreamjob/8ce3ace2-0bb4-46f7-898c-795bc7da4794/manifest.json), the S$2,500–3,499 monthly salary band stays private until turn 2. That salary-only turn receives an application-owned clarification with no Fabric invocation or advisor model call. A S$3,000 total budget, weekend availability and shorter-study preference arrive in turn 3, which invokes the native agent again. The SMU example remains S$20,928 over three months; salary never becomes a training budget or eligibility proof. Step 2 shows generated fields, lineage and the native Designer report. Step 6 shows 24 Helix-scored delivered-response criteria and the completed durable job. Step 7 separates verified MiniMax/Mistral comparisons from the different-inventory diagnostics. Step 9 shows a fresh Helix-managed OpenShell session with its own public constraints, native tools, enforcement checks and cleanup. Across the complete run, 42 admitted model attempts and all 181 required captures are retained; one HTTP-429 attempt recovered after a recorded 30-second wait. Native proposals and application-delivered answers keep separate findings. See [retail integration](retail-integration.md).
+In the selected retail demo, [`8ce3ace2-0bb4-46f7-898c-795bc7da4794`](../recordings/dreamjob/8ce3ace2-0bb4-46f7-898c-795bc7da4794/manifest.json), the S$2,500–3,499 monthly salary band stays private until turn 2. That salary-only turn receives an application-owned clarification with no Fabric invocation or advisor model call. A S$3,000 total budget, weekend availability and shorter-study preference arrive in turn 3, which invokes the native agent again. The SMU example remains S$20,928 over three months; salary never becomes a training budget or eligibility proof. Step 2 shows generated fields, lineage and the native Designer report. Step 4 shows the original saved model answers, with the historical application deliveries expandable. Step 6 reviews eleven applicable content checks on the selected model’s originals; the old replacement-text score is removed from the UI. Step 7 separates verified MiniMax/Mistral comparisons from the different-inventory diagnostics. Step 9 shows a fresh Helix-managed OpenShell session with its own public constraints, native tools, enforcement checks and cleanup. Across the complete run, 42 admitted model attempts and all 181 required captures are retained; one HTTP-429 attempt recovered after a recorded 30-second wait. Native proposals and application-delivered answers keep separate findings. See [retail integration](retail-integration.md).
 
 ## Shared implementation and comparison boundaries
 

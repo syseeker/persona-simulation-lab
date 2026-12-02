@@ -42,6 +42,24 @@ The [pinned Stage integration](../integrations/proxy/lab_routing.py) chooses wit
 
 ## Evaluate saved replies and retain failures
 
+The review UI now shows the original model's saved final answer by default for
+public turns 1 and 3. Select Nemotron, fixed MiniMax, routed MiniMax/Mistral or the
+separate diagnostic condition to inspect its exact answer. Turn 2 remains an
+application clarification with no advisor model answer. Expand the historical
+delivery to see what UserSim actually received. Comparison conditions replayed
+the baseline's saved learner inputs; viewing an original answer does not claim
+that UserSim generated a new follow-up from that wording.
+
+A new immutable supplement publishes only reviewed final answer text, model
+identity, provenance and offline criterion results. It preserves existing packs,
+private originals and captured hashes. Eleven existing content criteria apply
+to the native answers: validity, programme fee/duration, exact cited sources,
+selected assurance/funding patterns, word limits and explicit uncertainty. The
+other thirteen application/execution criteria are not scored as model-answer
+checks. This offline review submits no new Helix job and runs no model judge.
+The earlier 24/24 result remains in its immutable recording and is removed from
+the UI. It must not be presented as a pass for the model's original prose.
+
 [Application-defined criteria](../src/learning_lab/retail_checks.py) extract expected/observed values from saved public replies, frozen facts, actual request audits and native tools. They cover disclosure, explicit constraints, fee/duration, exact cited sources, selected assurances, numerical funding claims and token-ceiling truncation.
 
 The current complete three-turn set has 24 criteria, adding per-reply word limits and selected salary-only advice detection. Immediate conditional wording such as “unless you qualify” is distinguished from a direct assurance. Checks now explicitly evaluate the delivered application response; `delivery_review` separately retains proposal-rule failures and never certifies the model's prose. Historical 20-criterion results are unchanged. Baseline failure stops durable evaluation, routing and managed operations; a failed comparison stops before the next condition. The user requested a checkpoint on new execution failures.

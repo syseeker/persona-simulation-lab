@@ -241,7 +241,7 @@ test('Fabric links precise calling code and real configuration without repeating
   await expect(panel.locator('a[href*="docs.nvidia.com/nemo/fabric"]')).toHaveCount(1);
 });
 
-test('selected public turns show one native result or an application-only clarification', async ({page}) => {
+test('selected retail turns show original model prose or an application-only clarification', async ({page}) => {
   const fixture = recording('dreamjob');
   fixture.context['fabric-invocations.json'] = [
     {public_turn: 1, invocation_sequence: 1, runtime_status: 'succeeded', outcome: {status: 'valid'},
@@ -251,13 +251,20 @@ test('selected public turns show one native result or an application-only clarif
   ];
   fixture.context['application-turns.json'] = [{public_turn: 2, execution_kind: 'application_clarification',
     agent_invoked: false, inference_calls: 0, missing_constraints: ['budget_sgd', 'days']}];
+  fixture.context['model-reply-review.json'] = {conditions: [{condition_id: fixture.trace.run.condition_id,
+    purpose: 'baseline', models: ['offline-model-fixture'], turns: [1, 2, 3].map(turn => ({
+      public_turn: turn, execution_kind: turn === 2 ? 'application_clarification' : 'native_agent',
+      content: turn === 2 ? 'Offline application clarification' : `Original model wording for turn ${turn}`,
+      delivered_content: `Historical application replacement for turn ${turn}`,
+      models: turn === 2 ? [] : ['offline-model-fixture'], original_word_count: turn === 2 ? null : 7,
+    }))}]};
   await page.route('**/api/journey/lesson?scenario_id=dreamjob', route => route.fulfill({json: fixture}));
   await page.goto('/'); await page.getByLabel('Scenario', {exact: true}).selectOption('dreamjob');
   await stage(page, 4); await page.getByRole('button', {name: 'Detailed', exact: true}).click();
   await page.getByRole('button', {name: 'Follow this step on the map →', exact: true}).click();
   const facts = page.getByTestId('scenario-facts');
-  await expect(facts.getByText("This turn's Fabric result", {exact: true})).toHaveCount(1);
-  await expect(facts).toContainText('The normalized response supplied the public reply above');
+  await expect(facts.getByTestId('original-advisor-reply')).toContainText('Original model wording for turn 1');
+  await expect(facts.getByTestId('historical-delivered-reply')).not.toHaveAttribute('open');
   await page.getByRole('button', {name: 'Turn 2', exact: true}).click();
   await expect(facts.getByText("This turn's Fabric result", {exact: true})).toHaveCount(0);
   await expect(facts).toContainText('Advisor model calls: 0');
@@ -272,8 +279,8 @@ test('selected public turns show one native result or an application-only clarif
   await page.getByRole('button', {name: /Back to step 4/}).click();
   await page.getByRole('button', {name: 'Turn 3', exact: true}).click();
   await expect(page.getByRole('note')).toHaveCount(0);
-  await expect(facts.getByText("This turn's Fabric result", {exact: true})).toHaveCount(1);
-  await expect(facts).toContainText('native proposal was preserved separately');
+  await expect(facts.getByTestId('original-advisor-reply')).toContainText('Original model wording for turn 3');
+  await expect(facts.getByTestId('historical-delivered-reply')).not.toHaveAttribute('open');
   await expect(facts).toContainText('training budget S$3000');
 });
 

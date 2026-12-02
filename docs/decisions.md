@@ -224,3 +224,28 @@ raw content or add a new viewer. The earlier 503 responses remain historical
 evidence of GitHub availability failures; restoring readable pages does not
 claim to repair GitHub's service. Preserve Phoenix's fixed historical dates and
 all unrelated UI, content, recordings and SDK versions.
+
+
+## 2 December 2026 · Review original retail model replies
+
+The user wants the actual saved MiniMax, Mistral and Nemotron final answers as
+the primary displayed replies, and explicitly removes the old replacement-text
+24/24 result from the UI. Publish reviewed final prose only through a new
+hash-bound companion export; keep all existing recordings and retained originals
+unchanged. Historical application delivery remains separately expandable because
+it was the input to UserSim's later baseline messages and quality judgments. The
+comparisons replayed those saved learner messages without rerunning UserSim.
+Turn 2 remains clearly application-generated, with zero advisor requests.
+
+Recompute only the eleven existing checks applicable to original final prose,
+offline against the frozen facts. Exclude thirteen application/execution checks
+from that denominator; do not claim a new Helix run, new UserSim verdict or broad
+quality certification. Actual results are 10/11 for baseline Nemotron (Turn 3
+has 237 words) and 11/11 for MiniMax fixed, Mistral fixed and Automatic.
+
+The follow-up review retains only those three Step 7 choices; Step 5 also keeps
+the original fixed-model run. All four expose consistent Turns 1–3. Native
+subtrees use matched Fabric records, recorded tool UUIDs and native parent IDs;
+missing joins remain condition-scoped. Keep the two diagnostics discoverable in
+historical records, preserve whole-condition accounting and Phoenix ranges,
+and perform no inference, scenario replay, deployment or import.

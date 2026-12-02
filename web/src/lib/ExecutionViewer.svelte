@@ -1,7 +1,7 @@
 <script lang="ts">
   import {onMount} from 'svelte';
   import type {ReviewScope} from './reviewScope';
-  import {conditionInfo} from './reviewScope';
+  import {conditionInfo,visibleReviewConditions} from './reviewScope';
   import {returnedFacts} from './courseEvidence';
   let {scope,turnIndex=$bindable(0),conditionId=$bindable(''),detailed=false}:{scope:ReviewScope;turnIndex?:number;conditionId?:string;detailed?:boolean}=$props();
   let data=$state<Record<string,any>|null>(null),error=$state(''),mounted=$state(false),loading=$state(false);
@@ -13,11 +13,11 @@
   function depth(row:Record<string,any>){let n=0,current=row;const seen=new Set<string>();while(current.parent_available&&n<12&&!seen.has(current.id)){seen.add(current.id);const parent=spans.find(p=>p.id===current.parent_id);if(!parent)break;current=parent;n++;}return n;}
   onMount(()=>{mounted=true;});
   $effect(()=>{
-    const {scenarioId,conditionId:cid,publicTurn,purpose}=scope;if(!mounted)return;
+    const {scenarioId,conditionId:cid,publicTurn,deployment}=scope;if(!mounted)return;
     loading=false;error='';data=null;if(!cid)return;
     const controller=new AbortController();loading=true;
     const query=new URLSearchParams({scenario_id:scenarioId,condition_id:cid});
-    if(purpose==='baseline')query.set('public_turn',String(publicTurn));
+    if(deployment==='standalone')query.set('public_turn',String(publicTurn));
     void fetch(`/api/journey/execution?${query}`,{signal:controller.signal}).then(async response=>{
       const value=await response.json();if(!response.ok)throw new Error(value.error||'Execution evidence could not be read.');
       if(value.scenario_id!==scenarioId||value.condition?.id!==cid)throw new Error('Execution evidence belongs to another condition.');
@@ -30,9 +30,9 @@
 <div class="execution-viewer" data-testid="execution-viewer" data-condition={scope.conditionId}>
   <p>Start with a question about the answer: which course facts did the advisor retrieve? Open a tool record below to compare its request with the returned facts, then follow its place in the execution.</p>
   {#if scope.scenarioId==='dreamjob'&&data?.conditions?.length}
-    <label>Execution condition<select aria-label="Execution condition" value={scope.conditionId||''} onchange={event=>{conditionId=event.currentTarget.value;turnIndex=0;}}>{#each data.conditions.filter((c:Record<string,any>)=>c.purpose!=='managed') as c}<option value={c.id}>{conditionInfo(c.purpose).label}</option>{/each}</select></label>
+    <label>Execution condition<select aria-label="Execution condition" value={scope.conditionId||''} onchange={event=>{conditionId=event.currentTarget.value;turnIndex=0;}}>{#each visibleReviewConditions<Record<string,any>>(data.conditions) as c}<option value={c.id}>{c.purpose==='baseline'?'Nemotron fixed · original run':conditionInfo(c.purpose).label}</option>{/each}</select></label>
   {/if}
-  {#if scope.purpose==='baseline'&&scope.scenarioId!=='photography'}<label>Public turn<select aria-label="Trace public turn" bind:value={turnIndex}>{#each Array(scope.scenarioId==='dreamjob'?3:2) as _,i}<option value={i}>Turn {i+1}</option>{/each}</select></label>{/if}
+  {#if scope.deployment==='standalone'&&scope.scenarioId!=='photography'}<label>Public turn<select aria-label="Trace public turn" bind:value={turnIndex}>{#each Array(scope.scenarioId==='dreamjob'?3:2) as _,i}<option value={i}>Turn {i+1}</option>{/each}</select></label>{/if}
   {#if loading}<p role="status">Reading this condition’s saved execution…</p>
   {:else if error}<p role="alert">{error}</p>
   {:else if data}

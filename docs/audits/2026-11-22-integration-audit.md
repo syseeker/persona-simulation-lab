@@ -744,3 +744,44 @@ the 14-file staged-content scan passed. This complete 67,638-byte prior prefix
 retains SHA-256 `aa12bea3b5ecaeb0e06028383da80094a4279f7ae6e3bbc87aa4ddd8500eca89`.
 The documentation-only completion preserves `main`, immutable evidence and
 the earlier review history. Detailed receipts stay in the ignored W8 directory.
+
+
+## 2 December 2026 · W9 original-reply review and turn attribution
+
+The user's latest correction removes the old 24/24 application-delivered-text
+score from the UI and makes original saved MiniMax, Mistral and Nemotron final
+answers primary. Existing recording packs, native runs and historical delivery
+remain unchanged. A new hash-bound, final-text-only companion export preserves
+condition/turn/source identities without publishing prompts, reasoning, source
+profiles or credentials. Baseline UserSim continued from historical application
+delivery; comparison requests replayed the saved learner inputs. Neither is
+relabelled as a new conversation with these newly displayed answers.
+
+Eleven applicable content checks are recomputed offline; thirteen application
+and execution checks are not counted as model-prose passes. Nemotron scores
+10/11 because its Turn 3 answer is 237 words; MiniMax fixed, Mistral fixed and
+Automatic score 11/11. The managed single request has no applicable three-turn
+rubric. The old Helix score is not reassigned, and no new Helix/UserSim execution
+or holistic quality certification is claimed.
+
+The user further reduces routing to three plain-language choices and ordinary
+execution to those choices plus the original fixed-model run. All four retain
+three public turns. The repeated Turn 1/3 view was caused by condition-wide
+export presentation; verified Fabric identities, tool UUIDs and native parent
+links now select disjoint programme-details and alternatives-search subtrees.
+Turn 2 has no native advisor execution. Ambiguous joins remain condition-scoped,
+while whole-condition accounting and Phoenix ranges remain intact. Both Nano
+diagnostics stay available as historical evidence.
+
+Candidate gates pass: 169 Python tests, 82 frontend tests, Svelte diagnostics,
+production build, six targeted browser cases and all 54 lesson/view pages in a
+separate three-scenario browser regression. Actual browser findings about table
+headers and condition labels were repaired and covered; unsuccessful earlier
+checks remain recorded separately in verification. Independent attribution and
+privacy review reports no blockers. Publish only this requested scope to dev,
+refresh only the owned guide, and keep main/Phoenix/imports unchanged.
+
+This entire 69,485-byte pre-W9 audit prefix retains SHA-256
+`eab77b09bcce2811ee2e4b40ac58409e2a4c195b7f1e717fefe637f1d89bc2d2`.
+The recoverable baseline and final preservation/production receipts are kept in
+the ignored dated W9 directories.

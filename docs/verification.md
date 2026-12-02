@@ -798,3 +798,57 @@ The entire 67,638-byte pre-W8 audit prefix retains SHA-256
 The documentation-only completion records actual results; `main` remains
 `b49cd85b506848e2d3ac64372387b7c9408adb33`. No model, scenario, deployment,
 Phoenix lifecycle or import action was executed.
+
+
+## Original model replies and focused routing review · 2 December 2026
+
+W9 replaces retail's primary application-rendered reply display with the exact
+saved original final model prose, including the separately managed answer. A new
+manifest-bound supplement contains thirteen native answers and six application
+clarifications across seven retained conditions. Only four standalone conditions
+appear in ordinary conversation, evaluation and execution selectors; Step 7 has
+MiniMax fixed, Mistral fixed and Automatic. The two diagnostic conditions remain
+in immutable evidence. No runtime renderer, model execution or historical
+UserSim interaction is changed.
+
+The old 24/24 replacement-text score is absent from the reviewed UI. Eleven
+applicable original-content checks are recomputed offline: baseline Nemotron
+passes 10/11, failing the Turn 3 word limit at 237 words; the three visible
+comparisons pass 11/11 each. Thirteen application/execution criteria are not
+scored as model prose. The single managed answer has no applicable three-turn
+rubric. These are narrow deterministic checks, not new Helix jobs or blanket
+quality claims. Existing UserSim flags retain their historical-delivery scope.
+
+Turn inspection now uses same-condition captured request/result identities,
+tool UUIDs and native parents. All four retained conditions have a programme
+details subtree for Turn 1, zero native scopes for the application clarification
+in Turn 2, and a search subtree for Turn 3. Baseline, MiniMax and Automatic have
+5/0/5 scopes; Mistral has 5/0/8 and retains all three Turn 3 searches. Turn 1/3
+IDs are disjoint. Missing, ambiguous and shared roots fall back explicitly to
+condition-only evidence. Whole-condition usage and Phoenix date bounds are
+unchanged. An independent read-only review found no blocking attribution or
+privacy defects.
+
+Candidate verification: **169 focused Python tests**, **82 frontend unit tests**,
+Svelte check (zero errors/warnings), production build, and **six targeted browser
+cases** pass. The browser cases compare actual original text in both views,
+check all four conditions across three turns, scoped evaluation, three routing
+choices, managed prose, narrow-panel overflow and the sanitized export. Native
+Markdown tables preserve their headers/cells. A separate **three-case recorded
+regression visits all 54 lesson/view pages**, validates each promoted run/source
+hash and Metadata inventory, and observes only GET inspection requests with no
+page errors. The browser network guards reject mutating application requests.
+
+The first browser rounds caught dropped Markdown table headers and a mismatch
+between comparison machine labels and descriptive purposes; both are fixed with
+regression coverage. Stale routing-copy assertions were updated to the requested
+three plain-language choices. Restricted Vitest worker startup timed out; the
+host-enabled suite ran successfully. A test locator timeout was corrected with
+a bounded criterion-summary selector. Earlier failures are not presented as
+application successes. Build output retains the existing large-chunk advisory.
+
+Baseline `56ef5fa` is recoverable under ignored dated history. Private browser
+receipts/screenshots live under `.private/review/2026-12-02-original-retail-replies/`;
+the separate 54-page receipt is under
+`.private/review/2026-12-02-original-model-replies/native-regression-5198/`.
+Publication and the owned production-guide refresh are recorded after completion.

@@ -1,0 +1,11 @@
+{
+  "schema": "citizen-model-reply-review/v1",
+  "scenario_id": "dreamjob",
+  "run_id": "8ce3ace2-0bb4-46f7-898c-795bc7da4794",
+  "recording_manifest_sha256": "6aa51d35d145f18dc79674950eebddc928e2638be0a00a473101f30dfa38a8ab",
+  "capture_manifest_sha256": "9227b68c956bea64366384f5b293c6906d55b464cb68e5b0e23f20a40d28c40e",
+  "files": {
+    "model-reply-review.json": "b4790238655506ad08f08d09e538f5417fa5e6896068cc8ee0915f26e5dee1ba"
+  },
+  "notice": "Offline export only. Existing recordings, source captures and evaluations remain unchanged."
+}

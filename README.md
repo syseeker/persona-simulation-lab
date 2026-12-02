@@ -66,6 +66,13 @@ Use `uv run learning-lab guide status`, `guide runs --scenario boardgames` and `
 
 Completed rounds are committed and pushed to **`dev`**, leaving `main` unchanged. The [fixed recording packs](recordings/README.md) provide scenario-specific GitHub log links after cloning; the teaching panel interprets selected proof facts with purposeful expandable execution details in v0.3.0. The selected demos retain their own configuration, native records and cleanup evidence, including the board-games helpfulness warning. Earlier failed conditions remain preserved separately. Only sanitized public projections are published. Future live-log linking is deferred.
 
+Retail review shows the original saved Nemotron, MiniMax and Mistral answers on
+turns 1 and 3, with historical application-rendered deliveries available separately.
+Turn 2 stays explicitly application-generated. Eleven applicable offline content
+checks assess the originals. The old replacement-text score is removed from the
+UI. Viewing these records makes no new model
+calls and does not change UserSim's recorded conversation.
+
 Preserve an existing `.env`; [.env.example](.env.example) documents configuration. Dataset installation is required for Explore profiles; schema and scenario illustrations remain available without it. Original Parquet files stay in ignored local storage, outside Git. The retained [persona services](docs/personas.md) distinguish public HF profiles from **Singapore NGC Extended only**; missing Extended data must not be replaced silently.
 
 ## Evidence and limits
