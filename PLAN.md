@@ -2,7 +2,7 @@
 
 ## Authority and current state
 
-**2 December 2026 — W9, Verified candidate for developer review:** the user requests original saved
+**2 December 2026 — W9, Complete for developer review:** the user requests original saved
 MiniMax, Mistral and Nemotron answers in the retail UI instead of the
 application-rendered replacements, and correction of the misleading 24/24
 presentation. Publish only reviewed final answer text in a new hash-bound
@@ -30,7 +30,14 @@ build, six focused browser cases and all 54 lesson/view pages. Original-answer
 checks report Nemotron 10/11 (237-word Turn 3), with MiniMax fixed, Mistral fixed
 and Automatic each 11/11; the historical replacement-text score is not shown.
 Independent preservation/privacy and turn-attribution reviews report no blockers.
-Publication and production refresh results follow after completion.
+Implementation `50189b6` is pushed to `dev`; only the owned port-5193 guide was
+refreshed. Actual production browser inspection passes in both views, including
+all twelve condition/turn API combinations, exact committed supplement links,
+original-reply scores and the reduced selectors. Phoenix retains the same
+process identity and byte-identical service/import receipts. All 305 retained
+native files and the full pre-round audit prefix retain their hashes; the
+35-file staged credential/diff scan passes. The documentation-only completion
+records these results. `main` remains unchanged.
 
 **2 December 2026 — W8, Complete for developer review:** the
 user found the raw-content destination hard to read and explicitly requested

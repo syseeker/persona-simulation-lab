@@ -785,3 +785,16 @@ This entire 69,485-byte pre-W9 audit prefix retains SHA-256
 `eab77b09bcce2811ee2e4b40ac58409e2a4c195b7f1e717fefe637f1d89bc2d2`.
 The recoverable baseline and final preservation/production receipts are kept in
 the ignored dated W9 directories.
+
+
+W9 publication: implementation `50189b61d1bd083017518d1a6d5fdcd47f752ba2` is
+pushed to `origin/dev`, and only the owned guide server was refreshed. Actual
+production checks pass both views, reduced selectors, original-answer scores
+and all twelve retained condition/turn combinations. The supplemental GitHub
+file URL matches committed/local bytes; full lesson/Metadata responses retain
+zero raw-host URLs. No page errors or mutating inspection requests were observed.
+Phoenix's process identity and service/import bytes are unchanged, as are 305
+retained native files and this complete pre-W9 audit prefix. Independent review
+verified 882 protected tracked files; the final 35-file staged credential/diff
+scan passed. Main remains unchanged. This documentation-only completion preserves
+the runtime history, earlier failures and all private original evidence.

@@ -852,3 +852,31 @@ receipts/screenshots live under `.private/review/2026-12-02-original-retail-repl
 the separate 54-page receipt is under
 `.private/review/2026-12-02-original-model-replies/native-regression-5198/`.
 Publication and the owned production-guide refresh are recorded after completion.
+
+
+### Original-reply publication and production check
+
+Implementation [`50189b61d1bd083017518d1a6d5fdcd47f752ba2`](https://github.com/syseeker/persona-simulation-lab/commit/50189b61d1bd083017518d1a6d5fdcd47f752ba2)
+is pushed to `origin/dev`. The receipt-verified lab server at port 5193 was
+refreshed with the tested build, minimal environment and dotenv disabled; it
+inherits no inference credentials. Both actual production views pass the
+original-answer, three-choice routing, four-choice execution and three-turn
+controls. All twelve condition/turn responses have the expected disjoint
+subtrees or empty application-only view. The new supplement link uses readable
+GitHub HTML with exact committed/local byte equality; six full lesson/Metadata
+responses emit zero raw-host URLs. This is structural URL verification, not a
+repeat remote-availability audit.
+
+The production browser saw no page errors and only GET inspection requests.
+Screenshots include each view's distinct Turn 1/3 tools and the actual Nemotron
+word-limit failure. Phoenix remains PID 164577 with its original process identity
+and byte-identical service/import receipts; no import/restart occurred. All 305
+retained retail native files and the 69,485-byte pre-W9 audit prefix are unchanged.
+The independent preservation check covered 882 protected tracked files. The
+final staged scan covered all 35 changed/new public files with zero configured
+credential matches and a clean diff check. `main` remains unchanged.
+
+Production receipts are `production-verification.json`,
+`production-process-check.json` and `staged-scan.json` under the ignored W9
+review directory. The documentation-only completion adds no code, execution or
+recording changes.
