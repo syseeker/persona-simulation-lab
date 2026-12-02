@@ -2,7 +2,7 @@
 
 ## Authority and current state
 
-**2 December 2026 — W6, Verified; publication and running-page audit pending:** audit every current guide navigation
+**2 December 2026 — W6, Complete for developer review:** audited every current guide navigation
 link, including lesson, component, operation, condition and Metadata targets.
 Record unique targets separately from repeated placements. Distinguish invalid
 paths/anchors, HTTP errors, transient GitHub viewer failures, authentication and
@@ -13,6 +13,14 @@ user's captured GitHub error. Baseline `5cb56c4` is recoverable under
 `.private/history/2026-12-02-link-audit/`. Preserve the W5 graph, teaching content,
 SDK versions and execution state. Publish the verified round to `dev`, keeping
 `main` unchanged; inspection must never execute models or deployments.
+Implementation `bc903ab` is pushed to `dev`. All 438 unique rendered links passed
+the final running-page checks: 35 persistent GitHub viewer failures now use
+verified direct evidence files, with 339 evidence targets hardened in total.
+All 230 internal Metadata actions reached their intended scoped destinations.
+The dated verification record retains first failures, retries and the unrelated
+date-sensitive Python test failure; these results do not guarantee external
+service availability. The Git commit containing this completion entry records
+the documentation-only closeout.
 
 **2 December 2026 — W5, Complete for developer review:** improved only Integration Map spacing,
 orthogonal route directness, highlighted flow animation, line-kind distinction
@@ -75,6 +83,7 @@ Before a round, read this plan and the relevant specification, preserve a recove
 | W3 | Add the Metadata tab | Verified with usability finding open | W1 and W2 | Shared resolver, requested table and current inventories are verified; private-original navigation (5) and user acceptance remain open. |
 | A1 | Correct audit findings 1, 2, 3 and 6 | Complete | Read-only audit of `a4a5f73` | [Implementation 4881f79](https://github.com/syseeker/persona-simulation-lab/commit/4881f79166c5b751ecb5200c82391c53a1cc41cb) is pushed to `dev`; [original and full updated reports](docs/audits/2026-11-22-integration-audit.md) include the publication receipt. Findings 4/5/A9 and user acceptance remain open. |
 | W5 | Integration Map spacing, flow and labels | Complete for developer review | W4 baseline `c01883f` | [Implementation ce0c10c](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7); [verification](docs/verification.md#integration-map-readability--2-december-2026). All 60 map states and the refreshed production page passed; `main` unchanged. |
+| W6 | Guide link reliability and full navigation audit | Complete for developer review | W5 baseline `5cb56c4` | [Implementation bc903ab](https://github.com/syseeker/persona-simulation-lab/commit/bc903ab48e916a765747bf8723150675fbc6b2c8); [verification](docs/verification.md#guide-link-audit--2-december-2026). All 438 rendered targets and 230 internal Metadata actions verified; 35 persistent viewer failures mitigated. |
 
 ### A1 — Scoped audit corrections
 
@@ -335,7 +344,18 @@ records publication; developer acceptance remains open.
 - [x] Investigate the broader Python result: 789 passed, one pre-existing
   date-sensitive baking-course test fails after its 1 December closing date.
   Baseline/current match; leave unrelated catalogue/test bytes unchanged.
-- [ ] Check documentation, preservation, staged content and publish to `dev`.
-- [ ] Refresh only the owned guide; repeat the production UI inventory, verify
+- [x] Check documentation, preservation, staged content and publish to `dev`.
+- [x] Refresh only the owned guide; repeat the production UI inventory, verify
   actual final link targets and internal Metadata navigation, and report final
   checked/broken/resolved/remaining counts. Keep `main` and Phoenix unchanged.
+
+W6 publication: `bc903ab48e916a765747bf8723150675fbc6b2c8` is pushed to
+`origin/dev`. The refreshed port-5193 guide passed the same 1,383-state inventory
+with 3,583 anchor placements and 438 unique targets. Final HTTP/hash checks
+verified all targets, with zero remaining or unverified. All 230 internal
+Metadata actions passed their authored requirement/condition checks, across
+70 distinct destinations. Earlier 503/429 responses remain in the private audit;
+three final GitHub viewer resources passed a low-rate cooldown retry. No models,
+deployments, imports or unrelated UI changes were made. `main` remains
+`b49cd85b506848e2d3ac64372387b7c9408adb33`. The following completion commit
+changes documentation only. Developer acceptance remains open.

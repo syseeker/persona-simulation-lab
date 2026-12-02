@@ -532,7 +532,7 @@ preservation details. Developer UX acceptance remains open.
 
 ## Link reliability follow-up · 2 December 2026
 
-**UX-20261202-L01 — Implementing:** check all current guide navigation links,
+**UX-20261202-L01 — Verified:** check all current guide navigation links,
 with particular attention to GitHub source/configuration/evidence links from
 lessons and Metadata. Screenshots
 `codex-clipboard-1b1de919-cee7-4433-a69d-25073e0a3eee.png`,
@@ -543,3 +543,16 @@ targets and repeated placements separately; report confirmed failures, fixes,
 remaining errors and unverified targets. A working raw file or local Git object
 does not by itself prove GitHub's browser viewer worked. Preserve immutable
 recordings and private-source boundaries. Avoid unrelated copy/layout changes.
+
+Verification: 438 unique rendered targets across 1,383 UI states and 3,583
+placements. Of 59 initial GitHub 503 link failures, 35 persisted after retry;
+all 35 now bypass the failing viewer through hash-verified raw evidence files.
+The change hardens 339 rendered evidence targets. At the final check all 438
+targets worked, with zero remaining or unverified, including 37 external resources
+and eight actual Phoenix projects. The broader 526-resource raw-file check passed
+against each URL's committed bytes. All 230 internal Metadata actions resolved
+to the intended requirement and condition, across 70 distinct destinations.
+All 53 browser cases passed. The full Python suite retains one pre-existing
+date-sensitive course-closing test failure; no unrelated fix was bundled.
+Implementation `bc903ab` is published to `dev`; the dated verification record
+preserves error responses, retries, scope and the production-page receipts.

@@ -657,3 +657,33 @@ with zero skips, Svelte/TypeScript and production build. The full Python run has
 relevant file hashes match. The out-of-scope test/catalogue was not changed.
 The complete preceding audit remains intact; the private dated baseline retains
 its exact prefix length/hash. No model/deployment/scenario/import ran.
+
+
+### Final link-audit receipt · 2 December 2026
+
+Implementation `bc903ab48e916a765747bf8723150675fbc6b2c8` is published to
+`origin/dev`. The owned production guide was refreshed and the complete browser
+inventory repeated: 1,383 states, 3,583 anchor placements and 438 unique targets,
+with no application errors. All 438 targets passed the final HTTP/hash/project
+checks, with zero remaining failures or unverified targets. The 35 persistent
+pre-fix GitHub viewer failures now use verified raw evidence links; 24 other
+initial failures recovered on retry. The change hardens 339 rendered evidence
+targets while preserving code-page line anchors. Earlier 503 and 429 responses
+are retained, including three final viewer resources that passed after cooldown.
+No missing-file 404 was found; external availability is not guaranteed forever.
+
+All 526 actual mixed-revision raw evidence URLs matched their own committed
+bytes. Actual Designer configuration/output clicks opened HTTP 200 JSON with
+the expected hashes. All 230 internal Metadata actions were clicked and checked
+against their authored requirement and effective condition, reaching 70 distinct
+destinations with zero errors. These action destinations and the 328 explicit
+unavailable references are separate from the 438-link denominator.
+
+The full preceding 62,398-byte audit prefix retains SHA-256
+`e0228d5e8dcf04642ad1bada829e6ccdadd118afdc5651e29e4bcba999ebf382`.
+All 825 protected recording/history/web-source files and 389 retained native
+files remain unchanged. The 18 implementation files passed the staged-content
+scan. `main` remains `b49cd85b506848e2d3ac64372387b7c9408adb33`.
+The documentation-only completion commit closes W6; the unrelated date-sensitive
+Python failure and user review status remain explicit. Detailed receipts stay
+under ignored `.private/review/2026-12-02-link-audit/`.

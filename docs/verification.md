@@ -616,3 +616,52 @@ external/Phoenix checks and the date-sensitive-test diagnosis remain ignored
 under `.private/review/2026-12-02-link-audit/`. No scenario, model, deployment or
 trace import was run. Application/SDK/schema versions and recording bytes remain
 unchanged. These results do not imply continuous external-service availability.
+
+### Publication and final running-page link results
+
+Implementation [`bc903ab48e916a765747bf8723150675fbc6b2c8`](https://github.com/syseeker/persona-simulation-lab/commit/bc903ab48e916a765747bf8723150675fbc6b2c8)
+is pushed to `origin/dev`. Only the owned port-5193 production guide was refreshed;
+Phoenix was neither restarted nor reimported. The final actual Chromium inventory
+reproduced **1,383 states / 3,583 anchor placements / 438 unique targets**, with
+zero application errors. Actual Designer configuration and generated-output
+links were clicked from Metadata: both new tabs returned HTTP 200 JSON, matched
+their expected SHA-256 and contained no GitHub error page.
+
+All **339 rendered raw evidence targets** are covered by a broader check of
+**526 actual emitted raw URLs**, including retained historical interfaces.
+Every response was HTTP 200 and byte-exact against its own commit/path. Five
+intentional publication revisions remain represented; no historical URL was
+silently repinned. The remaining **99 rendered link targets** share 71 HTTP
+resources. All 71 passed after bounded retries: three GitHub viewer resources
+still returned 503/429 during the main pass, then all three returned HTTP 200
+without the unicorn page during a low-rate cooldown retry at 09:32 UTC. The
+earlier responses remain preserved. All 37 external targets and eight Phoenix
+project targets passed; Phoenix checks read actual project spans and trace IDs,
+not just the application shell. These overlapping groups are not added together.
+
+Final result: **438/438 rendered targets verified; zero remaining failures and
+zero unverified targets**. All **35/35 persistent pre-fix failures** are mitigated
+by direct evidence URLs; 24 initial failures recovered on retry. The implementation
+hardens 339 evidence targets in total and preserves GitHub source-code anchors.
+No missing-file 404 was found. This is a measured audit result at the stated
+time, not a claim that GitHub's external service has been repaired permanently.
+
+Internal navigation was checked separately: **all 230 Metadata button contexts**
+were clicked and resolved to **70 distinct destinations** with the intended
+scenario, effective condition and authored CAP requirement. The browser made
+940 GETs and reported zero errors; three further GETs independently cross-checked
+all 230 authored IDs and condition bindings, including run-owned Switchyard
+aggregates. The 328 unavailable-reference placements have no URL and remain
+explicitly unavailable, rather than being counted as working or broken links.
+
+Private receipts include `final-raw-evidence.json`, `after-navigation-http.json`,
+`after-github-cooldown-retry.json`, `production-designer-popup.json`,
+`internal-action-verification.json` and `internal-target-assertions.json` under
+the dated audit directory. All 825 protected recording/history/web-source files,
+389 retained native files and the complete 62,398-byte preceding audit prefix
+remain unchanged; prefix SHA-256 is
+`e0228d5e8dcf04642ad1bada829e6ccdadd118afdc5651e29e4bcba999ebf382`.
+The implementation's 18 staged files passed the scope/credential scan. The
+completion commit changes documentation only and keeps remote `main` at
+`b49cd85b506848e2d3ac64372387b7c9408adb33`. No model, scenario, deployment or
+trace import was executed during inspection.
