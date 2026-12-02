@@ -205,7 +205,7 @@ def test_public_url_requires_exact_committed_bytes_without_falling_back_to_worki
 
     monkeypatch.setattr(guide.subprocess, 'check_output', git_show)
     url = guide._public_url(path, digest(body), 'https://github.com/example/lab', revision)
-    assert url == f'https://raw.githubusercontent.com/example/lab/{revision}/{path.relative_to(tmp_path)}'
+    assert url == f'https://github.com/example/lab/blob/{revision}/{path.relative_to(tmp_path)}'
     assert calls[0][0] == ['git', 'show', f'{revision}:{path.relative_to(tmp_path)}']
     assert guide._public_url(path, digest(b'changed'), 'https://github.com/example/lab', revision) is None
     monkeypatch.setattr(guide.subprocess, 'check_output', lambda *_args, **_kwargs: (_ for _ in ()).throw(

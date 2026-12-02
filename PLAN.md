@@ -2,6 +2,21 @@
 
 ## Authority and current state
 
+**2 December 2026 — W8, Verified restoration; publication pending:** the
+user found the raw-content destination hard to read and explicitly requested
+normal GitHub views. This supersedes W6's raw-host navigation choice. Restore
+revision-pinned `github.com/.../blob/...` links through the shared evidence URL
+helper; preserve exact-byte guards, code anchors, local previews, recording
+packs and W7's Phoenix date ranges. Baseline `ac8e488` is saved under
+`.private/history/2026-12-02-readable-github-links/`. Verify the actual readable
+Designer pages and all lesson/Metadata URL expectations. Change no teaching
+content, graph, layout, dependencies or execution data. Publish to `dev` and
+refresh only the owned guide; keep `main` and Phoenix unchanged.
+The initial four-case browser run passed; a repeat remote check and a bounded
+ordinary-versus-Code-view comparison reproduced GitHub 503s. Keep normal file
+pages as explicitly requested, preserve those failures, and do not claim that
+changing the URL restores continuous GitHub availability.
+
 **2 December 2026 — W7, Complete for developer review:** the user
 reported zero traces on Phoenix's project page. Read-only API and browser checks
 confirm all 94 spans / ten trace groups / nine projects are present, with original
@@ -101,6 +116,7 @@ Before a round, read this plan and the relevant specification, preserve a recove
 | W5 | Integration Map spacing, flow and labels | Complete for developer review | W4 baseline `c01883f` | [Implementation ce0c10c](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7); [verification](docs/verification.md#integration-map-readability--2-december-2026). All 60 map states and the refreshed production page passed; `main` unchanged. |
 | W6 | Guide link reliability and full navigation audit | Complete for developer review | W5 baseline `5cb56c4` | [Implementation bc903ab](https://github.com/syseeker/persona-simulation-lab/commit/bc903ab48e916a765747bf8723150675fbc6b2c8); [verification](docs/verification.md#guide-link-audit--2-december-2026). All 438 rendered targets and 230 internal Metadata actions verified; 35 persistent viewer failures mitigated. |
 | W7 | Keep historical Phoenix traces visible | Complete for developer review | W6 baseline `4931bcb` | [Implementation 96ea00c](https://github.com/syseeker/persona-simulation-lab/commit/96ea00cc18646d972354b78a4e0ae5865be9d024); [verification](docs/verification.md#historical-phoenix-date-filter--2-december-2026). Nine project views, ten trace details and all 94 retained spans verified. |
+| W8 | Restore readable GitHub evidence pages | Verified restoration; publication pending | W7 baseline `ac8e488` | Readable pages restored with exact pins/guards. Initial four browser cases passed; repeated GitHub 503s remain external and explicit. |
 
 ### A1 — Scoped audit corrections
 
@@ -400,3 +416,18 @@ the same owned process, with all 94 original records and the import receipt
 unchanged. Code tests, independent response comparison and the seven-file
 publication scan passed. The subsequent documentation-only completion preserves
 `main` and records the production results; it does not assert user acceptance.
+
+
+## W8 amendment · 2 December 2026 · Readable GitHub evidence
+
+- [x] Save recoverable `ac8e488` baseline, protected hashes and full audit prefix.
+- [x] Restore the shared helper's readable, exact-commit file-page destination;
+  preserve every existing hash/path guard and interface field.
+- [x] Verify current lessons/Metadata and retained artifact outputs contain no
+  raw-host URLs; validate every referenced commit, path and source line.
+- [x] Pass focused Python and browser checks, including the two actual readable
+  Designer configuration/output pages with matching public-file hashes.
+- [ ] Check documentation, protected records and staged content; publish to
+  `dev`, preserving `main` and all unrelated UI/execution data.
+- [ ] Refresh only the owned guide and verify actual production links; leave
+  Phoenix and its historical date ranges/imports unchanged.

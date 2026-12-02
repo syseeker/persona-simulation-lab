@@ -150,8 +150,8 @@ the new defaults; dragging headers and **Save layout** remain available.
 
 ## Opening saved files · 2 December 2026
 
-Saved evidence now opens the exact published file contents on GitHub's raw-file
-host. This avoids GitHub's file-viewer error page without changing the saved
-file, its revision or its checksum. Code links still open the GitHub source page
-at the relevant line. Metadata's file purpose and privacy descriptions remain
-available before opening a file. Viewing either kind of link never reruns it.
+Saved evidence opens the readable GitHub file page at its exact published
+revision. The file, revision and checksum remain unchanged. Code links open
+the GitHub source page at the relevant line. Metadata's file purpose and privacy
+descriptions remain available before opening a file. Viewing either kind of link
+never reruns it.

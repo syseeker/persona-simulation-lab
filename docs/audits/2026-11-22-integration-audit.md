@@ -715,3 +715,14 @@ scan found no credential exposure. This entire pre-round 65,838-byte audit prefi
 retains SHA-256 `aa41c8c43ad32446f4c385a1c28d3d7529fcd53620fa1aba2ec88941d6fb59e3`.
 The documentation-only completion records actual production verification while
 leaving `main`, immutable packs and the original session-ID absence unchanged.
+
+
+## Readable GitHub links correction · 2 December 2026
+
+The user rejected primary raw-content links as difficult to read. W8 restores
+normal, exact-revision GitHub file pages through the shared URL helper. This
+supersedes the W6 navigation choice without changing its recorded HTTP evidence.
+Commit/path checks, hash guards, canonical links, local previews and W7's fixed
+Phoenix date ranges remain intact. Baseline `ac8e488` and this full preceding
+audit are recoverable before editing. No new viewer, recording changes, SDK
+upgrade, scenario execution or unrelated teaching/graph changes are included.

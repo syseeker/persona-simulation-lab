@@ -102,7 +102,7 @@ def test_supplement_links_only_to_exact_committed_evidence(saved_run, monkeypatc
         (root / command[-1].split(':', 1)[1]).read_bytes() if committed_matches else b'changed committed bytes')
     result = reader.companion('dreamjob', run_id, root=root)
     for artifact in result['artifacts']:
-        expected = (f'https://raw.githubusercontent.com/example/lab/{revision}/'
+        expected = (f'https://github.com/example/lab/blob/{revision}/'
                     f'recordings/review-context/dreamjob/{run_id}/{artifact["path"]}')
         assert artifact['url'] == (expected if committed_matches else None)
         assert artifact['link_status'] == ('committed' if committed_matches else 'not-committed')

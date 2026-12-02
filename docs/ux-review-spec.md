@@ -575,3 +575,14 @@ expected trace IDs, and all ten trace details open from their visible rows. The
 fixed project-list window shows all ten groups. All 94 retained IDs, parents and
 timestamps match the import, with no page errors, reimport or Phoenix restart.
 The date issue is resolved; zero sessions remains an accurate absent-ID result.
+
+## Readable GitHub evidence links · 2 December 2026
+
+**UX-20261202-L02 — Implementing:** the user found the raw GitHub content hard
+to read and requested proper non-raw pages. Restore the normal GitHub file view
+for every primary evidence link. This explicitly supersedes L01's raw-host
+destination, while retaining its path/commit/integrity checks and historical
+failure evidence. Preserve code anchors, Metadata scope, local preview APIs,
+immutable recordings, Phoenix historical ranges and all unrelated UI/content.
+Verify the actual readable Designer configuration/output pages and the shared
+lesson/Metadata destinations; no automatic raw fallback or new viewer.

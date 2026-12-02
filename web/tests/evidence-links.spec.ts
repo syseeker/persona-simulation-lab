@@ -1,10 +1,11 @@
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {expect,test,type Page} from '@playwright/test';
 
 const repository='syseeker/persona-simulation-lab';
-const rawEvidence=new RegExp(`^https://raw\\.githubusercontent\\.com/${repository}/[a-f0-9]{40}/recordings/`);
+const readableEvidence=new RegExp(`^https://github\\.com/${repository}/blob/[a-f0-9]{40}/recordings/`);
 const scenarios=['photography','boardgames','dreamjob'];
 async function stage(page:Page,target:number){
   const current=Number((await page.getByTestId('step-counter').innerText()).match(/Step (\d+)/)?.[1]);
@@ -15,7 +16,7 @@ async function links(page:Page){
 }
 function evidenceLinks(urls:string[]){
   const evidence=urls.filter(url=>url.includes(`/${repository}/`)&&new URL(url).pathname.includes('/recordings/'));
-  for(const url of evidence)expect(url).toMatch(rawEvidence);
+  for(const url of evidence)expect(url).toMatch(readableEvidence);
   return evidence;
 }
 function sourceLinks(urls:string[]){
@@ -37,7 +38,7 @@ test.beforeEach(async({page})=>{
   });
 });
 
-for(const scenario of scenarios)test(`${scenario}: lessons and every Metadata condition open raw pinned evidence while code keeps line anchors`,async({page,request})=>{
+for(const scenario of scenarios)test(`${scenario}: lessons and every Metadata condition open readable pinned GitHub evidence while code keeps line anchors`,async({page,request})=>{
   test.setTimeout(120000);
   const contextResponse=await request.get(`/api/journey/lesson?scenario_id=${scenario}`);
   const inventoryResponse=await request.get(`/api/journey/metadata?scenario_id=${scenario}`);
@@ -73,9 +74,9 @@ for(const scenario of scenarios)test(`${scenario}: lessons and every Metadata co
   }
 });
 
-test('the reported Designer configuration and its generated output open the exact public bytes without the GitHub file viewer',async({page,context,request})=>{
+test('the reported Designer configuration and generated output open readable GitHub file views backed by their exact recorded bytes',async({page,context,request})=>{
   test.skip(process.env.LAB_REVIEW_REMOTE_EVIDENCE!=='1','Set LAB_REVIEW_REMOTE_EVIDENCE=1 for the explicit two-file public-network check.');
-  test.setTimeout(90000);
+  test.setTimeout(120000);
   const response=await request.get('/api/journey/metadata?scenario_id=dreamjob');
   expect(response.ok()).toBe(true);const inventory=await response.json();
   const artifacts=inventory.rows.flatMap((row:any)=>row.artifacts||[]);
@@ -87,18 +88,51 @@ test('the reported Designer configuration and its generated output open the exac
   await expect(page.locator('tr[data-requirement]').first()).toBeAttached();
   for(const filename of filenames){
     const artifact=artifacts.find((artifact:any)=>artifact.url?.endsWith('/'+filename));
-    expect(artifact).toBeDefined();expect(artifact.url).toMatch(rawEvidence);
-    await expect(page.locator('.metadata-page').locator(`a[href="${artifact.url}"]`).first()).toBeAttached();
-    const remote=await context.newPage();
+    expect(artifact).toBeDefined();expect(artifact.url).toMatch(readableEvidence);
+    const parsed=new URL(artifact.url),[,revision,publicPath]=new RegExp(`^/${repository}/blob/([a-f0-9]{40})/(.+)$`).exec(decodeURIComponent(parsed.pathname))!;
+    expect(publicPath).toBe('recordings/captures/dreamjob/8ce3ace2-0bb4-46f7-898c-795bc7da4794/baseline/36ce4b28-f20a-402b-9c25-b960aa5d7c40/'+filename);
+    const committed=execFileSync('git',['show',`${revision}:${publicPath}`],{cwd:resolve('..')});
+    expect(createHash('sha256').update(committed).digest('hex')).toBe(artifact.sha256);
+    expect(committed.equals(readFileSync(resolve('..',publicPath)))).toBe(true);
+    expect(()=>JSON.parse(committed.toString('utf8'))).not.toThrow();
+    const link=page.locator('.metadata-page').locator(`a[href="${artifact.url}"]`).first();
+    for(const details of await link.locator('xpath=ancestor::details').all()){
+      if(await details.getAttribute('open')===null)await details.locator(':scope > summary').click();
+    }
+    await expect(link).toBeVisible();
+    const [remote,initial]=await Promise.all([
+      context.waitForEvent('page'),
+      context.waitForEvent('response',response=>response.url()===artifact.url&&response.request().resourceType()==='document'),
+      link.click()
+    ]);
+    const attempts:{attempt:number;url:string;status:number;content_type:string|undefined}[]=[];
     try{
-      const file=await remote.goto(artifact.url,{waitUntil:'domcontentloaded',timeout:30000});
-      expect(file?.ok()).toBe(true);expect(file?.headers()['content-type']).not.toContain('text/html');
-      const bytes=await file!.body();
-      expect(createHash('sha256').update(bytes).digest('hex')).toBe(artifact.sha256);
-      const publicPath=decodeURIComponent(new URL(artifact.url).pathname).split('/recordings/')[1];
-      expect(bytes.equals(readFileSync(resolve('..','recordings',publicPath)))).toBe(true);
-      expect(()=>JSON.parse(bytes.toString('utf8'))).not.toThrow();
+      let file=initial;
+      for(let attempt=1;attempt<=2;attempt++){
+        attempts.push({attempt,url:file.url(),status:file.status(),content_type:file.headers()['content-type']});
+        if(attempt===2||![429,503].includes(file.status()))break;
+        const retryAfter=file.headers()['retry-after'],seconds=retryAfter?Number(retryAfter):2;
+        if(!Number.isFinite(seconds)||seconds>5)break;
+        await remote.waitForTimeout(Math.max(1000,seconds*1000));
+        const retry=await remote.reload({waitUntil:'domcontentloaded',timeout:20000});
+        expect(retry).not.toBeNull();file=retry!;
+      }
+      expect(file.ok(),JSON.stringify(attempts)).toBe(true);
+      expect(file.headers()['content-type']).toContain('text/html');
+      await remote.waitForLoadState('domcontentloaded');
+      await expect(remote).toHaveURL(artifact.url);
+      await expect(remote.locator('main')).toContainText(filename,{useInnerText:true});
+      await expect(remote.getByText('Raw',{exact:true}).first()).toBeVisible();
+      for(const field of ['preferred_brands','monthly_salary_range_sgd','learning_situation']){
+        await expect(remote.locator('main')).toContainText(field,{useInnerText:true});
+      }
+      await expect(remote.locator('main')).toContainText(filename.includes('configuration')?'NeMo Data Designer':'hypothesis',{useInnerText:true});
       await expect(remote.locator('body')).not.toContainText('unicorn');
-    }finally{await remote.close();}
+    }finally{
+      const receipt=test.info().outputPath(filename+'-github-attempts.json');
+      writeFileSync(receipt,JSON.stringify(attempts,null,2)+'\n');
+      await test.info().attach(filename+'-github-attempts',{path:receipt,contentType:'application/json'});
+      await remote.close();
+    }
   }
 });

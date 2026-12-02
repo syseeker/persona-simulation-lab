@@ -156,12 +156,14 @@ storage, with no credentials, private UserSim prompts, source records or reasoni
 
 ## Published evidence link reliability · 2 December 2026
 
-On public GitHub, evidence artifact `url` values open the revision-pinned
-`raw.githubusercontent.com` file directly. Source-code links still use GitHub
-blob pages and line anchors. Recording artifact `github_url` retains its normal
-GitHub permalink, and `preview_url` retains the run-scoped local reader. These
-fields remain separate for existing API consumers. Other repository hosts keep
-their existing blob route. No worker/CLI protocol version changes.
+Evidence artifact `url` values open readable, revision-pinned repository file
+pages (`github.com/OWNER/REPO/blob/COMMIT/PATH` on public GitHub). This restores
+the user's preferred reading view and supersedes the earlier raw-host choice.
+Source-code links keep their line anchors. Recording artifact `github_url`
+retains its canonical GitHub permalink, and `preview_url` retains the run-scoped
+local reader. These fields remain separate for existing API consumers. Other
+repository hosts keep their existing blob route. No worker/CLI protocol version
+changes or automatic raw-content fallback.
 
 The URL helper accepts an exact commit hash, validates repository/path syntax
 and escapes literal path characters. Existing callers retain their manifest and

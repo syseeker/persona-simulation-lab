@@ -211,3 +211,16 @@ recording packs or add a live proxy, inference, import or background link pollin
 First-attempt failures, retries, direct-file hashes and final navigation results
 are recorded separately; successful raw access does not relabel the original
 503 as a missing path or claim that GitHub's service was repaired.
+
+
+## 2 December 2026 · Restore readable GitHub evidence pages
+
+The user rejected raw-content links because they make evidence harder to read.
+This explicitly supersedes the preceding bypass decision: primary links return
+to readable GitHub file pages, pinned to the same exact commits and paths.
+Retain all committed-byte/manifest guards, source-code anchors, canonical
+permalinks and local preview compatibility. Do not silently redirect readers to
+raw content or add a new viewer. The earlier 503 responses remain historical
+evidence of GitHub availability failures; restoring readable pages does not
+claim to repair GitHub's service. Preserve Phoenix's fixed historical dates and
+all unrelated UI, content, recordings and SDK versions.

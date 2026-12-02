@@ -1,4 +1,4 @@
-"""Evidence can bypass GitHub rendering while preserving pinned, portable links."""
+"""Evidence opens readable repository pages with pinned, portable links."""
 import pytest
 
 from learning_lab.guide_sources import published_file_url
@@ -7,14 +7,14 @@ from learning_lab.guide_sources import published_file_url
 REVISION = '1' * 40
 
 
-def test_github_evidence_uses_raw_content_with_literal_path_characters_escaped():
+def test_github_evidence_uses_file_pages_with_literal_path_characters_escaped():
     assert published_file_url('https://GitHub.com/example/lab', REVISION,
                               'recordings/a space/100% ready#1.json') == (
-        f'https://raw.githubusercontent.com/example/lab/{REVISION}/'
+        f'https://github.com/example/lab/blob/{REVISION}/'
         'recordings/a%20space/100%25%20ready%231.json')
     assert published_file_url('https://github.com/example/lab', 'a' * 64,
                               'recordings/events.jsonl') == (
-        f'https://raw.githubusercontent.com/example/lab/{"a" * 64}/recordings/events.jsonl')
+        f'https://github.com/example/lab/blob/{"a" * 64}/recordings/events.jsonl')
 
 
 @pytest.mark.parametrize('host', ['github.company.example', 'github.com.example'])

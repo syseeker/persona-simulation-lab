@@ -733,3 +733,39 @@ credential scan. The complete 65,838-byte pre-W7 audit prefix retains SHA-256
 `aa41c8c43ad32446f4c385a1c28d3d7529fcd53620fa1aba2ec88941d6fb59e3`.
 The documentation-only completion commit records these checks; `main` remains
 `b49cd85b506848e2d3ac64372387b7c9408adb33`.
+
+## Readable GitHub file pages restored · 2 December 2026
+
+The user rejected W6's raw-host reading experience. W8 supersedes that destination
+choice and restores exact-revision GitHub file pages through the shared evidence
+helper. All manifest/committed-byte checks, code anchors, canonical metadata,
+local previews and W7 Phoenix links remain intact. The earlier 503 audit is
+retained as historical evidence; this change does not repair GitHub's service.
+
+Candidate verification passed **116 focused Python tests** and the initial
+**four-case browser run**. The latter covers all 54 lesson/view pages and every Metadata condition,
+plus actual clicks on the two Designer files from the user's screenshot/review.
+Both opened readable GitHub HTML pages with their expected JSON fields, exact
+commit/path and local/Git-blob SHA-256 checks. No raw-host fallback is used.
+Fresh lesson/Metadata and retained recording interfaces emitted **zero raw-host
+URLs**. All **594 distinct own-repository file/line targets** in that broader API
+scope resolve to existing committed paths and valid anchors; these are structural
+checks, not 594 network requests or a repeat of W6's full HTTP inventory.
+
+Ruff, local documentation/anchor checks and immutable archive verification pass.
+Baseline `ac8e488` and full pre-round audit hashes are saved under ignored dated
+history. Implementation publication and the refreshed production-page results
+are recorded after completion. No inference, scenario, deployment or import is
+run, and no teaching, graph, layout, dependency or recording changes are included.
+
+A later rerun of the remote-only case failed correctly: the configuration page
+returned GitHub 503/unicorn on both permitted attempts. A bounded comparison of
+both Designer pages with their ordinary and `?plain=1` Code-view URLs returned
+four further 503s, with the same error-page hash and distinct request IDs.
+The Code-view parameter therefore is not adopted as an unproven workaround.
+The initial assertions establish successful readable 2xx HTML views; their
+body-only HTTP attachments were not persisted, so exact initial status codes
+are not retroactively claimed. The later failures and initial test output are
+preserved separately. Restoring the user's preferred destinations is verified;
+GitHub's current remote availability remains intermittent, and no fully green
+latest remote-check claim is made. No automatic raw fallback is introduced.

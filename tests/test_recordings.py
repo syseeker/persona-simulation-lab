@@ -51,7 +51,7 @@ def test_checked_in_recording_works_without_local_runs(tmp_path, monkeypatch):
     usage = next(item for item in result["artifacts"] if item["path"] == "usage.json")
     assert (
         usage["url"]
-        == f"https://raw.githubusercontent.com/example/review/{'1' * 40}/recordings/photography/{identity}/usage.json"
+        == f"https://github.com/example/review/blob/{'1' * 40}/recordings/photography/{identity}/usage.json"
     )
     assert usage['github_url'] == f"https://github.com/example/review/blob/{'1' * 40}/recordings/photography/{identity}/usage.json"
     assert usage['preview_url'].startswith('/api/journey/artifact?')

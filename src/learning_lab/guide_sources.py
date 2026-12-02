@@ -145,11 +145,11 @@ def repository_url() -> str | None:
 
 
 def published_file_url(repository: str | None, revision: str | None, relative: str) -> str | None:
-    """Open committed evidence directly, without GitHub's file-rendering page.
+    """Open committed evidence in its repository's readable file page.
 
     Callers retain responsibility for manifest and committed-byte checks. Code
-    links keep their separate GitHub line-anchor URLs. Other repository hosts
-    retain the existing blob route rather than guessing their raw-file API.
+    links keep their separate line-anchor URLs; evidence uses the same pinned
+    file-page route without switching readers to a raw-content host.
     """
     if (not isinstance(repository, str) or not isinstance(revision, str)
             or not re.fullmatch(r'(?:[a-f0-9]{40}|[a-f0-9]{64})', revision)
@@ -170,8 +170,6 @@ def published_file_url(repository: str | None, revision: str | None, relative: s
             or any(part in {'.', '..'} for part in path.split('/'))):
         return None
     encoded = quote(relative, safe='/')
-    if host == 'github.com':
-        return f'https://raw.githubusercontent.com/{path}/{revision}/{encoded}'
     return f'https://{host}/{path}/blob/{revision}/{encoded}'
 
 
