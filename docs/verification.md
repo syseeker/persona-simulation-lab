@@ -529,3 +529,24 @@ retains SHA-256 `28a18c7ba239232d6818af6ccef90220bd3caeba69d7345a7976afb29f7e75b
 No inference, scenario execution, deployment, trace import or SDK upgrade was
 performed. Application version remains v0.3.0; publication and owned production
 review refresh are tracked in W5. These are technical checks, not UX acceptance.
+
+
+### Publication and running-page check
+
+Implementation [`ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7`](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7)
+was pushed to `origin/dev`; remote `main` was read back unchanged at
+`b49cd85b506848e2d3ac64372387b7c9408adb33`. All 15 staged files passed the
+scope/credential scan with no findings. Protected hashes and the complete audit
+prefix were verified again. No runtime output or new recording was published.
+
+Only the owned production review server at `http://127.0.0.1:5193/` was refreshed,
+using the verified build without inference credentials or dotenv loading. Its
+previous ownership receipt/log remain available. Actual Chromium inspection
+verified both views, distinct line patterns, borderless labels, stable routes
+when labels toggle, advancing highlighted markers, reduced-motion suppression
+and static overview. Selected demo IDs match. All 70 available source links
+identify the implementation revision. The smoke made six API GETs, zero writes
+and produced zero page errors. Its screenshots and receipt remain private.
+Phoenix at `http://127.0.0.1:6006/` still responds; it was neither restarted nor
+reimported by this round. The following documentation-only completion commit
+closes W5's publication checklist.

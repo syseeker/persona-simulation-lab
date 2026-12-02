@@ -2,7 +2,7 @@
 
 ## Authority and current state
 
-**2 December 2026 — W5, Verified; publication pending:** improve only Integration Map spacing,
+**2 December 2026 — W5, Complete for developer review:** improved only Integration Map spacing,
 orthogonal route directness, highlighted flow animation, line-kind distinction
 and label presentation. The user reviewed all nine steps in both views plus the
 two overview states. Preparation keeps its separate meaning with long dashes;
@@ -11,8 +11,9 @@ remain static. Labels lose their borders and stay beside their own lines.
 Recoverable baseline: `c01883f`, under
 `.private/history/2026-12-02-graph-readability/`. Preserve genuinely customized
 saved layouts, existing titles/body text, recording evidence and SDK versions.
-Verify all 60 scenario/view/step-or-overview states and representative managed,
-dragged, saved and narrow layouts before publishing this round to `dev`.
+All 60 scenario/view/step-or-overview states and representative managed,
+dragged, saved and narrow layouts passed. Implementation `ce0c10c` is pushed to
+`dev`, and the refreshed production review page passed actual Chromium inspection.
 
 **Last amended: 2 December 2026. This is the single active delivery plan.** The [canonical North Star](docs/project-goals.md) remains unchanged. It defines why the project exists; this file defines what happens next and how progress is tracked.
 
@@ -61,7 +62,7 @@ Before a round, read this plan and the relevant specification, preserve a recove
 | W2 | Comprehensive teaching UX revision | Partial; user review pending | W1 | Core redesign is implemented. The [append-only audit](docs/audits/2026-11-22-integration-audit.md) retains unfinished UserSim teaching (4) and managed component-proof scope (A9); technical coverage does not establish all teaching requirements or user acceptance. |
 | W3 | Add the Metadata tab | Verified with usability finding open | W1 and W2 | Shared resolver, requested table and current inventories are verified; private-original navigation (5) and user acceptance remain open. |
 | A1 | Correct audit findings 1, 2, 3 and 6 | Complete | Read-only audit of `a4a5f73` | [Implementation 4881f79](https://github.com/syseeker/persona-simulation-lab/commit/4881f79166c5b751ecb5200c82391c53a1cc41cb) is pushed to `dev`; [original and full updated reports](docs/audits/2026-11-22-integration-audit.md) include the publication receipt. Findings 4/5/A9 and user acceptance remain open. |
-| W5 | Integration Map spacing, flow and labels | Verified; publication pending | W4 baseline `c01883f` | [Dated graph feedback](docs/ux-review-spec.md#integration-map-follow-up--2-december-2026); graph-only scope, current verification and publication tracked below. |
+| W5 | Integration Map spacing, flow and labels | Complete for developer review | W4 baseline `c01883f` | [Implementation ce0c10c](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7); [verification](docs/verification.md#integration-map-readability--2-december-2026). All 60 map states and the refreshed production page passed; `main` unchanged. |
 
 ### A1 — Scoped audit corrections
 
@@ -290,7 +291,17 @@ recording evidence. Baseline `c01883f` is recoverable locally before this round.
   change only through an explicit Reset layout.
 - [x] Verify all 60 scenario/view/lesson-or-overview states plus managed boundaries,
   representative header dragging, saved/reloaded layouts and narrow sizes.
-- [ ] Finish regression/documentation/preservation checks and staged-content scan;
+- [x] Finish regression/documentation/preservation checks and staged-content scan;
   commit and push the verified round to `dev`, keeping `main` unchanged.
-- [ ] Refresh only the owned review server at port 5193 and inspect the actual
+- [x] Refresh only the owned review server at port 5193 and inspect the actual
   production page. Leave Phoenix and recorded execution untouched.
+
+
+W5 publication: implementation `ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7` was
+pushed to `origin/dev`. Remote `main` remains
+`b49cd85b506848e2d3ac64372387b7c9408adb33`. All 15 staged implementation files
+passed the scope/credential scan. Actual Chromium inspection of the refreshed
+production server on `http://127.0.0.1:5193/` verified the new graph behaviour,
+matching source links, six API GETs, zero writes and zero page errors. Phoenix
+remains available and unchanged. This documentation-only completion commit
+records publication; developer acceptance remains open.

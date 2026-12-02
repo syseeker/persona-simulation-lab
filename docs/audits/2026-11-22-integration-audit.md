@@ -617,3 +617,17 @@ The complete earlier review history remains intact. No model/scenario/deployment
 rerun, trace import, dependency upgrade or unrelated redesign occurred. The
 application remains v0.3.0. Publication is tracked in W5; developer acceptance
 remains open.
+
+
+### Publication receipt · 2 December 2026
+
+Graph implementation [`ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7`](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7)
+is pushed to `origin/dev`. Remote `main` remains
+`b49cd85b506848e2d3ac64372387b7c9408adb33`. All 15 staged files passed the
+scope/credential scan. The refreshed owned port-5193 production page passed
+actual Chromium inspection of both graph views and new motion/label behaviour,
+with six API GETs, zero writes and zero page errors. All 70 available source
+links identify that implementation revision. Phoenix remains available without
+restart or import. The full preceding audit prefix and protected hashes were
+reverified; the subsequent documentation-only completion commit closes W5's
+publication checklist without asserting user acceptance.
