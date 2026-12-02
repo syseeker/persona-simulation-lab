@@ -128,3 +128,21 @@ are grouped by hash and semantic role/schema, while distinct results retain thei
 condition-specific links. Each artifact explains its producer, consumer, input/output
 purpose and representation. Two new hash-bound managed configuration companions
 recover previously omitted public settings without rewriting the original packs.
+
+## Integration Map spacing and flow · 2 December 2026
+
+The map has wider local corridors and straighter orthogonal connections in both
+views. Preparation uses long dashes; request/response uses a solid line. Evidence
+uses short dashes and deployment control uses dots. The legend repeats these
+patterns. Borderless labels sit beside, or interrupt only, their own connection.
+Switching arrow labels off leaves the routes in place.
+
+Highlighted connections have moving direction markers. They explain the selected
+flow through saved evidence; they do not send requests. Overview states remain
+still, and reduced-motion preferences disable the markers. Choosing a person
+can highlight only that card before the next step prepares a transfer.
+
+Saved layouts with customized positions keep their positions and viewport.
+Saved positions that exactly match the preceding defaults adopt the wider
+layout and fit to view. Use **Reset layout** to replace custom positions with
+the new defaults; dragging headers and **Save layout** remain available.

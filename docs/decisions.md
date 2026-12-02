@@ -181,3 +181,19 @@ does not run Fabric/UserSim/Helix/model execution. Missing managed payloads/end
 times and missing Relay parents remain explicit. The application release becomes
 v0.3.0 · Developer review, with backend/web metadata synchronized; this does not
 change protocol versions or imply final UX acceptance.
+
+## 2 December 2026 · Integration Map readability
+
+The user requested wider block spacing, restored flow animation, distinct
+preparation/request lines and borderless labels near their connections. This
+explicitly supersedes the previous no-animation choice for highlighted teaching
+flows. Keep overview and reduced-motion states static; animate a small marker
+over the selected path so its underlying dash pattern remains distinguishable.
+The animation explains saved flow and never represents a newly executed request.
+
+Increase local corridors modestly and prefer fewer bends. Route label placement
+through nearby whitespace before using an outer fallback for genuinely crowded
+custom layouts. Keep labels clear of cards, group headers, other labels and
+other connections. Preserve card dimensions, teaching content, existing colours,
+runtime evidence and custom saved positions. Only exact preceding default
+positions migrate automatically; Reset layout remains explicit for custom work.

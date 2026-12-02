@@ -585,3 +585,35 @@ course-tool evidence usable while Phoenix was stopped. Its link disappeared and
 returned after the owned service restarted. All 94 records persisted with no
 import. Both new managed configuration links rendered without unavailable states
 or page errors. The guide and local Phoenix remain running for review.
+
+
+## Integration Map follow-up · 2 December 2026
+
+The user requested wider block spacing, restored data-flow motion, distinct
+preparation/request lines and borderless nearby labels. This round changes only
+the graph, its matching legend and supporting tests/documentation. It does not
+reassess or erase the earlier findings or change the teaching text/evidence.
+
+The six default maps now have no outside-layout label detours. Retail bends
+fall from 76 to 40 in Simplified and 92 to 64 in Detailed. Labels stay close to
+their own connection and clear of cards, group headers and other labels/lines.
+Highlighted markers move; the underlying line categories remain visible.
+Overview and reduced-motion states stay still. Exact old default positions
+migrate and refit; moved-node layouts retain positions and viewport. Manually
+saved pan/zoom with unchanged old positions is refitted by that narrow migration.
+
+Verification passed: 71 web unit tests, all 49 distinct browser cases (including
+an explicit installed-dataset opt-in pass), all 60 scenario/view/lesson-or-overview
+states, moved/saved and managed layouts, three viewport widths, Svelte/TypeScript,
+production build, local documentation links and archive integrity. Normal
+inspection produced no write requests. Detailed fitted text still requires zoom;
+retail's wider Detailed layout reduces the fitted title size by about five
+percent, while removing the previous long outer label lanes.
+
+All 754 tracked recording/history files and 389 retained native files remain
+unchanged. This audit's entire **59,618-byte preceding prefix** retains SHA-256
+`28a18c7ba239232d6818af6ccef90220bd3caeba69d7345a7976afb29f7e75bd`.
+The complete earlier review history remains intact. No model/scenario/deployment
+rerun, trace import, dependency upgrade or unrelated redesign occurred. The
+application remains v0.3.0. Publication is tracked in W5; developer acceptance
+remains open.

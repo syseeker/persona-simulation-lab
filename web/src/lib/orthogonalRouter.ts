@@ -38,7 +38,7 @@ function sides(a:Rect,b:Rect):[Side,Side]{
 }
 function port(r:Rect,side:Side,index:number,count:number):Point{
   const horizontal=side==='top'||side==='bottom',span=horizontal?r.width:r.height;
-  const offset=span/2+(index-(count-1)/2)*Math.min(18,(span-48)/Math.max(1,count-1));
+  const offset=span/2+(index-(count-1)/2)*Math.min(40,(span-48)/Math.max(1,count-1));
   return horizontal?{x:r.x+offset,y:r.y+(side==='bottom'?r.height:0)}:{x:r.x+(side==='right'?r.width:0),y:r.y+offset};
 }
 function stub(p:Point,side:Side):Point{return{x:p.x+(side==='right'?STUB:side==='left'?-STUB:0),y:p.y+(side==='bottom'?STUB:side==='top'?-STUB:0)};}
@@ -80,7 +80,7 @@ function route(start:Point,end:Point,obstacles:Rect[],previous:Segment[]):Point[
     const col=index%w,row=Math.floor(index/w);
     for(const[next,d]of[[col?index-1:-1,0],[col+1<w?index+1:-1,0],[row?index-w:-1,1],[row+1<h?index+w:-1,1]]){
       if(next<0||!valid(next))continue;const b=point(next);if(obstacles.some(r=>segmentHitsRect(a,b,r)))continue;
-      const key=next*2+d,cost=g+length(a,b)+(orientation===d?0:24)+segmentPenalty(a,b,previous);
+      const key=next*2+d,cost=g+length(a,b)+(orientation===d?0:70)+segmentPenalty(a,b,previous);
       if(cost<(distances.get(key)??Infinity)){distances.set(key,cost);parent.set(key,state.key);heap.push({key,cost:cost+length(b,end)});}
     }
   }
@@ -93,13 +93,18 @@ function labelAlong(points:Point[],lines:string[],obstacles:Rect[],placed:Rect[]
   if(!lines.length)return;const width=Math.max(...lines.map(l=>l.length))*5.7+14,height=lines.length*12+8;
   const candidates:{box:Rect;score:number}[]=[];
   for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],horizontal=a.y===b.y;
-    if(length(a,b)<(horizontal?width+12:height+14))continue;
-    for(const ratio of[.5,.32,.68]){const p={x:a.x+(b.x-a.x)*ratio,y:a.y+(b.y-a.y)*ratio};
-      for(const sign of[-1,1]){const box={x:p.x-width/2+(horizontal?0:sign*(width/2+7)),y:p.y-height/2+(horizontal?sign*(height/2+5):0),width,height};
+    // Text can extend beyond a short segment into free corridor space. Requiring
+    // the entire text width on that segment needlessly sends adjacent cards to
+    // an outside lane just to find a long horizontal line.
+    if(length(a,b)<(horizontal?24:height+10))continue;
+    for(const ratio of[.5,.3,.7,.15,.85]){const p={x:a.x+(b.x-a.x)*ratio,y:a.y+(b.y-a.y)*ratio};
+      // Centering a short label on its own vertical connection uses the space
+      // between stacked cards. The text backing interrupts only that line.
+      for(const sign of(horizontal?[-1,1,0]:[0,-1,1])){const box={x:p.x-width/2+(horizontal?0:sign*(width/2+5)),y:p.y-height/2+(horizontal?sign*(height/2+4):0),width,height};
         if(obstacles.some(r=>rectanglesOverlap(box,r,3))||placed.some(r=>rectanglesOverlap(box,r,7))||previous.some(s=>segmentHitsRect(s.a,s.b,inflate(box,3))))continue;
         // A label may sit beside its own segment, but not cover another bend.
         if(points.some((q,j)=>j>0&&j!==i&&segmentHitsRect(points[j-1],q,inflate(box,2))))continue;
-        candidates.push({box,score:Math.abs(ratio-.5)*30+(horizontal?0:20)-Math.min(length(a,b),450)/20});}
+        candidates.push({box,score:Math.abs(ratio-.5)*24+(horizontal?(sign===0?8:0):(sign===0?0:16))-Math.min(length(a,b),450)/24});}
     }
   }return candidates.sort((a,b)=>a.score-b.score)[0]?.box;
 }
@@ -122,6 +127,25 @@ export function routeConnections(nodes:GeometryNode[],links:RoutingLink[]):Route
     const a=endpoint(e.source,sourceSide,'source'),b=endpoint(e.target,targetSide,'target'),s=stub(a,sourceSide),t=stub(b,targetSide);
     const obstacles=[...baseObstacles,...placed.map(r=>inflate(r,6))];
     let middle=route(s,t,obstacles,previous),points=middle?simplify([a,...middle,b]):[],lines=labelLines(e.label||''),labelBox=labelAlong(points,lines,[...cardObstacles,...terminalLanes],placed,previous);
+    if(lines.length&&!labelBox){
+      // Try whitespace immediately around this pair before considering an
+      // outside lane. A short local dogleg is preferable to taking an adjacent
+      // connection around the entire architecture for its text label.
+      const nearby:Point[]=[];
+      const midpoint={x:(s.x+t.x)/2,y:(s.y+t.y)/2};
+      for(const y of[source.y-34,target.y-34,source.y+source.height+34,target.y+target.height+34])nearby.push({x:midpoint.x,y});
+      for(const x of[source.x-34,target.x-34,source.x+source.width+34,target.x+target.width+34])nearby.push({x,y:midpoint.y});
+      const alternatives:{points:Point[];box:Rect;cost:number}[]=[];
+      for(const waypoint of nearby){
+        const first=route(s,waypoint,obstacles,previous),last=route(waypoint,t,obstacles,previous);
+        if(!first||!last)continue;
+        const candidate=simplify([a,...first,...last.slice(1),b]);
+        const box=labelAlong(candidate,lines,[...cardObstacles,...terminalLanes],placed,previous);
+        if(box)alternatives.push({points:candidate,box,cost:candidate.slice(1).reduce((sum,p,index)=>sum+length(candidate[index],p),0)+(candidate.length-2)*70});
+      }
+      const best=alternatives.sort((a,b)=>a.cost-b.cost)[0];
+      if(best){points=best.points;labelBox=best.box;}
+    }
     if(lines.length&&!labelBox){
       // A crowded manual layout may lack a long enough free segment. Reserve a
       // labelled outer lane and route to it; never put text behind a card.

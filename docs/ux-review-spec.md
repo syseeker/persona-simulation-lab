@@ -492,3 +492,39 @@ remain intact. Full commands, counts and limits are recorded in the
 - **F46:** Verified registration → deployment → session → invocation → cleanup explanation and new hash-bound configuration companions.
 - **F47:** Verified all five options explain their pool, fixed/automatic choice and diagnostic purpose in plain language.
 - **F48:** Verified repeated choices summarize actual counts with individual decisions expandable and no invented rationale.
+
+## Integration Map follow-up · 2 December 2026
+
+The two attached retail screenshots show both overview views. This request is
+limited to the graph and its legend, including all nine highlighted lessons.
+It supersedes the earlier animation exclusion for highlighted explanatory flows.
+The existing lesson titles, teaching text and execution evidence are unchanged.
+
+- **UX-20261202-G01 — Verified:** widen local connection corridors and align
+  blocks/ports for straighter horizontal/vertical routes. Maintain containment,
+  obstacle avoidance and useful fit-to-view scale instead of merely expanding
+  the entire drawing. Reference: `codex-clipboard-25537e60-5085-4aeb-a5c4-9d051e9cc6de.png`
+  and `codex-clipboard-31614bbd-1eac-4d8e-a5aa-ccd92652f999.png`.
+- **UX-20261202-G02 — Verified:** restore direction animation on highlighted
+  paths. Overview states stay still; reduced-motion users retain static arrows.
+  This illustrates recorded/explanatory flow and does not execute requests.
+- **UX-20261202-G03 — Verified:** distinguish preparation and request/response
+  using long-dashed versus solid lines, while retaining evidence/control styles.
+  The legend must use the same patterns as the rendered edges.
+- **UX-20261202-G04 — Verified:** remove label outlines and keep labels close
+  to their own connection, without covering another label or a block. Toggling
+  labels must not change the connection paths. Preserve custom saved layouts;
+  exact untouched preceding defaults may adopt the wider layout.
+
+
+Verification: all 60 scenario/view/lesson-or-overview states passed actual
+Chromium geometry and motion checks. Labels have no border, avoid cards/headers,
+other labels and other connections, and stay within 12 diagram units of their
+own line (within 5 in the geometry suite). Actual highlighted marker offsets
+advance; overview and reduced-motion states stay still. Legend dash patterns
+match the graph, and toggling labels leaves every path identical. Managed
+boundaries, representative dragging, save/reload, exact old-default migration
+and 1800/1000/390-pixel widths passed. All 71 web unit tests and all 49 distinct
+browser cases passed; the opt-in installed-dataset case ran explicitly in the
+final targeted pass. The dated verification record retains fit-scale and
+preservation details. Developer UX acceptance remains open.

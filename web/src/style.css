@@ -25,3 +25,6 @@
 .north-star .teaching-promise{margin-top:14px}.app-version{flex-shrink:0}.hero>.hero-lead{font-size:14px}@media(max-width:560px){.app-version{max-width:125px;text-align:right;line-height:1.5}}
 
 .app-shell[data-page="why"] .brand{min-width:0;flex:1}.app-shell[data-page="why"] .brand>span:last-child{min-width:0}@media(max-width:560px){.app-shell[data-page="why"] .app-header{height:auto;min-height:65px;padding-top:10px;padding-bottom:10px}}
+
+/* Connection samples use the same dash patterns as the graph. */
+.flow-legend svg{width:24px;height:8px;flex:none;overflow:visible;stroke-width:1.5;stroke-linecap:round}

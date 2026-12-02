@@ -14,6 +14,7 @@
   import '../style.css';
   import {version as appVersion} from '../../package.json';
   import {resolveReviewScope,routingExecuted} from '../lib/reviewScope';
+  import {flowAppearance} from '../lib/flowAppearance';
   type Page='why'|'map'|'qa'|'datasets'|'metadata';
   let page=$state<Page>('map'),scenarioId=$state('photography'),liveMode=$state(false);
   let liveRuns=$state<Record<string,string|null>>({photography:null,boardgames:null,dreamjob:null});
@@ -174,7 +175,7 @@
         <div class="graph-column">
           <div class="canvas-caption"><span>{focused?'Highlighted paths explain the selected lesson or operation; logs establish what actually ran.':'Whole architecture · select a lesson or operation to follow its information flow.'}</span><span class="illustration-label">{hasDemo?'Curated scenario recording':'Planned scenario · no execution evidence'}</span></div>
           <div class="graph-host"><IntegrationGraph bind:this={graph} {detailed} {scenarioId} {applicationOnly} {managedCondition} active={activeOperations} {focused} {search} {labels} {selected} oninspect={inspect} /></div>
-          <div class="graph-footer"><div class="flow-legend"><span><i class="prep"></i>Preparation</span><span><i class="request"></i>Request / response</span><span><i class="telemetry"></i>Evidence</span><span><i class="control"></i>Deployment control</span></div><span>{reducedMotion ? 'Reduced motion' : 'Arrows indicate direction'}</span></div>
+          <div class="graph-footer"><div class="flow-legend">{#each Object.entries(flowAppearance) as [kind,appearance]}<span data-flow-kind={kind}><svg viewBox="0 0 30 8" aria-hidden="true"><line x1="0" y1="4" x2="30" y2="4" stroke={appearance.color} stroke-dasharray={appearance.dasharray} /></svg>{appearance.label}</span>{/each}</div><span>{reducedMotion ? 'Reduced motion' : 'Arrows indicate direction'}</span></div>
           <div class="graph-context"><strong>{currentScenario.title}</strong><span>{managed?'Standalone baseline + separate Helix-managed OpenShell session':hasDemo?'Standalone OpenShell · no Helix':'Standalone OpenShell preview · no Helix'} · {routing==='switchyard'?'Fixed baseline + Switchyard comparisons':'Fixed model via LiteLLM'} · {harness==='deepagents'?'Fabric + Deep Agents':'Fabric + Hermes'}</span></div>
         </div>
         <PanelDivider value={panelWidth} min={panelMin} max={panelMax} onresize={width=>preferredPanelWidth=width} onreset={()=>preferredPanelWidth=null} />

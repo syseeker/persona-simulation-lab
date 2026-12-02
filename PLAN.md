@@ -2,9 +2,21 @@
 
 ## Authority and current state
 
-**Last amended: 27 November 2026. This is the single active delivery plan.** The [canonical North Star](docs/project-goals.md) remains unchanged. It defines why the project exists; this file defines what happens next and how progress is tracked.
+**2 December 2026 — W5, Verified; publication pending:** improve only Integration Map spacing,
+orthogonal route directness, highlighted flow animation, line-kind distinction
+and label presentation. The user reviewed all nine steps in both views plus the
+two overview states. Preparation keeps its separate meaning with long dashes;
+request/response stays solid. Selected paths animate; reduced motion and overview
+remain static. Labels lose their borders and stay beside their own lines.
+Recoverable baseline: `c01883f`, under
+`.private/history/2026-12-02-graph-readability/`. Preserve genuinely customized
+saved layouts, existing titles/body text, recording evidence and SDK versions.
+Verify all 60 scenario/view/step-or-overview states and representative managed,
+dragged, saved and narrow layouts before publishing this round to `dev`.
 
-**Current round — W4, Complete for developer review:** the v0.3.0 implementation addresses all 48 review corrections with the original titles preserved. The approved body style, condition-scoped evidence/navigation, orthogonal diagrams, Metadata provenance/consolidation, in-app execution viewer and local Phoenix historical import are technically verified and published on `dev` in `6ec971e64552e21ae5463e5f0c375f0c247dd7ea`. No scenario reruns or existing SDK upgrades occurred. The [dated feedback register](docs/ux-review-spec.md#27-november-2026-feedback-148--v030) retains every request, approved writing reference and implementation result. Baseline `7974db4`, all 389 retained native files, immutable recordings and the complete pre-round audit are protected by `.private/history/2026-11-27-v030-baseline/`. Current results are in the [verification receipt](docs/verification.md#v030-developer-review--27-november-2026). Earlier delivery/status entries below describe their dated checkpoints, not user acceptance of W4.
+**Last amended: 2 December 2026. This is the single active delivery plan.** The [canonical North Star](docs/project-goals.md) remains unchanged. It defines why the project exists; this file defines what happens next and how progress is tracked.
+
+**Previous round — W4, Complete for developer review:** the v0.3.0 implementation addresses all 48 review corrections with the original titles preserved. The approved body style, condition-scoped evidence/navigation, orthogonal diagrams, Metadata provenance/consolidation, in-app execution viewer and local Phoenix historical import are technically verified and published on `dev` in `6ec971e64552e21ae5463e5f0c375f0c247dd7ea`. No scenario reruns or existing SDK upgrades occurred. The [dated feedback register](docs/ux-review-spec.md#27-november-2026-feedback-148--v030) retains every request, approved writing reference and implementation result. Baseline `7974db4`, all 389 retained native files, immutable recordings and the complete pre-round audit are protected by `.private/history/2026-11-27-v030-baseline/`. Current results are in the [verification receipt](docs/verification.md#v030-developer-review--27-november-2026). Earlier delivery/status entries below describe their dated checkpoints, not user acceptance of W4.
 
 The user is developer zero and a one-person development team. The guide must teach enough background to understand a mechanism, make an engineering decision, inspect how that decision becomes effective configuration and interpret an actual result. Quiet, coherent teaching and precise code review take precedence over product lists, repeated tables and decorative proof links.
 
@@ -49,6 +61,7 @@ Before a round, read this plan and the relevant specification, preserve a recove
 | W2 | Comprehensive teaching UX revision | Partial; user review pending | W1 | Core redesign is implemented. The [append-only audit](docs/audits/2026-11-22-integration-audit.md) retains unfinished UserSim teaching (4) and managed component-proof scope (A9); technical coverage does not establish all teaching requirements or user acceptance. |
 | W3 | Add the Metadata tab | Verified with usability finding open | W1 and W2 | Shared resolver, requested table and current inventories are verified; private-original navigation (5) and user acceptance remain open. |
 | A1 | Correct audit findings 1, 2, 3 and 6 | Complete | Read-only audit of `a4a5f73` | [Implementation 4881f79](https://github.com/syseeker/persona-simulation-lab/commit/4881f79166c5b751ecb5200c82391c53a1cc41cb) is pushed to `dev`; [original and full updated reports](docs/audits/2026-11-22-integration-audit.md) include the publication receipt. Findings 4/5/A9 and user acceptance remain open. |
+| W5 | Integration Map spacing, flow and labels | Verified; publication pending | W4 baseline `c01883f` | [Dated graph feedback](docs/ux-review-spec.md#integration-map-follow-up--2-december-2026); graph-only scope, current verification and publication tracked below. |
 
 ### A1 — Scoped audit corrections
 
@@ -257,3 +270,27 @@ passed. The final staged-content scan found no private-data/credential exposure;
 publication to origin/dev was verified, with origin/main still at
 `b49cd85b506848e2d3ac64372387b7c9408adb33`. This checklist is implementation tracking,
 not a new approval gate or UX acceptance.
+
+
+## W5 amendment · 2 December 2026 · Integration Map
+
+Scope: the four graph requests in UX-20261202-G01–G04. Application release remains
+v0.3.0. Preserve all nine titles and bodies, source profiles, SDK versions and
+recording evidence. Baseline `c01883f` is recoverable locally before this round.
+
+- [x] Widen local corridors without resizing cards; reduce unnecessary bends and
+  prefer nearby label space over routes around the drawing.
+- [x] Restore highlighted direction markers, keeping overview and reduced-motion
+  states still. Distinguish preparation with long dashes and requests with a
+  solid line; share those styles with the legend.
+- [x] Remove label borders, keep labels close to their own path and keep path
+  geometry unchanged when labels are toggled.
+- [x] Preserve saved layouts containing moved blocks and their viewports. Exact
+  preceding default positions adopt the new spacing and refit; custom layouts
+  change only through an explicit Reset layout.
+- [x] Verify all 60 scenario/view/lesson-or-overview states plus managed boundaries,
+  representative header dragging, saved/reloaded layouts and narrow sizes.
+- [ ] Finish regression/documentation/preservation checks and staged-content scan;
+  commit and push the verified round to `dev`, keeping `main` unchanged.
+- [ ] Refresh only the owned review server at port 5193 and inspect the actual
+  production page. Leave Phoenix and recorded execution untouched.

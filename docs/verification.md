@@ -467,3 +467,65 @@ Two strict diagnostic assertions rejected three cancelled reader GETs; those
 cancellations and matching HTTP-200/rendered results remain in the private receipt.
 No source/dependency/recording changed and no inference/deployment ran. This is
 runtime recovery verification, not new scenario execution or UX acceptance.
+
+
+## Integration Map readability · 2 December 2026
+
+The graph-only follow-up starts from recoverable baseline `c01883f`. Wider local
+corridors, more separated ports and a stronger bend preference reduce detours;
+nearby label placement replaces unnecessary outer lanes. Card dimensions,
+scenario/lesson content, colours, execution data and SDK dependencies are unchanged.
+Preparation now uses long dashes, request/response stays solid, evidence uses
+short dashes and deployment control uses dots. A shared style definition drives
+the map and legend. Highlighted direction markers animate over the base pattern;
+overview and reduced-motion states remain static. Labels have no borders.
+
+Actual checks:
+
+- **71 web unit tests passed**, including 13 geometry cases. All six default
+  scenario/view maps keep routes within their layout bounds, labels within five
+  diagram units of their own connection and connections outside cards/headers.
+  Managed boundaries, moved groups, direct aligned gaps and old-default matching
+  have regression coverage.
+- **49 distinct Chromium browser cases passed.** The full run passed 48 with
+  the installed-dataset opt-in skipped; the final targeted run passed all seven
+  graph cases plus that actual HF/NGC dataset case. No case remains unexecuted.
+- The new matrix checked **60 states**: nine highlighted steps and one overview
+  in both views for each scenario. It verified actual SVG geometry, borderless
+  labels within 12 diagram units of their owning path, absence of card/header/
+  other-label collisions, active-only motion, advancing marker offsets,
+  reduced-motion suppression and matching legend dashes. Label visibility
+  toggles preserve exact SVG paths. A person-only highlight does not invent an
+  outgoing transfer before situation preparation.
+- Representative header drags, saved movement/reload, exact prior-default
+  migration, managed caller containment and **1800/1000/390-pixel widths** passed.
+  Normal matrix/native/visual inspection receipts contain 71 GETs and zero
+  writes. Existing HTTP-boundary tests intentionally reject invalid POSTs before
+  the worker; they do not execute workloads.
+- Svelte/TypeScript reports **zero errors and warnings**. The production build
+  passed with the existing non-fatal bundle-size advisory. Documentation links,
+  archive integrity and diff whitespace checks passed.
+
+Retail's Simplified map decreased from **76 to 40 bends**, and Detailed from
+**92 to 64**. Their outside-layout routes decreased from ten/seven to zero.
+Routing bounds changed from 1316×1168 to 1420×1032 in Simplified and from
+1770×1296 to 1894×1360 in Detailed. At 1800×1100, the new fitted Simple title
+renders at about 10.9 pixels; Detailed at about 7.7 pixels, approximately five
+percent smaller than its preceding fitted overview. Detailed text still needs
+zoom for close reading. This tradeoff is recorded rather than claiming larger
+spacing makes every fitted label larger. Screenshots and geometry manifests
+remain ignored under `.private/review/2026-12-02-graph-readability/` (67 PNGs and
+three scenario manifests).
+
+Saved layouts containing customized node positions retain their positions and
+viewport. Exact previous default positions adopt new spacing and refit, including
+saves that changed only pan/zoom. Custom positions require an explicit Reset
+layout to adopt the defaults. Crowded manually positioned maps retain an outer
+label fallback when nearby whitespace cannot safely hold the text.
+
+All **754 tracked recording/history files** and **389 retained native files**
+match their saved hashes. The complete **59,618-byte pre-round audit prefix**
+retains SHA-256 `28a18c7ba239232d6818af6ccef90220bd3caeba69d7345a7976afb29f7e75bd`.
+No inference, scenario execution, deployment, trace import or SDK upgrade was
+performed. Application version remains v0.3.0; publication and owned production
+review refresh are tracked in W5. These are technical checks, not UX acceptance.

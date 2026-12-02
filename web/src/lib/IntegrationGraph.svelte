@@ -6,7 +6,8 @@
   import ComponentNode from './ComponentNode.svelte';
   import ZoneNode from './ZoneNode.svelte';
   import OrthogonalEdge from './OrthogonalEdge.svelte';
-  import {integrationNodes} from './integrationLayout';
+  import {integrationNodes,matchesPreviousDefaultLayout} from './integrationLayout';
+  import {flowAppearance,type FlowKind} from './flowAppearance';
   import {routeConnections,absoluteRectangles,rectanglesOverlap,type RoutedLink} from './orthogonalRouter';
   import { components, componentById, operationById, componentTitle, componentUsed, simpleBlocks, edgesFor, preset, hostCallerPosition } from './lessonArchitecture';
   import {conceptOperations} from './teaching/selection';
@@ -67,7 +68,7 @@
         'harness-relay':'Observed execution','supervisor-workload':'Enforced access',
       } as Record<string,string>)[e.id]||e.label,kind:e.kind,ops:[...e.operations]});
     }
-    const input=[...grouped.entries()].map(([id,e])=>({id,...e,label:options.labels?e.label:undefined}));
+    const input=[...grouped.entries()].map(([id,e])=>({id,...e}));
     const geometryKey=JSON.stringify([nodes.map(n=>[n.id,n.type,n.position.x,n.position.y,n.width,n.height,n.parentId]),input.map(e=>[e.id,e.source,e.target,e.label])]);
     if(geometryKey!==routingKey){
       routes=new Map(routeConnections(nodes,input).map(route=>[route.id,route]));routingKey=geometryKey;
@@ -77,14 +78,14 @@
         (e.source==='advisor'&&!['learner','guardrails'].includes(e.target))||(e.target==='advisor'&&!['learner','guardrails'].includes(e.source))||[e.source,e.target].includes('courses'));
       const emphasized=options.focus&&!nativePath&&e.ops.some(o=>lit.has(o));
       const dim=options.focus&&!emphasized;
-      const palette:Record<string,string>={prep:'#477b66',request:'#3c6c95',telemetry:'#7b5da6',control:'#9d7436'};
-      const color=emphasized?palette[e.kind]:'#a0adb5',route=routes.get(e.id);
+      const appearance=flowAppearance[e.kind as FlowKind];
+      const color=emphasized?appearance.color:'#a0adb5',route=routes.get(e.id);
       return {id:e.id,source:e.source,target:e.target,
         sourceHandle:`out-${route?.sourceSide||'right'}`,targetHandle:`in-${route?.targetSide||'left'}`,
         type:'orthogonal',animated:false,selectable:false,deletable:false,zIndex:1,
-        data:{kind:e.kind,route,active:emphasized,color},
+        data:{kind:e.kind,route,active:emphasized,color,showLabel:options.labels},
         class:`integration-edge kind-${e.kind}${emphasized?' is-active':''}${dim?' is-dim':''}`,
-        style:`stroke:${color};stroke-width:${emphasized?2:1.1};opacity:${dim?.16:emphasized?.95:.62};stroke-dasharray:${e.kind==='control'?'2 5':e.kind==='telemetry'?'5 4':'none'}`,
+        style:`stroke:${color};stroke-width:${emphasized?2:1.1};opacity:${dim?.16:emphasized?.95:.62};stroke-dasharray:${appearance.dasharray};stroke-linecap:round`,
         markerEnd:{type:MarkerType.ArrowClosed,width:12,height:12,color}} as Edge;
     });
   }
@@ -104,6 +105,12 @@
     try{
       const saved=JSON.parse(localStorage.getItem(key)||'null');
       if(saved?.version===2&&Array.isArray(saved.positions)){
+        // Untouched v0.3 positions adopt the wider corridors and fit to view.
+        // Layouts with customized positions retain the existing restoration.
+        if(matchesPreviousDefaultLayout(saved.positions,detail,managed)){
+          nodes=keepHostCallerOutside(initial);currentView=key;restoredViewport=false;
+          void tick().then(()=>fit());return;
+        }
         const positions=new Map<string,{x:number;y:number}>();
         for(const p of saved.positions)if(typeof p.id==='string'&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.abs(p.x)<20000&&Math.abs(p.y)<20000)positions.set(p.id,{x:p.x,y:p.y});
         initial=initial.map(n=>({...n,position:positions.get(n.id)||n.position}));
