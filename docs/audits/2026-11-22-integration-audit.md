@@ -687,3 +687,15 @@ scan. `main` remains `b49cd85b506848e2d3ac64372387b7c9408adb33`.
 The documentation-only completion commit closes W6; the unrelated date-sensitive
 Python failure and user review status remain explicit. Detailed receipts stay
 under ignored `.private/review/2026-12-02-link-audit/`.
+
+
+## Phoenix historical visibility follow-up · 2 December 2026
+
+The user's zero-counter screenshot uses Last 7 Days. All nine imported projects
+still contain the receipt's 94 spans and ten trace groups. Their original
+22 November execution timestamps fall outside that window; import on 27 November
+did not reset their age. Actual browser checks show all ten trace groups with a
+fixed 22–23 November UTC range. Sessions remain zero because session IDs were
+not recorded. The empty default project is separate from the nine lab projects.
+No missing data, timestamp rewrite or reimport is required. Baseline `4931bcb`
+and this complete preceding audit prefix are saved before the scoped link fix.

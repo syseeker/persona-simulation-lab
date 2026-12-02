@@ -16,12 +16,19 @@ integrations/observability/.venv/bin/python integrations/observability/manage.py
 integrations/observability/.venv/bin/python integrations/observability/manage.py stop
 ```
 
-Open [local Phoenix](http://127.0.0.1:6006), or use the condition's link in the
-guide. Import creates a separate project for each selected scenario and condition.
+Open [local Phoenix for the recorded execution date](http://127.0.0.1:6006/projects?timeRangeStart=2026-11-22T00%3A00%3A00.000Z&timeRangeEnd=2026-11-23T00%3A00%3A00.000Z),
+or use the condition's link in the guide. Those condition links carry a fixed
+range derived from their recorded timestamps. A rolling Last 7 Days filter hides
+these historical traces as they age; the import date does not replace the
+original execution date. Import creates a separate project for each selected scenario and condition.
 The currently tagged recordings contain 94 native records across nine conditions
 and ten native trace groups. Only the original private captures for those selected
 recordings are eligible; a checkout containing only the public packs cannot
 reconstruct the private model I/O.
+
+Phoenix's Sessions counter is separate from its Traces counter. These imports
+contain no recorded session IDs, so zero sessions is expected even when the ten
+trace groups are visible. No session identity is inferred from a lab run ID.
 
 The viewer answers concrete execution questions: which captured model or tool
 ran, its parent, its saved input/output, token counts where captured, and elapsed

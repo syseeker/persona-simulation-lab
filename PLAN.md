@@ -2,6 +2,16 @@
 
 ## Authority and current state
 
+**2 December 2026 — W7, Verified; production-page check pending:** the user
+reported zero traces on Phoenix's project page. Read-only API and browser checks
+confirm all 94 spans / ten trace groups / nine projects are present, with original
+22 November timestamps excluded by the selected Last 7 Days filter. Preserve
+those timestamps and the existing import. Carry fixed historical bounds in the
+guide's condition links and document the project-list range. Sessions remain
+zero because the records contain no session IDs. Baseline `4931bcb` is saved under
+`.private/history/2026-12-02-phoenix-range/`. Change only links, focused checks and
+supporting documentation; no restart, reimport, inference or fabricated sessions.
+
 **2 December 2026 — W6, Complete for developer review:** audited every current guide navigation
 link, including lesson, component, operation, condition and Metadata targets.
 Record unique targets separately from repeated placements. Distinguish invalid
@@ -84,6 +94,7 @@ Before a round, read this plan and the relevant specification, preserve a recove
 | A1 | Correct audit findings 1, 2, 3 and 6 | Complete | Read-only audit of `a4a5f73` | [Implementation 4881f79](https://github.com/syseeker/persona-simulation-lab/commit/4881f79166c5b751ecb5200c82391c53a1cc41cb) is pushed to `dev`; [original and full updated reports](docs/audits/2026-11-22-integration-audit.md) include the publication receipt. Findings 4/5/A9 and user acceptance remain open. |
 | W5 | Integration Map spacing, flow and labels | Complete for developer review | W4 baseline `c01883f` | [Implementation ce0c10c](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7); [verification](docs/verification.md#integration-map-readability--2-december-2026). All 60 map states and the refreshed production page passed; `main` unchanged. |
 | W6 | Guide link reliability and full navigation audit | Complete for developer review | W5 baseline `5cb56c4` | [Implementation bc903ab](https://github.com/syseeker/persona-simulation-lab/commit/bc903ab48e916a765747bf8723150675fbc6b2c8); [verification](docs/verification.md#guide-link-audit--2-december-2026). All 438 rendered targets and 230 internal Metadata actions verified; 35 persistent viewer failures mitigated. |
+| W7 | Keep historical Phoenix traces visible | Verified; production check pending | W6 baseline `4931bcb` | All 94 spans / ten trace groups confirmed; condition links carry recorded absolute bounds. Focused regressions and independent response-scope checks passed. |
 
 ### A1 — Scoped audit corrections
 
@@ -359,3 +370,18 @@ three final GitHub viewer resources passed a low-rate cooldown retry. No models,
 deployments, imports or unrelated UI changes were made. `main` remains
 `b49cd85b506848e2d3ac64372387b7c9408adb33`. The following completion commit
 changes documentation only. Developer acceptance remains open.
+
+
+## W7 amendment · 2 December 2026 · Historical Phoenix visibility
+
+- [x] Preserve recoverable `4931bcb` baseline, complete audit prefix and import receipt hash.
+- [x] Reproduce zero counters with Last 7 Days and verify all nine projects,
+  94 original spans and ten trace groups through read-only APIs.
+- [x] Confirm an absolute historical range displays all traces in the actual
+  Phoenix project page; distinguish absent session IDs from missing traces.
+- [x] Add fixed recorded bounds to existing condition/project/trace links,
+  including managed and application-only-turn inspection.
+- [ ] Verify focused regressions and actual condition links without import,
+  database writes, inference or Phoenix restart.
+- [ ] Recheck protection hashes and staged content; publish to `dev`, retain
+  `main`, and refresh only the owned guide as needed.

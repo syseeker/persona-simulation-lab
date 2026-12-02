@@ -665,3 +665,42 @@ The implementation's 18 staged files passed the scope/credential scan. The
 completion commit changes documentation only and keeps remote `main` at
 `b49cd85b506848e2d3ac64372387b7c9408adb33`. No model, scenario, deployment or
 trace import was executed during inspection.
+
+## Historical Phoenix date filter · 2 December 2026
+
+The user's screenshot shows `projects?timeRangeKey=7d`. Read-only inspection of
+the existing Phoenix 22.1.0 service confirms all **nine imported projects,
+94 spans and ten trace groups** remain present and match the import receipt.
+All original spans are dated **22 November 2026**, between approximately 11:54
+and 12:15 UTC; zero fall within the selected seven-day window on 2 December.
+The 27 November import preserved execution timestamps. The tenth project card
+is Phoenix's empty default project, not an additional missing lab import.
+
+Actual Chromium reproduction confirmed zero trace counters under Last 7 Days.
+Selecting Last Month displayed all ten trace groups. A fixed 22–23 November UTC
+range also displayed all ten and propagated through the project links, avoiding
+another age-out when a rolling month passes. Sessions stay zero because none of
+the imported records contains a Phoenix session ID. The audit did not invent
+session identity from lab run IDs, modify timestamps or reimport data.
+
+The read-only API diagnosis, browser range-query proof and screenshots remain
+under `.private/review/2026-12-02-link-audit/phoenix-date-filter-*`. The preceding
+W6 link audit remains scoped to its published implementation and audit time;
+W7's condition-link date parameters are a separate follow-up.
+
+The candidate fix changes only Phoenix project/trace query parameters, deriving
+complete UTC-day bounds from the already verified public condition spans. Managed
+Intake's naive timestamps use the importer's existing UTC convention; unzoned
+Relay times and invalid values do not invent a range. Unknown ends remain unknown.
+Retail Turn 2 calculates the condition's links before hiding its unexecuted local
+subtree. Existing receipt URLs, unrelated query fields and fragments are retained.
+The API adds no fields and makes no new external requests.
+
+Seventy focused/adjacent execution, context and Metadata tests passed, along with
+49 overlapping execution, context and importer tests. Ruff, documentation,
+archive and whitespace checks passed. A fresh-process comparison against
+`4931bcb` verifies every response field is identical except the Phoenix links
+for all nine conditions and retail's application-only turn. Independent review
+confirms every emitted bound covers the actual Phoenix span timestamps. The
+existing import receipt hash is unchanged. Production-page verification follows
+publication; no Phoenix restart or import is needed.

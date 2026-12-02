@@ -556,3 +556,15 @@ All 53 browser cases passed. The full Python suite retains one pre-existing
 date-sensitive course-closing test failure; no unrelated fix was bundled.
 Implementation `bc903ab` is published to `dev`; the dated verification record
 preserves error responses, retries, scope and the production-page receipts.
+
+## Historical Phoenix visibility · 2 December 2026
+
+**UX-20261202-P01 — Implementing:** screenshot
+`codex-clipboard-9eab5417-c130-4b22-9533-d716e8ec8ae3.png` shows the Phoenix
+project page with Last 7 Days selected and zero counters. Verify the retained
+data before changing anything. Read-only inspection confirms all 94 spans and
+ten trace groups remain present across nine imported projects, dated 22 November.
+Carry an absolute historical range in the guide's project/trace links so the
+records stay visible over time. Preserve original timestamps, unknown ends,
+session-ID absence, import receipts and database contents. Verify both the
+project list and actual condition trace views without reimport or inference.

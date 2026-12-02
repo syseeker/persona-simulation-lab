@@ -7,13 +7,14 @@ advisor I/O remains in the explicitly started loopback viewer.
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
 import socket
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse
 
 from . import guide_metadata, recordings
 from .settings import ROOT
@@ -85,7 +86,36 @@ def _usage_total(records):
             'unknown_latency_calls': len(records) - len(timed)}
 
 
-def _phoenix(scenario_id, run_id, condition_id):
+def _historical_range(spans):
+    """Bound recorded span times by complete UTC days, including unknown ends."""
+    times = []
+    for span in spans or []:
+        for key in ('started_at', 'ended_at'):
+            value = span.get(key)
+            if not isinstance(value, str) or not re.match(r'^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}', value):
+                continue
+            try:
+                parsed = datetime.fromisoformat(value)
+                if parsed.tzinfo is None:
+                    # Match the existing historical importer's Intake loader
+                    # convention; an unzoned Relay time has no such guarantee.
+                    if span.get('source') != 'native-helix-intake':
+                        continue
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                times.append(parsed.astimezone(timezone.utc))
+            except (ValueError, OverflowError):
+                continue
+    if not times:
+        return None
+    try:
+        start = min(times).replace(hour=0, minute=0, second=0, microsecond=0)
+        end = max(times).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+    except OverflowError:
+        return None
+    return start.isoformat().replace('+00:00', 'Z'), end.isoformat().replace('+00:00', 'Z')
+
+
+def _phoenix(scenario_id, run_id, condition_id, spans=None):
     unavailable = {'available': False, 'url': None, 'project_name': None, 'trace_urls': [],
                    'notice': 'No verified local historical import is recorded. Opening this guide never starts Phoenix or imports traces.'}
     if not _phoenix_running():
@@ -106,8 +136,18 @@ def _phoenix(scenario_id, run_id, condition_id):
                                   urlparse(url).scheme == 'http' and urlparse(url).netloc == '127.0.0.1:6006'
                                   and not urlparse(url).username for url in urls):
                 return unavailable
-            return {'available': True, 'url': row['url'], 'project_name': _text(row.get('project_name')),
-                    'trace_urls': row.get('trace_urls', []), 'notice': 'Historical native advisor traces imported into local Phoenix. Phoenix is a separate loopback service; no new simulation runs when you open it.'}
+            bounds = _historical_range(spans)
+            if bounds:
+                ranged = []
+                for url in urls:
+                    parsed = urlparse(url)
+                    query = [(key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True)
+                             if key not in {'timeRangeKey', 'timeRangeStart', 'timeRangeEnd'}]
+                    query.extend(zip(('timeRangeStart', 'timeRangeEnd'), bounds))
+                    ranged.append(parsed._replace(query=urlencode(query)).geturl())
+                urls = ranged
+            return {'available': True, 'url': urls[0], 'project_name': _text(row.get('project_name')),
+                    'trace_urls': urls[1:], 'notice': 'Historical native advisor traces imported into local Phoenix. Phoenix is a separate loopback service; no new simulation runs when you open it.'}
     except (ValueError, TypeError, KeyError):
         pass
     return unavailable
@@ -197,6 +237,7 @@ def execution(scenario_id='photography', condition_id=None, public_turn=None):
                          'output': reply.get('content'), 'execution_kind': policy.get('execution_kind', 'native_agent'),
                          'agent_invoked': not application_only}
     condition_span_count = len(spans)
+    phoenix = _phoenix(scenario_id, run_id, cid, spans)
     if application_only:
         spans, tools = [], []
         correlation = {'status': 'application-only', 'explanation': 'The application returned its configured clarification without calling Fabric, an advisor model or a course tool. UserSim still generated and checked the learner message.'}
@@ -214,4 +255,4 @@ def execution(scenario_id='photography', condition_id=None, public_turn=None):
             'condition_span_count': condition_span_count, 'category_counts': dict(Counter(row['category'] for row in spans)),
             'usage': usage, 'run_usage': {'calls': trace.get('usage', {}).get('calls'), 'scope': 'whole-run'},
             'coverage': coverage, 'notices': list(dict.fromkeys(notices)),
-            'phoenix': _phoenix(scenario_id, run_id, cid), 'inference_calls_for_inspection': 0}
+            'phoenix': phoenix, 'inference_calls_for_inspection': 0}
