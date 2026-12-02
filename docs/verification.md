@@ -769,3 +769,32 @@ are not retroactively claimed. The later failures and initial test output are
 preserved separately. Restoring the user's preferred destinations is verified;
 GitHub's current remote availability remains intermittent, and no fully green
 latest remote-check claim is made. No automatic raw fallback is introduced.
+
+### Readable-link publication and production check
+
+Implementation [`d90e114d87ba9ff89e880e83f2df8e4e82236e10`](https://github.com/syseeker/persona-simulation-lab/commit/d90e114d87ba9ff89e880e83f2df8e4e82236e10)
+is pushed to `origin/dev`; only the owned port-5193 guide was refreshed. On the
+final single visit per file, **both actual Designer Metadata links returned HTTP
+200 readable GitHub HTML**, with visible expected fields and exact commit/path,
+Git-blob/local-byte hashes. No retry or raw fallback was used in that production
+check. The earlier 503 comparison and failed rerun remain separate evidence of
+intermittent external availability, rather than being overwritten by success.
+
+All six complete lesson/Metadata responses returned 200 and contained **zero
+raw-host URLs**. The production check validated 464 primary-evidence URL
+occurrences and 210 code-anchor occurrences; these are repeated placements in
+those API payloads, not new unique-target or network-request totals. Browser
+inspection reported zero application errors. Retail Turn 2 retains its empty
+local subtree and fixed condition range; managed links retain their fixed dates.
+Phoenix remains the same PID/process identity and byte-identical import receipt.
+
+Private receipts under `.private/review/2026-12-02-readable-github-links/`
+include `production-verification.json`, `initial-four-case-pass.json`,
+`initial-four-case-pass.txt`, `focused-rerun-external-503/` and
+`candidate-url-validation.json`. All 1,036 unrelated tracked files and 389 native
+files retained their hashes. The 14-file staged scope/credential scan passed.
+The entire 67,638-byte pre-W8 audit prefix retains SHA-256
+`aa12bea3b5ecaeb0e06028383da80094a4279f7ae6e3bbc87aa4ddd8500eca89`.
+The documentation-only completion records actual results; `main` remains
+`b49cd85b506848e2d3ac64372387b7c9408adb33`. No model, scenario, deployment,
+Phoenix lifecycle or import action was executed.

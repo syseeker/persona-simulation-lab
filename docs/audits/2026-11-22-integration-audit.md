@@ -726,3 +726,21 @@ Commit/path checks, hash guards, canonical links, local previews and W7's fixed
 Phoenix date ranges remain intact. Baseline `ac8e488` and this full preceding
 audit are recoverable before editing. No new viewer, recording changes, SDK
 upgrade, scenario execution or unrelated teaching/graph changes are included.
+
+Implementation `d90e114d87ba9ff89e880e83f2df8e4e82236e10` is pushed to
+`origin/dev`, and only the owned guide was refreshed. Both actual production
+Designer Metadata links returned readable HTTP 200 GitHub HTML on one visit
+each, with exact public-file/Git hashes. Six full lesson/Metadata responses
+contain zero raw-host URLs. Code anchors and Phoenix historical ranges remain
+intact, with unchanged Phoenix process identity and import receipt.
+
+The initial four browser cases and 116 Python tests passed. A later remote-case
+rerun and bounded ordinary/Code-view comparison reproduced GitHub 503/unicorn;
+those genuine failures remain separately recorded. The final successful visits
+do not erase that evidence or establish uninterrupted GitHub availability. The
+Code-view workaround was not adopted, and no automatic raw fallback is present.
+All 1,036 unrelated tracked files and 389 native files retained their hashes;
+the 14-file staged-content scan passed. This complete 67,638-byte prior prefix
+retains SHA-256 `aa12bea3b5ecaeb0e06028383da80094a4279f7ae6e3bbc87aa4ddd8500eca89`.
+The documentation-only completion preserves `main`, immutable evidence and
+the earlier review history. Detailed receipts stay in the ignored W8 directory.

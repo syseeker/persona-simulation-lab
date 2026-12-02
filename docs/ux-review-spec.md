@@ -578,7 +578,7 @@ The date issue is resolved; zero sessions remains an accurate absent-ID result.
 
 ## Readable GitHub evidence links · 2 December 2026
 
-**UX-20261202-L02 — Implementing:** the user found the raw GitHub content hard
+**UX-20261202-L02 — Verified:** the user found the raw GitHub content hard
 to read and requested proper non-raw pages. Restore the normal GitHub file view
 for every primary evidence link. This explicitly supersedes L01's raw-host
 destination, while retaining its path/commit/integrity checks and historical
@@ -586,3 +586,11 @@ failure evidence. Preserve code anchors, Metadata scope, local preview APIs,
 immutable recordings, Phoenix historical ranges and all unrelated UI/content.
 Verify the actual readable Designer configuration/output pages and the shared
 lesson/Metadata destinations; no automatic raw fallback or new viewer.
+
+Implementation `d90e114` is published and the owned guide refreshed. Both actual
+Designer links returned readable HTTP 200 GitHub HTML on their final single
+visits, with matching public-file hashes. All six complete lesson/Metadata API
+payloads contain zero raw-host URLs. The 116 Python passes, initial four browser
+passes and subsequent external 503 failures are retained separately; the latter
+are not relabelled as invalid files or erased by the final successful visits.
+Phoenix date links, process identity and import receipt remain unchanged.

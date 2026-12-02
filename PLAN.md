@@ -2,7 +2,7 @@
 
 ## Authority and current state
 
-**2 December 2026 — W8, Verified restoration; publication pending:** the
+**2 December 2026 — W8, Complete for developer review:** the
 user found the raw-content destination hard to read and explicitly requested
 normal GitHub views. This supersedes W6's raw-host navigation choice. Restore
 revision-pinned `github.com/.../blob/...` links through the shared evidence URL
@@ -16,6 +16,12 @@ The initial four-case browser run passed; a repeat remote check and a bounded
 ordinary-versus-Code-view comparison reproduced GitHub 503s. Keep normal file
 pages as explicitly requested, preserve those failures, and do not claim that
 changing the URL restores continuous GitHub availability.
+Implementation `d90e114` is pushed to `dev`, and the owned guide is refreshed.
+Both actual production Designer links opened readable GitHub HTML with HTTP 200
+on their single final visits. All six lesson/Metadata payloads contain zero
+raw-host URLs; Phoenix dates and import ownership remain unchanged. Earlier
+503s remain recorded separately. The commit containing this entry closes the
+documentation-only publication record.
 
 **2 December 2026 — W7, Complete for developer review:** the user
 reported zero traces on Phoenix's project page. Read-only API and browser checks
@@ -116,7 +122,7 @@ Before a round, read this plan and the relevant specification, preserve a recove
 | W5 | Integration Map spacing, flow and labels | Complete for developer review | W4 baseline `c01883f` | [Implementation ce0c10c](https://github.com/syseeker/persona-simulation-lab/commit/ce0c10cc14521d117b9ba0371ae9bfac7e42e2e7); [verification](docs/verification.md#integration-map-readability--2-december-2026). All 60 map states and the refreshed production page passed; `main` unchanged. |
 | W6 | Guide link reliability and full navigation audit | Complete for developer review | W5 baseline `5cb56c4` | [Implementation bc903ab](https://github.com/syseeker/persona-simulation-lab/commit/bc903ab48e916a765747bf8723150675fbc6b2c8); [verification](docs/verification.md#guide-link-audit--2-december-2026). All 438 rendered targets and 230 internal Metadata actions verified; 35 persistent viewer failures mitigated. |
 | W7 | Keep historical Phoenix traces visible | Complete for developer review | W6 baseline `4931bcb` | [Implementation 96ea00c](https://github.com/syseeker/persona-simulation-lab/commit/96ea00cc18646d972354b78a4e0ae5865be9d024); [verification](docs/verification.md#historical-phoenix-date-filter--2-december-2026). Nine project views, ten trace details and all 94 retained spans verified. |
-| W8 | Restore readable GitHub evidence pages | Verified restoration; publication pending | W7 baseline `ac8e488` | Readable pages restored with exact pins/guards. Initial four browser cases passed; repeated GitHub 503s remain external and explicit. |
+| W8 | Restore readable GitHub evidence pages | Complete for developer review | W7 baseline `ac8e488` | [Implementation d90e114](https://github.com/syseeker/persona-simulation-lab/commit/d90e114d87ba9ff89e880e83f2df8e4e82236e10); both final production Designer visits returned readable HTTP 200 HTML. Earlier intermittent 503s remain recorded. |
 
 ### A1 — Scoped audit corrections
 
@@ -425,9 +431,18 @@ publication scan passed. The subsequent documentation-only completion preserves
   preserve every existing hash/path guard and interface field.
 - [x] Verify current lessons/Metadata and retained artifact outputs contain no
   raw-host URLs; validate every referenced commit, path and source line.
-- [x] Pass focused Python and browser checks, including the two actual readable
-  Designer configuration/output pages with matching public-file hashes.
-- [ ] Check documentation, protected records and staged content; publish to
+- [x] Record 116 Python passes and the initial four-case browser pass, preserving
+  the later external 503 failures and final readable Designer visits separately.
+- [x] Check documentation, protected records and staged content; publish to
   `dev`, preserving `main` and all unrelated UI/execution data.
-- [ ] Refresh only the owned guide and verify actual production links; leave
+- [x] Refresh only the owned guide and verify actual production links; leave
   Phoenix and its historical date ranges/imports unchanged.
+
+W8 publication: `d90e114d87ba9ff89e880e83f2df8e4e82236e10` is pushed to
+`origin/dev`. Both production Designer links returned readable GitHub HTML with
+HTTP 200 on one visit each, matching their exact public hashes. Six complete
+lesson/Metadata API payloads contain no raw-host URLs. Code anchors and Phoenix
+historical ranges remain valid; the Phoenix process/import receipt are unchanged.
+The 14-file publication scan, protected hashes and complete audit prefix passed.
+The following documentation-only completion preserves `main` and the earlier
+external-failure evidence without claiming uninterrupted GitHub availability.
