@@ -10,10 +10,9 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
-from urllib.parse import quote
 
 from .captures import REGISTRY, REQUIREMENTS, RULES
-from .guide_sources import _git, repository_url
+from .guide_sources import _git, published_file_url, repository_url
 from .capture_semantics import artifact_semantics
 from .guide_review_context import companion as review_companion
 from .settings import ROOT
@@ -69,7 +68,7 @@ def _public_url(path: Path, digest: str, repository: str | None, revision: str |
         return None
     if hashlib.sha256(committed).hexdigest() != digest:
         return None
-    return f'{repository}/blob/{revision}/{quote(relative)}'
+    return published_file_url(repository, revision, relative)
 
 
 def _filenames(requirement_id, artifacts):

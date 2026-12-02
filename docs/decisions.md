@@ -197,3 +197,17 @@ custom layouts. Keep labels clear of cards, group headers, other labels and
 other connections. Preserve card dimensions, teaching content, existing colours,
 runtime evidence and custom saved positions. Only exact preceding default
 positions migrate automatically; Reset layout remains explicit for custom work.
+
+
+## 2 December 2026 · Bypass failed evidence rendering
+
+The full guide-link audit reproduced GitHub HTTP 503 unicorn pages for valid,
+committed evidence files. A valid Git object or one successful retry is not
+sufficient proof that a reader's file-viewer navigation works. Published
+evidence therefore opens the exact revision-pinned raw file directly. Keep
+source code on its GitHub page with line anchors; preserve the separate canonical
+GitHub permalink and local preview fields for API compatibility. Do not rewrite
+recording packs or add a live proxy, inference, import or background link polling.
+First-attempt failures, retries, direct-file hashes and final navigation results
+are recorded separately; successful raw access does not relabel the original
+503 as a missing path or claim that GitHub's service was repaired.

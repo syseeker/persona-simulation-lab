@@ -528,3 +528,18 @@ and 1800/1000/390-pixel widths passed. All 71 web unit tests and all 49 distinct
 browser cases passed; the opt-in installed-dataset case ran explicitly in the
 final targeted pass. The dated verification record retains fit-scale and
 preservation details. Developer UX acceptance remains open.
+
+
+## Link reliability follow-up · 2 December 2026
+
+**UX-20261202-L01 — Implementing:** check all current guide navigation links,
+with particular attention to GitHub source/configuration/evidence links from
+lessons and Metadata. Screenshots
+`codex-clipboard-1b1de919-cee7-4433-a69d-25073e0a3eee.png`,
+`codex-clipboard-78caa485-06b3-4c68-8574-d6ac2d4cd422.png` and
+`codex-clipboard-30f129bd-fb1b-496f-b110-7137ec0faef1.png` show the selected
+Designer operation, GitHub unicorn error and Metadata entry point. Count unique
+targets and repeated placements separately; report confirmed failures, fixes,
+remaining errors and unverified targets. A working raw file or local Git object
+does not by itself prove GitHub's browser viewer worked. Preserve immutable
+recordings and private-source boundaries. Avoid unrelated copy/layout changes.

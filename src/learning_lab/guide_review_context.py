@@ -6,9 +6,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import quote
 
-from .guide_sources import _git, repository_url
+from .guide_sources import _git, published_file_url, repository_url
 from .settings import ROOT
 
 SCHEMA = 'citizen-review-context/v1'
@@ -83,7 +82,7 @@ def companion(scenario_id: str, run_id: str, *, root: Path = ROOT) -> dict:
                 committed = subprocess.check_output(['git', 'show', f'{revision}:{relative}'],
                     cwd=root, stderr=subprocess.DEVNULL, timeout=3)
                 if hashlib.sha256(committed).hexdigest() == binding['sha256']:
-                    url = f'{repository}/blob/{revision}/{quote(relative)}'
+                    url = published_file_url(repository, revision, relative)
             except (OSError, subprocess.SubprocessError):
                 pass
         data[name] = value

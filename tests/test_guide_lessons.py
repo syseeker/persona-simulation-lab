@@ -96,6 +96,17 @@ def test_companion_is_bound_to_unchanged_pack_and_rejects_tampering(tmp_path, mo
         guide.companion('photography', 'demo')
 
 
+def test_published_companion_opens_pinned_evidence_without_the_github_renderer(tmp_path, monkeypatch):
+    context_pack(tmp_path, monkeypatch)
+    revision = '1' * 40
+    monkeypatch.setattr(guide, '_git', lambda *_args: revision)
+    monkeypatch.setattr(guide, 'repository_url', lambda: 'https://github.com/example/lab')
+    result = guide.companion('photography', 'demo')
+    assert result['artifacts'][0]['url'] == (
+        f'https://raw.githubusercontent.com/example/lab/{revision}/'
+        'recordings/guide-context/photography/demo/setup.json')
+
+
 def test_companion_rejects_unsafe_names_and_symlinks(tmp_path, monkeypatch):
     folder, manifest = context_pack(tmp_path, monkeypatch)
     manifest['files'] = {'../private.json': 'a' * 64}

@@ -91,6 +91,23 @@ def test_offline_export_and_reader_keep_unchanged_originals_and_publish_useful_s
         exporter.export(run_id, root=root)
 
 
+@pytest.mark.parametrize('committed_matches', [True, False])
+def test_supplement_links_only_to_exact_committed_evidence(saved_run, monkeypatch, committed_matches):
+    root, run_id, _, _, _, _ = saved_run
+    exporter.export(run_id, root=root)
+    revision = '1' * 40
+    monkeypatch.setattr(reader, '_git', lambda *_args: revision)
+    monkeypatch.setattr(reader, 'repository_url', lambda: 'https://github.com/example/lab')
+    monkeypatch.setattr(reader.subprocess, 'check_output', lambda command, **_options:
+        (root / command[-1].split(':', 1)[1]).read_bytes() if committed_matches else b'changed committed bytes')
+    result = reader.companion('dreamjob', run_id, root=root)
+    for artifact in result['artifacts']:
+        expected = (f'https://raw.githubusercontent.com/example/lab/{revision}/'
+                    f'recordings/review-context/dreamjob/{run_id}/{artifact["path"]}')
+        assert artifact['url'] == (expected if committed_matches else None)
+        assert artifact['link_status'] == ('committed' if committed_matches else 'not-committed')
+
+
 @pytest.mark.parametrize('change', ['file', 'condition', 'source-hash', 'recording', 'capture', 'symlink',
                                    'secondary-source', 'secondary-binding'])
 def test_supplement_rejects_tampering_and_different_condition_sources(saved_run, change):

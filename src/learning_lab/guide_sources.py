@@ -144,6 +144,37 @@ def repository_url() -> str | None:
     return f'https://{parsed.hostname}/{path}'
 
 
+def published_file_url(repository: str | None, revision: str | None, relative: str) -> str | None:
+    """Open committed evidence directly, without GitHub's file-rendering page.
+
+    Callers retain responsibility for manifest and committed-byte checks. Code
+    links keep their separate GitHub line-anchor URLs. Other repository hosts
+    retain the existing blob route rather than guessing their raw-file API.
+    """
+    if (not isinstance(repository, str) or not isinstance(revision, str)
+            or not re.fullmatch(r'(?:[a-f0-9]{40}|[a-f0-9]{64})', revision)
+            or not isinstance(relative, str) or not relative or '\\' in relative
+            or any(ord(char) < 32 or ord(char) == 127 for char in relative)
+            or any(part in {'', '.', '..'} for part in relative.split('/'))):
+        return None
+    try:
+        parsed = urlsplit(repository)
+        host = parsed.hostname
+    except ValueError:
+        return None
+    path = parsed.path.strip('/')
+    if (parsed.scheme != 'https' or not host or parsed.netloc.lower() != host
+            or not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', host)
+            or parsed.query or parsed.fragment
+            or not re.fullmatch(r'[\w.-]+/[\w.-]+', path)
+            or any(part in {'.', '..'} for part in path.split('/'))):
+        return None
+    encoded = quote(relative, safe='/')
+    if host == 'github.com':
+        return f'https://raw.githubusercontent.com/{path}/{revision}/{encoded}'
+    return f'https://{host}/{path}/blob/{revision}/{encoded}'
+
+
 def operation_links(recorded_hashes: dict | None = None) -> dict:
     """Return links only; no snippets, caller-supplied paths or private payloads."""
     repository, revision = repository_url(), _git('rev-parse', 'HEAD')

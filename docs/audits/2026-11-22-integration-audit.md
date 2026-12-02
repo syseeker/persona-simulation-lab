@@ -631,3 +631,29 @@ links identify that implementation revision. Phoenix remains available without
 restart or import. The full preceding audit prefix and protected hashes were
 reverified; the subsequent documentation-only completion commit closes W5's
 publication checklist without asserting user acceptance.
+
+
+## Link reliability follow-up · 2 December 2026
+
+The user reported widespread GitHub unicorn failures. The full production UI
+inventory found 438 distinct anchor targets across 1,383 states and 3,583
+placements. All own-repository paths/line anchors exist, but direct HTTP checks
+reproduced GitHub's 503 unicorn page: 59 rendered link targets failed initially,
+35 still failed on retry. Missing files were not the cause. All 37 other external
+targets and eight real Phoenix project/trace views were verified separately.
+
+Published evidence links now open the exact committed raw file, bypassing the
+failed viewer. This changes 339 rendered targets and also covers the retained
+API/recording surfaces. All 526 raw evidence resources passed HTTP/hash checks.
+Code-page line anchors, canonical GitHub metadata and local previews are retained.
+Immutable recordings and the W5 graph/content remain unchanged. Final running-
+page counts and publication are recorded after the refresh, not assumed from
+this implementation checkpoint.
+
+Checks passed: 154 focused Python tests, 71 web unit tests, all 53 browser cases
+with zero skips, Svelte/TypeScript and production build. The full Python run has
+789 passes and one unchanged date-sensitive baking-course test failure after its
+1 December registration closing date. Baseline/current behavior and seven
+relevant file hashes match. The out-of-scope test/catalogue was not changed.
+The complete preceding audit remains intact; the private dated baseline retains
+its exact prefix length/hash. No model/deployment/scenario/import ran.

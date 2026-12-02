@@ -14,7 +14,7 @@ from scripts.export_guide_recording import clean
 def pack(tmp_path, monkeypatch):
     root = tmp_path / "recordings"
     monkeypatch.setattr(recordings, "PACKS", root)
-    monkeypatch.setattr(recordings, "_git", lambda *args: "fixture-commit")
+    monkeypatch.setattr(recordings, "_git", lambda *args: "1" * 40)
     monkeypatch.setattr(recordings, "repository_url", lambda: "https://github.com/example/review")
     identity = str(uuid.uuid4())
     folder = root / "photography" / identity
@@ -51,9 +51,18 @@ def test_checked_in_recording_works_without_local_runs(tmp_path, monkeypatch):
     usage = next(item for item in result["artifacts"] if item["path"] == "usage.json")
     assert (
         usage["url"]
-        == f"https://github.com/example/review/blob/fixture-commit/recordings/photography/{identity}/usage.json"
+        == f"https://raw.githubusercontent.com/example/review/{'1' * 40}/recordings/photography/{identity}/usage.json"
     )
+    assert usage['github_url'] == f"https://github.com/example/review/blob/{'1' * 40}/recordings/photography/{identity}/usage.json"
+    assert usage['preview_url'].startswith('/api/journey/artifact?')
     assert service.artifact(identity, usage["id"])["content"] == {"calls": 5}
+
+
+def test_unpinned_recording_reference_keeps_the_local_preview(tmp_path, monkeypatch):
+    identity, _ = pack(tmp_path, monkeypatch)
+    monkeypatch.setattr(recordings, '_git', lambda *_args: 'main')
+    usage = next(item for item in recordings.artifacts(identity) if item['path'] == 'usage.json')
+    assert usage['url'] == usage['preview_url'] and usage['github_url'] is None
 
 
 def test_corrupted_recording_never_falls_back_to_another_run(tmp_path, monkeypatch):

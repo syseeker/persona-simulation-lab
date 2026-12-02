@@ -8,7 +8,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from urllib.parse import quote
 
 import pyarrow as pa
 import pyarrow.compute as pc
@@ -16,7 +15,7 @@ import pyarrow.dataset as pads
 
 from . import recordings
 from .datasets import DatasetQuery, _dataset, profile_hash
-from .guide_sources import _git, operation_links, repository_url
+from .guide_sources import _git, operation_links, published_file_url, repository_url
 from .guide_review_context import companion as review_companion
 from .settings import ROOT
 
@@ -61,7 +60,7 @@ def companion(scenario_id: str, run_id: str) -> dict:
         data[name] = (json.loads(path.read_text()) if path.suffix == '.json'
                       else [json.loads(line) for line in path.read_text().splitlines() if line.strip()])
         artifacts.append({'path': name, 'sha256': digest, 'kind': 'recorded-companion',
-                          'url': f'{repository}/blob/{revision}/{quote(relative)}/{name}' if repository and revision else None})
+                          'url': published_file_url(repository, revision, f'{relative}/{name}')})
     return {'available': True, 'data': data, 'artifacts': artifacts,
             'notice': value['projection_notice'], 'source_hashes': value.get('source_hashes', {})}
 

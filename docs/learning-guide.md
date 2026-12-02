@@ -146,3 +146,12 @@ Saved layouts with customized positions keep their positions and viewport.
 Saved positions that exactly match the preceding defaults adopt the wider
 layout and fit to view. Use **Reset layout** to replace custom positions with
 the new defaults; dragging headers and **Save layout** remain available.
+
+
+## Opening saved files · 2 December 2026
+
+Saved evidence now opens the exact published file contents on GitHub's raw-file
+host. This avoids GitHub's file-viewer error page without changing the saved
+file, its revision or its checksum. Code links still open the GitHub source page
+at the relevant line. Metadata's file purpose and privacy descriptions remain
+available before opening a file. Viewing either kind of link never reruns it.

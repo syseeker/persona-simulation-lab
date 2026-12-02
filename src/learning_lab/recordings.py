@@ -8,7 +8,7 @@ import re
 import uuid
 from urllib.parse import quote
 
-from .guide_sources import _git, repository_url
+from .guide_sources import _git, published_file_url, repository_url
 from .settings import ROOT
 
 PACKS = ROOT / "recordings"
@@ -98,7 +98,8 @@ def artifacts(run_id):
     for name, digest in record["files"].items():
         identity = hashlib.sha256((run_id + ":" + name).encode()).hexdigest()[:24]
         preview = f"/api/journey/artifact?run_id={run_id}&artifact_id={identity}"
-        github = f"{repository}/blob/{revision}/{quote(relative)}/{name}" if repository and revision else None
+        published = published_file_url(repository, revision, f'{relative}/{name}')
+        github = f"{repository}/blob/{revision}/{quote(relative)}/{name}" if published else None
         result.append(
             {
                 "id": identity,
@@ -106,7 +107,7 @@ def artifacts(run_id):
                 "sha256": digest,
                 "kind": "recorded",
                 "bytes": (pack_folder(run_id) / name).stat().st_size,
-                "url": github or preview,
+                "url": published or preview,
                 "github_url": github,
                 "preview_url": preview,
                 "recording_revision": revision,

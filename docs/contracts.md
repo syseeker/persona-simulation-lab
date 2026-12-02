@@ -152,3 +152,18 @@ conversion uses deterministic IDs and original timestamps; partial records retai
 missing parents/end times and never become invented complete execution. Unknown
 usage is not zero usage. Richer filtered advisor payloads stay in ignored local
 storage, with no credentials, private UserSim prompts, source records or reasoning.
+
+
+## Published evidence link reliability · 2 December 2026
+
+On public GitHub, evidence artifact `url` values open the revision-pinned
+`raw.githubusercontent.com` file directly. Source-code links still use GitHub
+blob pages and line anchors. Recording artifact `github_url` retains its normal
+GitHub permalink, and `preview_url` retains the run-scoped local reader. These
+fields remain separate for existing API consumers. Other repository hosts keep
+their existing blob route. No worker/CLI protocol version changes.
+
+The URL helper accepts an exact commit hash, validates repository/path syntax
+and escapes literal path characters. Existing callers retain their manifest and
+committed-byte checks. No network probe runs during ordinary guide inspection;
+the explicit audit is read-only and does not invoke models, jobs or imports.

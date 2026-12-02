@@ -2,6 +2,18 @@
 
 ## Authority and current state
 
+**2 December 2026 — W6, Verified; publication and running-page audit pending:** audit every current guide navigation
+link, including lesson, component, operation, condition and Metadata targets.
+Record unique targets separately from repeated placements. Distinguish invalid
+paths/anchors, HTTP errors, transient GitHub viewer failures, authentication and
+unverified checks. Fix lab-controlled failures within this scope, preserve
+recording bytes and report before/after counts. The reported Designer projection
+exists at the linked commit; successful fresh retrieval does not dismiss the
+user's captured GitHub error. Baseline `5cb56c4` is recoverable under
+`.private/history/2026-12-02-link-audit/`. Preserve the W5 graph, teaching content,
+SDK versions and execution state. Publish the verified round to `dev`, keeping
+`main` unchanged; inspection must never execute models or deployments.
+
 **2 December 2026 — W5, Complete for developer review:** improved only Integration Map spacing,
 orthogonal route directness, highlighted flow animation, line-kind distinction
 and label presentation. The user reviewed all nine steps in both views plus the
@@ -305,3 +317,25 @@ production server on `http://127.0.0.1:5193/` verified the new graph behaviour,
 matching source links, six API GETs, zero writes and zero page errors. Phoenix
 remains available and unchanged. This documentation-only completion commit
 records publication; developer acceptance remains open.
+
+
+## W6 amendment · 2 December 2026 · Guide link reliability
+
+- [x] Preserve recoverable `5cb56c4` baseline and inventory all five tabs, all
+  scenario/view lessons, components, operations, conditions and Metadata links.
+- [x] Separate link placements from unique targets and HTTP resources; distinguish
+  valid Git paths from successful remote file-page rendering.
+- [x] Reproduce GitHub 503 unicorn errors, preserve first attempts and retries,
+  and check external resources and actual Phoenix project data.
+- [x] Route published evidence directly to exact revision-pinned GitHub raw files;
+  retain existing hash guards, source-code line anchors, canonical `github_url`
+  metadata and local preview APIs. Do not edit immutable recordings.
+- [x] Verify all 526 proposed raw evidence resources against committed bytes;
+  pass 154 focused Python, 71 web unit and all 53 browser cases with opt-ins.
+- [x] Investigate the broader Python result: 789 passed, one pre-existing
+  date-sensitive baking-course test fails after its 1 December closing date.
+  Baseline/current match; leave unrelated catalogue/test bytes unchanged.
+- [ ] Check documentation, preservation, staged content and publish to `dev`.
+- [ ] Refresh only the owned guide; repeat the production UI inventory, verify
+  actual final link targets and internal Metadata navigation, and report final
+  checked/broken/resolved/remaining counts. Keep `main` and Phoenix unchanged.

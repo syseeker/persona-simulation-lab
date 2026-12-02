@@ -550,3 +550,69 @@ and produced zero page errors. Its screenshots and receipt remain private.
 Phoenix at `http://127.0.0.1:6006/` still responds; it was neither restarted nor
 reimported by this round. The following documentation-only completion commit
 closes W5's publication checklist.
+
+
+## Guide link audit · 2 December 2026
+
+Baseline `5cb56c4` is recoverable under ignored dated history. The initial actual
+production-browser inventory visited **1,383 UI states** across all five tabs:
+54 lesson/view pages, 252 component selections, 558 operations, all routing and
+deployment choices, public turns and 12 Metadata condition views with 453
+requirement filters. It recorded **3,583 anchor placements / 438 unique targets**
+(3,145 repeated placements), 230 internal Metadata-button placements and 328
+explicit unavailable-reference placements. Unavailable text has no URL and is
+not counted as a broken link. The inventory made 44 read-only API requests and
+reported zero UI/API errors.
+
+Of the 438 targets, 393 are this repository's links, 37 are external resources
+and eight are local Phoenix projects. A separate structural/API audit checked
+623 own-repository URL targets (622 file/line URLs plus the repository homepage),
+including retained historical/legacy references. Every committed file and line
+anchor exists. URLs differing only by line fragment are separate link targets;
+their underlying HTTP resource is fetched once and each line is validated.
+
+The remote audit fetched all **569 distinct own-repository HTTP resources**.
+**59 returned 503/unicorn on their first attempt**: 24 resources recovered on
+retry and 35 still failed. For the rendered UI, **59 link targets failed first
+attempt and 35 remained failing after retry**; the numerically equal first-
+attempt totals have different resource/link denominators. Three affected UI
+code anchors share one source file that recovered on retry. There were no
+missing-file 404s. All 37 rendered external resources returned 200 after retry
+where needed. All eight Phoenix projects exist, match their guide conditions
+and return actual recorded spans/traces, rather than merely a 200 SPA shell.
+
+The fix changes only shared published-evidence URL construction. It covers
+**339 distinct rendered evidence targets / 1,894 placements**, 395 current API
+evidence targets, or 526 including retained historical recordings. All 526
+proposed raw targets returned HTTP 200 and matched exact committed SHA-256 bytes.
+Source-code GitHub pages/line anchors and API canonical `github_url`/local
+`preview_url` fields are preserved. The failed original viewer URLs remain in
+the private audit instead of being relabelled as invalid paths.
+
+Verification before publication:
+
+- **154 focused/adjacent Python tests passed**, including URL validation,
+  escaping, commit pinning, non-GitHub compatibility, exact-byte guards,
+  companion/supplement links and retained Journey/recording compatibility.
+- **71 web unit tests and all 53 browser cases passed, zero skips**, with installed
+  datasets, all three selected demos and explicit remote-evidence checks enabled.
+  The exact Designer configuration from the screenshot and generated-output
+  file both opened in actual Chromium as non-HTML JSON and matched Metadata
+  and local public-file hashes. All 54 lesson/view pages and Metadata conditions
+  keep raw evidence links separate from GitHub code anchors.
+- The broader Python suite reports **789 passed, one pre-existing date-sensitive
+  failure** in `test_approved_designer_scenario_replaces_named_story_in_actual_offline_target`.
+  Its baking course CC-002 closes on 1 December 2026; the test leaves time
+  unfrozen and still expects it on 2 December. Baseline and current matchers both
+  return the course on 1 December and no match on 2 December. All seven relevant
+  execution/catalogue/test files match baseline. No unrelated fix or catalogue
+  update was bundled into this round; this is not a fully passing Python suite.
+- Svelte/TypeScript found zero errors/warnings. Production build passed with
+  the existing non-fatal bundle-size advisory. Final publication, protection
+  checks and the refreshed production inventory are recorded below when complete.
+
+Detailed before responses, retry classifications, byte hashes, UI contexts,
+external/Phoenix checks and the date-sensitive-test diagnosis remain ignored
+under `.private/review/2026-12-02-link-audit/`. No scenario, model, deployment or
+trace import was run. Application/SDK/schema versions and recording bytes remain
+unchanged. These results do not imply continuous external-service availability.
