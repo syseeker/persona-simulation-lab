@@ -8,14 +8,21 @@ variables:
 python-checks:
   stage: check
   image: ghcr.io/astral-sh/uv:0.9.9-python3.12-bookworm-slim@sha256:ff651de598f710bada7dddcfb3b9c71ba4ea34669024d60b4b25e1df3b7155b6
+  services:
+    - name: postgres:17.7-bookworm@sha256:86e0b703649d7a792bd9243ee28afc9d8f7c6b2b5638077c9d6882d4d472bbfd
+      alias: postgres
+  variables:
+    POSTGRES_PASSWORD: local-ci-only
+    POSTGRES_DB: lab
+    LAB_TEST_POSTGRES_DSN: postgresql://postgres:local-ci-only@postgres:5432/lab
   before_script:
     - apt-get update && apt-get install -y --no-install-recommends git
-    - uv sync --locked
+    - uv sync --locked --extra hosted
     - uv sync --project integrations/helix --locked
     - uv sync --project integrations/designer --locked
   script:
-    - uv run --locked ruff check src tests scripts integrations
-    - uv run --locked pytest -q
+    - uv run --locked --extra hosted ruff check src tests scripts integrations
+    - uv run --locked --extra hosted python -m pytest -q
     - uv run --locked python scripts/check_docs.py
     - uv run --project integrations/helix --locked python integrations/helix/validate_agent.py
 

@@ -1,0 +1,28 @@
+# The worker alone receives model secrets and remote OpenShell credentials.
+# Each incompatible NeMo SDK family retains its own pinned environment.
+ARG PYTHON_IMAGE=ghcr.io/astral-sh/uv:0.9.9-python3.12-bookworm-slim@sha256:ff651de598f710bada7dddcfb3b9c71ba4ea34669024d60b4b25e1df3b7155b6
+FROM ${PYTHON_IMAGE} AS executor
+WORKDIR /opt/lab
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --extra hosted --no-install-project
+COPY integrations/designer/pyproject.toml integrations/designer/uv.lock ./integrations/designer/
+COPY integrations/helix/pyproject.toml integrations/helix/uv.lock ./integrations/helix/
+COPY integrations/platform/pyproject.toml integrations/platform/uv.lock ./integrations/platform/
+RUN uv sync --project integrations/designer --locked --no-dev --python /usr/local/bin/python3.12 && \
+    uv sync --project integrations/helix --locked --no-dev --python /usr/local/bin/python3.12 && \
+    uv sync --project integrations/platform --locked --no-dev --python /usr/local/bin/python3.12
+COPY src ./src
+RUN uv sync --locked --no-dev --extra hosted
+COPY catalogue ./catalogue
+COPY runtime-skills ./runtime-skills
+COPY integrations ./integrations
+COPY recordings ./recordings
+RUN groupadd --gid 1000 lab && useradd --uid 1000 --gid lab --create-home lab && \
+    mkdir -p /var/lib/persona-lab && chown lab:lab /var/lib/persona-lab
+ARG SOURCE_REVISION
+LABEL org.opencontainers.image.revision="${SOURCE_REVISION}"
+ENV PATH=/opt/lab/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    LAB_DEPLOYMENT_MODE=hosted LAB_SOURCE_REVISION=${SOURCE_REVISION} \
+    LAB_OPENSHELL_BIN=/opt/lab/integrations/platform/.venv/bin/openshell
+USER lab
+CMD ["python", "-m", "learning_lab.hosted.worker"]

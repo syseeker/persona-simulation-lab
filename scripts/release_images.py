@@ -24,8 +24,8 @@ def main():
         parser.error('Use a registry image path without credentials')
     args.output.mkdir(parents=True, exist_ok=True)
     images = []
-    for name, base in [('web-local', ''), ('web-hosted', args.base_path), ('backend', '')]:
-        kind = 'backend' if name == 'backend' else 'web'
+    for name, base in [('web-local', ''), ('web-hosted', args.base_path), ('backend', ''), ('worker', '')]:
+        kind = name if name in {'backend', 'worker'} else 'web'
         metadata = args.output / (name + '.metadata.json')
         image = args.registry.rstrip('/') + '/' + name + ':' + args.revision
         subprocess.run(['docker', 'buildx', 'build', '--push', '--file', f'deploy/Dockerfile.{kind}',

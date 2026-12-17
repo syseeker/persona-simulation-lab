@@ -32,6 +32,12 @@ learning-lab-developer-mcp = "learning_lab.developer_mcp:main"
 [project.entry-points."usersim.probes"]
 learning-advisor = "learning_lab.probe:LearningAdvisorProbe"
 
+[project.optional-dependencies]
+hosted = [
+    "psycopg[binary]>=3.2,<4",
+    "pyjwt[crypto]>=2.10,<3",
+]
+
 [dependency-groups]
 dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.14,<0.15"]
 

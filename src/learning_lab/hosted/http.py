@@ -13,9 +13,12 @@ from learning_lab.catalogue import all_courses
 from learning_lab.datasets import DatasetQuery, browse_personas, dataset_catalogue, persona_facets
 from learning_lab.journey import JourneyService
 from learning_lab.settings import artifact_root, cache_root, data_root, model_id, recordings_root, role_endpoint, run_root
+from learning_lab.hosted.identity import IdentityVerifier, listed_owner
 
 TOKEN_KEY = web.AppKey('service_token', str)
 GUIDE_KEY = web.AppKey('guide', JourneyService)
+IDENTITY_KEY = web.AppKey('identity', IdentityVerifier)
+JOBS_KEY = web.AppKey('jobs', object)
 
 
 def service_token() -> str:
@@ -101,16 +104,150 @@ def capabilities() -> dict:
 
 async def ready(request: web.Request):
     report = capabilities()
-    return web.json_response(report, status=503, headers={'Cache-Control': 'no-store'})
+    report['identity_configured'] = request.app[IDENTITY_KEY].configured
+    report['database_connected'] = False
+    report['worker'] = None
+    if JOBS_KEY in request.app:
+        try:
+            store = request.app[JOBS_KEY]
+            await store.probe()
+            report['database_connected'] = True
+            report['worker'] = await store.worker_snapshot()
+        except Exception:
+            pass
+    worker = report['worker'] or {}
+    report['execution_ready'] = bool(report['identity_configured'] and report['database_connected']
+        and worker.get('ready') and worker.get('gateway') and worker.get('image_digest_pinned'))
+    report['status'] = 'ready' if report['execution_ready'] else 'incomplete'
+    return web.json_response(report, status=200 if report['execution_ready'] else 503,
+                             headers={'Cache-Control': 'no-store'})
+
+
+async def private_context(request: web.Request):
+    try:
+        identity = await request.app[IDENTITY_KEY].verify(request.headers.get('Authorization', ''))
+    except RuntimeError:
+        raise web.HTTPServiceUnavailable(text='Platform identity is not configured') from None
+    except ValueError:
+        raise web.HTTPUnauthorized(text='Platform identity could not be verified') from None
+    if JOBS_KEY not in request.app:
+        raise web.HTTPServiceUnavailable(text='Private job storage is not configured')
+    store = request.app[JOBS_KEY]
+    try:
+        await store.probe()
+    except Exception:
+        raise web.HTTPServiceUnavailable(text='Private job storage is unavailable') from None
+    return identity, store
+
+
+def private_response(value, *, status=200):
+    return web.json_response(value, status=status, dumps=lambda data: json.dumps(data, default=str),
+                             headers={'Cache-Control': 'no-store'})
+
+
+async def submit_job(request: web.Request):
+    identity, store = await private_context(request)
+    if os.getenv('LAB_ALLOW_DEVELOPER_JOBS') != '1' or not listed_owner('LAB_DEVELOPER_OWNERS_FILE', identity.owner):
+        raise web.HTTPForbidden(text='Developer execution is not enabled for this identity')
+    try:
+        body = await request.json()
+        if not isinstance(body, dict) or set(body) != {'request_key', 'spec', 'max_model_calls'}:
+            raise ValueError('Use the bounded private submission contract')
+        ceiling = int(os.getenv('LAB_HOSTED_MAX_MODEL_CALLS', '120'))
+        if not isinstance(body['max_model_calls'], int) or not 1 <= body['max_model_calls'] <= ceiling <= 120:
+            raise ValueError('Model-call budget exceeds the operator limit')
+        result = await store.submit(identity.owner, body['request_key'], body['spec'], body['max_model_calls'])
+    except (ValueError, TypeError, KeyError):
+        raise web.HTTPBadRequest(text='Invalid private job request') from None
+    return private_response(result, status=202)
+
+
+async def list_jobs(request: web.Request):
+    identity, store = await private_context(request)
+    return private_response({'jobs': await store.list(identity.owner)})
+
+
+async def owned_job(request: web.Request):
+    identity, store = await private_context(request)
+    try:
+        row = await store.get(identity.owner, request.match_info['job_id'])
+    except (ValueError, TypeError):
+        row = None
+    if row is None:
+        raise web.HTTPNotFound(text='Private job not found')
+    return identity, store, row
+
+
+async def get_job(request: web.Request):
+    _, _, row = await owned_job(request)
+    from learning_lab.hosted.jobs import public as public_job
+    return private_response(public_job(row))
+
+
+async def cancel_job(request: web.Request):
+    identity, store, row = await owned_job(request)
+    result = await store.cancel(identity.owner, str(row['id']))
+    if result is None:
+        raise web.HTTPConflict(text='The job can no longer be cancelled')
+    return private_response(result)
+
+
+async def recover_job(request: web.Request):
+    identity, store, row = await owned_job(request)
+    if not listed_owner('LAB_OPERATOR_OWNERS_FILE', identity.owner):
+        raise web.HTTPForbidden(text='Recovery requires an approved operator')
+    try:
+        body = await request.json()
+    except (ValueError, TypeError):
+        body = None
+    if body != {'old_worker_stopped': True}:
+        raise web.HTTPBadRequest(text='Confirm the previous worker is stopped before native cleanup')
+    result = await store.request_recovery(identity.owner, str(row['id']))
+    if result is None:
+        raise web.HTTPConflict(text='Only a held interrupted job can be recovered')
+    return private_response(result, status=202)
+
+
+async def private_result(request: web.Request):
+    _, _, row = await owned_job(request)
+    if row['status'] in {'queued', 'running'}:
+        raise web.HTTPConflict(text='The job has no saved result yet')
+    guide = request.app[GUIDE_KEY]
+    job_id = str(row['id'])
+    try:
+        if request.match_info.get('artifact_id'):
+            value = guide.artifact(job_id, request.match_info['artifact_id'])
+        elif request.path.endswith('/artifacts'):
+            value = guide.artifacts(job_id)
+        else:
+            value = guide.trace(job_id)
+    except (ValueError, OSError, KeyError):
+        raise web.HTTPNotFound(text='Saved private result is unavailable') from None
+    return private_response(value)
 
 
 def create_app(token: str | None = None) -> web.Application:
     app = web.Application(client_max_size=65536)
     app[TOKEN_KEY] = token or service_token()
     app[GUIDE_KEY] = JourneyService()
+    app[IDENTITY_KEY] = IdentityVerifier()
+    if os.getenv('LAB_POSTGRES_DSN') or os.getenv('LAB_POSTGRES_DSN_FILE'):
+        from learning_lab.hosted.jobs import JobStore
+        try:
+            app[JOBS_KEY] = JobStore()
+        except (OSError, ValueError):
+            pass  # Private requests stay unavailable; recorded reads still work.
     app.router.add_get('/healthz', health)
     app.router.add_get('/readyz', ready)
     app.router.add_post('/internal/rpc', rpc)
+    app.router.add_post('/v1/jobs', submit_job)
+    app.router.add_get('/v1/jobs', list_jobs)
+    app.router.add_get('/v1/jobs/{job_id}', get_job)
+    app.router.add_post('/v1/jobs/{job_id}/cancel', cancel_job)
+    app.router.add_post('/v1/jobs/{job_id}/recover', recover_job)
+    app.router.add_get('/v1/jobs/{job_id}/result', private_result)
+    app.router.add_get('/v1/jobs/{job_id}/artifacts', private_result)
+    app.router.add_get('/v1/jobs/{job_id}/artifacts/{artifact_id}', private_result)
 
     async def close(application):
         await application[GUIDE_KEY].close()

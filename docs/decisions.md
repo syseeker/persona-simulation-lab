@@ -286,3 +286,21 @@ and have no traces. A source-level fix cannot make a missing or ineligible CI
 runner execute; record that platform dependency separately from the replacement
 application pipeline and local verification. Historical recordings and SDK
 pins do not change as part of this foundation.
+
+## Hosted execution and recovery boundary · 17 December 2026
+
+Use a separate internal Python API and worker with PostgreSQL as the durable
+queue and lease authority. A verified OIDC issuer and subject determine private
+ownership; a forwarded identity header or request body never does. One global
+running job is enforced in PostgreSQL. A lease that expires blocks further jobs
+until an authorized operator confirms the old worker is stopped and performs
+cleanup. Recovery must never reissue an advisor or model request. The rare
+pre-invocation guard may be cleared only when its run directory is absent or
+empty; evidence in that directory retains the hold for explicit review.
+
+The worker uses remote OpenShell CLI state and a digest-pinned approved advisor
+image. Hosted retail runs its genuine baseline, Designer and local Helix scoring;
+the separate historical routing, durable evaluation job and Helix-managed
+condition are explicitly not-run in this first hosted backend. Keep the laptop
+path intact. This reduced hosted scope must not be described as verification of
+the entire recorded retail comparison.

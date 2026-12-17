@@ -27,7 +27,7 @@ from .guide_sources import source_excerpt, repository_url, SOURCES
 from .guide_scenarios import PRESETS, scenario_presets
 from .inference import Budget, Gateway
 from .sandbox import NativeSandbox, native_readiness
-from .settings import ROOT, load_environment, run_root
+from .settings import ROOT, artifact_root, load_environment, run_root
 from .simulation import hosted_episode, prepare_rows
 from . import recordings
 
@@ -119,7 +119,8 @@ class PublicTarget:
 
 class JourneyService:
     def __init__(self, root: Path | None = None):
-        self.root = root or run_root() / 'journeys'
+        base = artifact_root() if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted' else run_root()
+        self.root = root or base / 'journeys'
         self.tasks = {}
         self.active = self.root / 'active.json'
         self._lease = None
@@ -144,7 +145,8 @@ class JourneyService:
             raise ValueError('Saved scenario run not found')
         state = json.loads(path.read_text())
         state['owned_by_this_worker'] = run_id in self.tasks
-        state['run_directory'] = 'runs/journeys/' + run_id
+        state['run_directory'] = ('private/artifacts/journeys/' if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted'
+                                  else 'runs/journeys/') + run_id
         if state.get('status') not in TERMINAL:
             try:
                 os.kill(int(state['owner_pid']), 0)
@@ -175,6 +177,21 @@ class JourneyService:
 
     async def readiness(self):
         load_environment()
+        if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted':
+            from .settings import role_endpoint
+            native = await native_readiness()
+            roles = {}
+            for role in ('assistant', 'user', 'judge', 'summary', 'designer', 'evaluation'):
+                endpoint, key, _ = role_endpoint(role)
+                roles[role] = bool(endpoint and key)
+            datasets = [{k: d.get(k) for k in ('source', 'name', 'ready', 'row_count', 'revision', 'notice')}
+                        for d in dataset_catalogue()['datasets']]
+            guarded = json.loads(self.active.read_text()) if self.active.is_file() else None
+            ready = bool(native['cli'] and native['gateway'] and native['image'] and all(roles.values())
+                         and all(item['ready'] for item in datasets) and not guarded)
+            return {'ready': ready, 'native': native, 'roles': roles, 'datasets': datasets,
+                    'active': guarded, 'inference_calls': 0,
+                    'notice': 'This checks configuration and gateway access, not inference or model quality.'}
         native = await native_readiness()
         proxy = {'configured': bool(os.getenv('LAB_PROXY_BASE_URL') and os.getenv('LAB_PROXY_API_KEY')),
                  'reachable': False, 'fixed_alias_available': False, 'support_alias_available': False}
@@ -232,8 +249,10 @@ class JourneyService:
             self._lease.close()
             self._lease = None
 
-    async def start(self, data):
+    async def start(self, data, *, run_id=None, max_model_calls=120):
         spec = JourneySpec.model_validate(data)
+        if not isinstance(max_model_calls, int) or not 1 <= max_model_calls <= 120:
+            raise ValueError('Choose a model-call budget between 1 and 120')
         preset = PRESETS[spec.scenario_id]
         if not preset.implemented:
             raise ValueError('This scenario is still illustrative')
@@ -243,7 +262,8 @@ class JourneyService:
         lock = lock_personas(spec.source, [spec.source_id])
         if lock['records'][0]['original_profile_sha256'] != spec.original_sha256:
             raise ValueError('The original persona changed; inspect and select it again')
-        run_id, episode_id = str(uuid.uuid4()), str(uuid.uuid4())
+        run_id, episode_id = run_id or str(uuid.uuid4()), str(uuid.uuid4())
+        self.folder(run_id)
         self._acquire(run_id)
         folder = self.folder(run_id)
         folder.mkdir()
@@ -254,7 +274,7 @@ class JourneyService:
                  'route': 'fixed', 'proxy': 'LiteLLM', 'execution': preset.deployment if spec.scenario_id != 'dreamjob' else 'standalone baseline + separate Helix-managed condition',
                  'designer': spec.scenario_id == 'dreamjob', 'guardrails': spec.scenario_id != 'photography',
                  'helix': spec.scenario_id == 'dreamjob', 'turn_limit': preset.public_turns,
-                 'model_call_limit': 120, 'output_tokens': 1024}, 'calls': 0, 'cleanup_confirmed': False}
+                 'model_call_limit': max_model_calls, 'output_tokens': 1024}, 'calls': 0, 'cleanup_confirmed': False}
         state['capture_schema'] = 'citizen-captures/v1'
         sources = {component: source_excerpt(component) for component in SOURCES if '/' not in component}
         state['source_revision'] = next((r.get('revision') for r in sources.values() if r.get('revision')), None)
@@ -275,7 +295,9 @@ class JourneyService:
 
     async def _execute(self, state, lock):
         run_id = state['run_id']
-        folder, budget, native = self.folder(run_id), Budget(), None
+        folder = self.folder(run_id)
+        budget = Budget(limit=state.get('configuration', {}).get('model_call_limit', 120))
+        native = None
         conversation = []
         catalogue = folder / 'catalogue-snapshot.json'
         if state['scenario_id'] == 'dreamjob':
@@ -384,11 +406,19 @@ class JourneyService:
                     stop_for_review('baseline', reason)
                     persist()
                     raise RuntimeError(reason)
-                # Saved scoring, routing and managed execution each retain their
-                # own evidence. Every failed condition stops later execution.
-                for key, operation in [('helix_job', lambda: durable_evaluation(folder)),
+                # The hosted smoke contract executes one real advisor baseline.
+                # The local developer workflow still runs its separate comparison,
+                # durable job and managed condition; never claim those for hosted.
+                hosted = os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted'
+                if hosted:
+                    state['hosted_scope'] = 'retail baseline only; routing comparisons and Helix-managed condition were not run'
+                    for key in state['verification']:
+                        state['verification'][key] = {'status': 'not_run', 'verified': False}
+                    persist()
+                for key, operation in ([] if hosted else [
+                    ('helix_job', lambda: durable_evaluation(folder)),
                     ('routing', lambda: compare_routing(state, folder, budget, conversation, catalogue)),
-                    ('managed', lambda: run_managed_retail(state, folder, budget, catalogue))]:
+                    ('managed', lambda: run_managed_retail(state, folder, budget, catalogue))]):
                     persist('routing' if key == 'routing' else 'deploy' if key == 'managed' else 'evaluate')
                     state['verification'][key] = {'status': 'running', 'verified': False}
                     persist()
@@ -421,7 +451,8 @@ class JourneyService:
             state.update(status='completed' if all(r['status'] == 'pass' for r in evaluation['rows']) else 'failed',
                          evaluation_passed=evaluation['passed'], evaluation_total=evaluation['total'])
             state.setdefault('baseline_status', state['status'])
-            if retail and not all(result.get('verified') for result in state.get('verification', {}).values()):
+            if retail and os.getenv('LAB_DEPLOYMENT_MODE') != 'hosted' and not all(
+                    result.get('verified') for result in state.get('verification', {}).values()):
                 state['status'] = 'failed'
             if state['status'] == 'failed' and not state.get('requires_user_review'):
                 stop_for_review('baseline', 'Application evaluation failed; review the saved criteria before continuing.')
@@ -530,6 +561,30 @@ class JourneyService:
         self._release(run_id, True)
         return self.get(run_id)
 
+    def recover_unstarted(self, run_id):
+        """Clear a pre-invocation guard only when no run files were ever written."""
+        folder = self.folder(run_id)
+        if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
+            return False
+        self.root.mkdir(parents=True, exist_ok=True)
+        with (self.root / '.workload.lock').open('a+') as lease:
+            try:
+                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return False
+            try:
+                if not self.active.is_file():
+                    return True
+                guard = json.loads(self.active.read_text())
+                if guard.get('run_id') != run_id:
+                    return False
+                if folder.exists() and any(folder.iterdir()):
+                    return False
+                self.active.unlink()
+                return True
+            finally:
+                fcntl.flock(lease, fcntl.LOCK_UN)
+
     def artifacts(self, run_id):
         if recordings.load(run_id) is not None:
             scenario_id = recordings.load(run_id)['scenario_id']
@@ -548,7 +603,9 @@ class JourneyService:
             artifact_id = hashlib.sha256((run_id + ':' + relative).encode()).hexdigest()[:24]
             records.append({'id': artifact_id, 'path': relative,
                             'bytes': path.stat().st_size,
-                            'url': f'/api/journey/artifact?run_id={run_id}&artifact_id=' + artifact_id})
+                            'url': (f'/v1/jobs/{run_id}/artifacts/{artifact_id}'
+                                    if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted' else
+                                    f'/api/journey/artifact?run_id={run_id}&artifact_id={artifact_id}')})
         return {'run_id': run_id, 'scenario_id': state['scenario_id'], 'directory': state['run_directory'], 'artifacts': records}
 
     def artifact(self, run_id, artifact_id):

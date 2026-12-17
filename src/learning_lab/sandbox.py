@@ -34,6 +34,9 @@ def native_environment() -> dict:
                'OPENSHELL_GATEWAY', 'OPENSHELL_GATEWAY_ENDPOINT', 'OPENSHELL_WORKSPACE',
                'OPENSHELL_LOCAL_TLS_DIR', 'OPENSHELL_OIDC_CLIENT_ID', 'OPENSHELL_OIDC_CLIENT_SECRET'}
     env = {key: value for key, value in os.environ.items() if key in allowed}
+    if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted' and os.getenv('LAB_OPENSHELL_GATEWAY_URL'):
+        from .runtime_profiles import public_endpoint
+        env.setdefault('OPENSHELL_GATEWAY_ENDPOINT', public_endpoint(os.environ['LAB_OPENSHELL_GATEWAY_URL']))
     local = Path(os.getenv('LAB_OPENSHELL_STATE_DIR', str(ROOT / '.private/openshell')))
     if (local / 'config/openshell/active_gateway').is_file():
         env.setdefault('XDG_CONFIG_HOME', str(local / 'config'))
@@ -65,7 +68,8 @@ async def command(*args, input_bytes=None, timeout=40, env=None):
 async def native_readiness() -> dict:
     binary = openshell_binary()
     result = {'cli': bool(binary), 'gateway': False, 'image': False,
-              'image_name': os.getenv('LAB_OPENSHELL_IMAGE', IMAGE), 'workspace': native_environment()['OPENSHELL_WORKSPACE']}
+              'image_name': os.getenv('LAB_OPENSHELL_IMAGE', os.getenv('LAB_ADVISOR_IMAGE', IMAGE)),
+              'workspace': native_environment()['OPENSHELL_WORKSPACE']}
     if not binary:
         return {**result, 'reason': 'Install and configure OpenShell; see the deployment documentation.'}
     try:
@@ -75,8 +79,14 @@ async def native_readiness() -> dict:
         result['gateway'] = code == 0
         if code:
             result['reason'] = sanitize(error[:400])
-        code, output, _ = await command('docker', 'image', 'inspect', '--format', '{{.Id}}', result['image_name'], timeout=8)
-        result.update(image=code == 0, image_id=output.strip() if code == 0 else None)
+        if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted':
+            # The remote gateway pulls the approved image. This host has no Docker socket.
+            result['image'] = bool(re.fullmatch(r'[^\s]+@sha256:[a-f0-9]{64}', result['image_name']))
+            if not result['image']:
+                result['reason'] = 'Configure a digest-pinned remote OpenShell image'
+        else:
+            code, output, _ = await command('docker', 'image', 'inspect', '--format', '{{.Id}}', result['image_name'], timeout=8)
+            result.update(image=code == 0, image_id=output.strip() if code == 0 else None)
     except (OSError, asyncio.TimeoutError) as exc:
         result['reason'] = 'Native prerequisite unavailable: ' + type(exc).__name__
     return result
@@ -128,7 +138,7 @@ class NativeSandbox:
                       'workspace': self.env['OPENSHELL_WORKSPACE'], 'cleanup_confirmed': False})
         policy = ROOT / 'integrations/openshell/policy.yaml'
         (self.folder / 'requested-policy.yaml').write_bytes(policy.read_bytes())
-        image = os.getenv('LAB_OPENSHELL_IMAGE', IMAGE)
+        image = os.getenv('LAB_OPENSHELL_IMAGE', os.getenv('LAB_ADVISOR_IMAGE', IMAGE))
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/:@-]{0,250}', image):
             raise ValueError('Choose a configured container image, not a filesystem path')
         self.event('creation_requested', image=image)

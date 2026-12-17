@@ -11,11 +11,12 @@ saved under `.private/history/2026-12-17-hosted-v1-e450927/`.
 
 Delivery order and verification gates:
 
-H1 is verified and published as `6a9816e` to both `origin/dev` and `gitlab/dev`.
-The earlier GitLab Auto DevOps build/test jobs did not start because they lacked
-an eligible runner. H2 mounted data and role configuration passes its local
-build, read-only mount smoke and regression checks; H3 and H4 remain open. The
-version stays 0.3.0.
+H1 is verified and published as `6a9816e` and H2 as `8b2400c` to both
+`origin/dev` and `gitlab/dev`. The earlier GitLab Auto DevOps build/test jobs
+did not start because they lacked an eligible runner. H3's execution service,
+PostgreSQL queue and remote-OpenShell adapter pass local integration and full
+regression checks; registry release and live remote smoke remain unverified.
+H4 remains open. The version stays 0.3.0.
 
 - **H1 — Builds and hosted URLs:** inspect pipeline `88174325`, repair verified
   failures, support a native build-time URL prefix, configurable runtime origin

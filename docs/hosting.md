@@ -100,6 +100,70 @@ The [configuration example](../deploy/config.example.env) lists the hosted
 settings without values tied to an actual deployment. Its URLs and image names
 are examples only; passing readiness still requires real operator resources.
 
+## Private v1 execution contract
+
+The hosted worker is a third process. Only it receives model keys and registered
+remote OpenShell CLI credentials. It uses the pinned main, Designer, local
+Helix scoring and Platform/OpenShell Python environments in separate directories.
+The remote OpenShell gateway must be registered in the mounted CLI state; the
+advisor image must be published in a registry the gateway can pull and selected
+by an immutable `@sha256:` reference. Readiness checks `sandbox list` through
+that authenticated CLI, not a local Docker image or socket. No guide request
+starts a sandbox or model. A new hosted retail job runs the real baseline,
+Designer, advisor and Helix scoring; its historical routing comparisons,
+durable Helix job and separate managed condition remain explicitly `not_run`.
+The laptop's full workflow is unchanged.
+
+The private API is on the **internal Python service**, never the public web
+route. Every `/v1/jobs` request needs a platform-issued OIDC bearer token.
+The service verifies its signature, key ID, issuer, audience and expiry against
+the configured trusted key-set URL before deriving an owner from issuer and
+subject. It ignores forwarded identity headers and rejects owner fields in the
+body. Public lesson and dataset reads remain available if PostgreSQL, SSO or
+OpenShell is down; private jobs then return an unavailable status. `/readyz`
+reports database and worker capability without making inference calls.
+
+`POST /v1/jobs` accepts exactly `request_key`, `spec` and `max_model_calls`.
+The request key is an owner-scoped idempotency key; retrying it with different
+inputs fails. The fixed scenario spec names `scenario_id`, `source`, `source_id`
+and `original_sha256`. The server caps model calls at the lower of 120 and
+`LAB_HOSTED_MAX_MODEL_CALLS`. Submissions require both
+`LAB_ALLOW_DEVELOPER_JOBS=1` and the verified owner's hash in the private
+`developers` allowlist. Ordinary browser execution routes stay disabled.
+Owners can use `GET /v1/jobs`, `GET /v1/jobs/{id}`,
+`GET /v1/jobs/{id}/result`, `GET /v1/jobs/{id}/artifacts`,
+`GET /v1/jobs/{id}/artifacts/{artifact_id}` and
+`POST /v1/jobs/{id}/cancel`. Other owners receive 404 even for known IDs.
+The `operators` allowlist gates `POST /v1/jobs/{id}/recover`; its body must be
+`{"old_worker_stopped":true}` after an operator has stopped the previous
+worker. Recovery performs native cleanup and **never** repeats the invocation.
+
+PostgreSQL owns queue and lease state. Only one job can run across replicas.
+Expired leases become `recovery_required` and block subsequent queued jobs;
+they are never reclaimed as executable work. Cancellation is durable before
+the worker acts. A graceful worker stop cancels its current run and waits for
+native cleanup; an ungraceful stop leaves evidence for explicit recovery.
+The persistent private artifact mount stores actual run outputs. The database
+stores owner hashes, request specs, status and leases, not source persona rows
+or model credentials. Back up PostgreSQL and artifact storage together. The
+worker creates the initial idempotent schema on startup; an application-service
+database outage does not prevent public guide inspection.
+
+The reference Compose file pins PostgreSQL 17.7 by digest and requires private
+password, DSN, identity-list and model-secret mounts. Use the same numeric
+owner for the shared state volume. Provision `developers` and `operators` as
+newline-separated 64-character hashes of `SHA256(issuer + NUL + subject)`
+from a **verified** platform identity; do not accept a browser-supplied subject.
+Keep the signing key set and issuer under platform control. Rotate the mounted
+service and model secret files through the deployment secret manager; never
+commit them. No inference credentials enter the web image.
+
+An isolated local build verified the worker's installed versions: UserSim
+0.3.0, Fabric 0.6.1, Designer 0.10.0, local Helix 0.9.1, Platform Helix
+0.10.0 and OpenShell 0.1.6. The review worker image occupies 4.52 GB on this
+host. This is an image footprint, not a measured runtime RAM requirement;
+live worker memory and CPU must be measured with the approved remote smoke.
+
 ## Build and publication contract
 
 The [GitLab pipeline](../.gitlab-ci.yml) replaces implicit Auto DevOps detection

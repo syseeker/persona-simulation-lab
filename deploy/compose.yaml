@@ -33,14 +33,89 @@ services:
       LAB_CACHE_DIR: /var/lib/persona-lab
       LAB_RUN_DIR: /var/lib/persona-lab
       LAB_ARTIFACT_DIR: /var/lib/persona-lab
-    secrets: [backend-token]
+      LAB_POSTGRES_DSN_FILE: /run/secrets/postgres-dsn
+      LAB_OIDC_ISSUER: ${LAB_OIDC_ISSUER:?Configure the trusted platform issuer}
+      LAB_OIDC_AUDIENCE: ${LAB_OIDC_AUDIENCE:?Configure the platform audience}
+      LAB_OIDC_JWKS_URL: ${LAB_OIDC_JWKS_URL:?Configure the trusted key-set URL}
+      LAB_DEVELOPER_OWNERS_FILE: /run/identity/developers
+      LAB_OPERATOR_OWNERS_FILE: /run/identity/operators
+      LAB_ALLOW_DEVELOPER_JOBS: ${LAB_ALLOW_DEVELOPER_JOBS:-0}
+      LAB_HOSTED_MAX_MODEL_CALLS: ${LAB_HOSTED_MAX_MODEL_CALLS:-120}
+    secrets: [backend-token, postgres-dsn]
     volumes:
       - ${LAB_DATASETS_DIR:-../data}:/mnt/datasets:ro
       - ${LAB_RECORDINGS_DIR:-../recordings}:/mnt/recordings:ro
       - ${LAB_STATE_DIR:?Create a private writable state directory}:/var/lib/persona-lab
+      - ${LAB_IDENTITY_DIR:?Mount the private developer and operator owner lists}:/run/identity:ro
     read_only: true
     tmpfs: [/tmp]
+    restart: unless-stopped
+  worker:
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.worker
+      args:
+        SOURCE_REVISION: ${SOURCE_REVISION:?Set the verified source commit}
+    environment:
+      LAB_POSTGRES_DSN_FILE: /run/secrets/postgres-dsn
+      LAB_DATA_DIR: /mnt/datasets
+      LAB_RECORDINGS_DIR: /mnt/recordings
+      LAB_CACHE_DIR: /var/lib/persona-lab
+      LAB_RUN_DIR: /var/lib/persona-lab
+      LAB_ARTIFACT_DIR: /var/lib/persona-lab
+      LAB_OPENSHELL_STATE_DIR: /run/openshell
+      LAB_OPENSHELL_GATEWAY_URL: ${LAB_OPENSHELL_GATEWAY_URL:?Configure the remote OpenShell gateway}
+      LAB_ADVISOR_IMAGE: ${LAB_ADVISOR_IMAGE:?Supply the approved digest-pinned advisor image}
+      LAB_ASSISTANT_BASE_URL: ${LAB_ASSISTANT_BASE_URL:-}
+      LAB_ASSISTANT_MODEL: ${LAB_ASSISTANT_MODEL:-}
+      LAB_ASSISTANT_API_KEY_FILE: /run/model-secrets/assistant
+      LAB_USER_BASE_URL: ${LAB_USER_BASE_URL:-}
+      LAB_USER_MODEL: ${LAB_USER_MODEL:-}
+      LAB_USER_API_KEY_FILE: /run/model-secrets/user
+      LAB_JUDGE_BASE_URL: ${LAB_JUDGE_BASE_URL:-}
+      LAB_JUDGE_MODEL: ${LAB_JUDGE_MODEL:-}
+      LAB_JUDGE_API_KEY_FILE: /run/model-secrets/judge
+      LAB_SUMMARY_BASE_URL: ${LAB_SUMMARY_BASE_URL:-}
+      LAB_SUMMARY_MODEL: ${LAB_SUMMARY_MODEL:-}
+      LAB_SUMMARY_API_KEY_FILE: /run/model-secrets/summary
+      LAB_DESIGNER_BASE_URL: ${LAB_DESIGNER_BASE_URL:-}
+      LAB_DESIGNER_MODEL: ${LAB_DESIGNER_MODEL:-}
+      LAB_DESIGNER_API_KEY_FILE: /run/model-secrets/designer
+      LAB_EVALUATION_BASE_URL: ${LAB_EVALUATION_BASE_URL:-}
+      LAB_EVALUATION_MODEL: ${LAB_EVALUATION_MODEL:-}
+      LAB_EVALUATION_API_KEY_FILE: /run/model-secrets/evaluation
+    secrets: [postgres-dsn]
+    volumes:
+      - ${LAB_DATASETS_DIR:-../data}:/mnt/datasets:ro
+      - ${LAB_RECORDINGS_DIR:-../recordings}:/mnt/recordings:ro
+      - ${LAB_STATE_DIR:?Create a private writable state directory}:/var/lib/persona-lab
+      - ${LAB_MODEL_SECRETS_DIR:?Mount private model keys by role}:/run/model-secrets:ro
+      - ${LAB_OPENSHELL_CONFIG_DIR:?Mount remote OpenShell CLI credentials}:/run/openshell:ro
+    read_only: true
+    tmpfs: [/tmp]
+    depends_on: [postgres]
+    stop_grace_period: 120s
+    restart: unless-stopped
+  postgres:
+    image: postgres:17.7-bookworm@sha256:86e0b703649d7a792bd9243ee28afc9d8f7c6b2b5638077c9d6882d4d472bbfd
+    environment:
+      POSTGRES_DB: lab
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+    secrets: [postgres-password]
+    volumes:
+      - ${LAB_POSTGRES_DATA_DIR:?Create a private PostgreSQL data directory}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d lab"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 secrets:
   backend-token:
     file: ${LAB_BACKEND_TOKEN_FILE:?Create a private backend token file}
+  postgres-dsn:
+    file: ${LAB_POSTGRES_DSN_FILE:?Create a private PostgreSQL DSN file}
+  postgres-password:
+    file: ${LAB_POSTGRES_PASSWORD_FILE:?Create a private PostgreSQL password file}

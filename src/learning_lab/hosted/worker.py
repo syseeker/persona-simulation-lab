@@ -1,0 +1,138 @@
+"""One-job-at-a-time hosted executor; expired work is held for explicit cleanup."""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import os
+import signal
+import uuid
+
+from learning_lab.hosted.jobs import JobStore
+from learning_lab.journey import JourneyService
+
+
+class ExecutionWorker:
+    def __init__(self, store: JobStore, service: JourneyService | None = None):
+        self.store = store
+        self.service = service or JourneyService()
+        self.identity = str(uuid.uuid4())
+        self.stop = asyncio.Event()
+        self.report = {'ready': False, 'reason': 'worker has not checked prerequisites'}
+
+    async def announce(self, *, refresh=False):
+        if refresh:
+            try:
+                report = await self.service.readiness()
+                self.report = {'ready': bool(report['ready']),
+                               'roles': report.get('roles', {}),
+                               'datasets': {item['source']: item['ready'] for item in report.get('datasets', [])},
+                               'gateway': bool(report['native']['gateway']),
+                               'image_digest_pinned': bool(report['native']['image'])}
+            except Exception as exc:
+                self.report = {'ready': False, 'reason': type(exc).__name__}
+        await self.store.announce(self.identity, self.report)
+
+    async def _heartbeat(self, job_id: str, task: asyncio.Task):
+        while not task.done():
+            await asyncio.sleep(5)
+            try:
+                row = await self.store.heartbeat(self.identity, job_id)
+                await self.announce()
+            except Exception:
+                # Losing the lease means no further billable work is safe.
+                task.cancel()
+                return
+            if row is None or row['cancel_requested'] or self.stop.is_set():
+                task.cancel()
+                return
+
+    async def execute(self, row: dict):
+        job_id = str(row['id'])
+        if row['status'] == 'recovering':
+            try:
+                if not (self.service.folder(job_id) / 'run.json').is_file():
+                    # The guard can be written before run.json. Clear it only
+                    # when this identity owns an otherwise empty run directory.
+                    result_status = 'interrupted'
+                    cleanup = self.service.recover_unstarted(job_id)
+                else:
+                    state = await self.service.recover(job_id)
+                    result_status, cleanup = 'interrupted', bool(state['cleanup_confirmed'])
+            except Exception:
+                result_status, cleanup = 'recovery_required', False
+            await self.store.finish(self.identity, job_id, result_status, cleanup_confirmed=cleanup,
+                                    error_code=None if cleanup else 'native_cleanup_unconfirmed')
+            return
+        if row['cancel_requested']:
+            await self.store.finish(self.identity, job_id, 'cancelled', cleanup_confirmed=True)
+            return
+        try:
+            await self.service.start(row['spec'], run_id=job_id, max_model_calls=row['max_model_calls'])
+            execution = self.service.tasks[job_id]
+            monitor = asyncio.create_task(self._heartbeat(job_id, execution))
+            try:
+                await execution
+            finally:
+                monitor.cancel()
+                await asyncio.gather(monitor, return_exceptions=True)
+            state = self.service.get(job_id)
+            cleanup = bool(state['cleanup_confirmed'])
+            status = state['status'] if cleanup else 'recovery_required'
+            await self.store.finish(self.identity, job_id, status, cleanup_confirmed=cleanup,
+                                    error_code='run_failed' if status == 'failed' else None)
+        except Exception as exc:
+            # A failed readiness check can end before a run exists. An acquired
+            # local guard means ownership is uncertain and must block the queue.
+            run_file = self.service.folder(job_id) / 'run.json'
+            guard = self.service.active.is_file()
+            uncertain = run_file.is_file() or guard
+            await self.store.finish(self.identity, job_id,
+                                    'recovery_required' if uncertain else 'failed',
+                                    cleanup_confirmed=not uncertain, error_code=type(exc).__name__[:100])
+
+    async def run(self, *, once=False):
+        await self.store.migrate()
+        await self.store.recover_expired()
+        await self.announce(refresh=True)
+        last_check = asyncio.get_running_loop().time()
+        try:
+            while not self.stop.is_set():
+                tick = asyncio.get_running_loop().time()
+                await self.announce(refresh=tick - last_check > 30)
+                if tick - last_check > 30:
+                    last_check = tick
+                row = await self.store.claim(self.identity)
+                if row is None:
+                    if once:
+                        return
+                    try:
+                        await asyncio.wait_for(self.stop.wait(), timeout=2)
+                    except asyncio.TimeoutError:
+                        pass
+                    continue
+                await self.execute(row)
+                if once:
+                    return
+        finally:
+            await self.service.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--once', action='store_true', help='Claim at most one queued or recovery job')
+    args = parser.parse_args()
+    if os.getenv('LAB_DEPLOYMENT_MODE') != 'hosted':
+        parser.error('The hosted worker requires LAB_DEPLOYMENT_MODE=hosted')
+    worker = ExecutionWorker(JobStore())
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    for name in (signal.SIGTERM, signal.SIGINT):
+        loop.add_signal_handler(name, worker.stop.set)
+    try:
+        loop.run_until_complete(worker.run(once=args.once))
+    finally:
+        loop.close()
+
+
+if __name__ == '__main__':
+    main()

@@ -951,3 +951,23 @@ A local H2 backend review image then served the photography guide from a
 read-only recording mount outside the checkout, returned 503 from `/readyz` and
 validated both mounted sources through the packaged noninteractive script. It
 did not download data or start execution. The temporary container was removed.
+
+## H3 authenticated jobs and worker · 17 December 2026
+
+The PostgreSQL integration uses a disposable local 17.7 database. Two signed
+test identities verified owner-scoped submission, idempotency, status, result
+and artifact reads, denial of cross-owner cancellation and private reads, the
+developer allowlist and operator-gated recovery. Tests also verified one global
+claim across two worker identities, queued cancellation, lease expiry that holds
+the queue, schema reapplication without loss, a worker that makes no invocation
+when prerequisites fail, and cleanup of a pre-invocation guard without replay.
+All six focused hosted tests passed. Public guide reads remain available with an
+unconfigured identity verifier and missing database; private jobs fail closed.
+
+The complete Python suite passed **870/870** on the host in 76.19 seconds; Ruff
+and Svelte diagnostics passed, and the Compose reference parsed. A local worker
+image built with the isolated installed SDK versions and measured 4.52 GB of
+image storage. These tests did not invoke a remote OpenShell gateway, publish an
+OCI registry digest or exercise paid model calls. The legacy browser execution
+routes stay disabled in hosted mode. The GitLab runner and operator-provided
+remote gateway, approved advisor image and SSO remain acceptance dependencies.
