@@ -1028,3 +1028,17 @@ operator approval for billable smoke were available in this local round. The
 three live scenario smokes, native remote cleanup, private trace access and
 live resource measurements remain acceptance work. The app retains version
 **0.3.0** and issue #1 remains open for the v2 browser workflow.
+
+## Company GitLab runner matching · 17 December 2026
+
+The project runner-settings screenshot shows instance runners enabled and two
+active shared Linux Docker runners advertising `os/linux` and `type/docker`.
+Pipeline `91802198` at `82a7ab7` was pending with all three untagged check jobs
+stuck; it did not establish a test or image-build result. The replacement CI
+configuration assigns both advertised tags to the Python, web and browser
+checks. Image publication on `dev` is now optional and manual because the
+runner list does not establish Docker-in-Docker privilege. Local YAML parsing
+confirmed all four tag lists and the manual release rule; `git diff --check`
+passed. The next company pipeline must still demonstrate actual runner pickup,
+checks and, separately, an approved image build. No model or scenario run was
+started for this CI change.
