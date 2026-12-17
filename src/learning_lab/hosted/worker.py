@@ -8,7 +8,8 @@ import signal
 import uuid
 
 from learning_lab.hosted.jobs import JobStore
-from learning_lab.journey import JourneyService
+from learning_lab.journey import JourneyService, write_json
+from learning_lab.hosted.telemetry import export_summary
 
 
 class ExecutionWorker:
@@ -46,6 +47,22 @@ class ExecutionWorker:
                 task.cancel()
                 return
 
+    async def record_export(self, job_id: str, finished: dict | None):
+        if finished is None:
+            return
+        try:
+            try:
+                state = self.service.get(job_id)
+            except (OSError, ValueError, KeyError):
+                state = {}
+            receipt = await export_summary(finished, state)
+            folder = self.service.folder(job_id)
+            if folder.is_dir():
+                write_json(folder / 'observability-export.json', receipt)
+        except Exception:
+            # Telemetry and its receipt must never overturn the durable result.
+            return
+
     async def execute(self, row: dict):
         job_id = str(row['id'])
         if row['status'] == 'recovering':
@@ -60,11 +77,13 @@ class ExecutionWorker:
                     result_status, cleanup = 'interrupted', bool(state['cleanup_confirmed'])
             except Exception:
                 result_status, cleanup = 'recovery_required', False
-            await self.store.finish(self.identity, job_id, result_status, cleanup_confirmed=cleanup,
-                                    error_code=None if cleanup else 'native_cleanup_unconfirmed')
+            finished = await self.store.finish(self.identity, job_id, result_status, cleanup_confirmed=cleanup,
+                                               error_code=None if cleanup else 'native_cleanup_unconfirmed')
+            await self.record_export(job_id, finished)
             return
         if row['cancel_requested']:
-            await self.store.finish(self.identity, job_id, 'cancelled', cleanup_confirmed=True)
+            finished = await self.store.finish(self.identity, job_id, 'cancelled', cleanup_confirmed=True)
+            await self.record_export(job_id, finished)
             return
         try:
             await self.service.start(row['spec'], run_id=job_id, max_model_calls=row['max_model_calls'])
@@ -78,17 +97,20 @@ class ExecutionWorker:
             state = self.service.get(job_id)
             cleanup = bool(state['cleanup_confirmed'])
             status = state['status'] if cleanup else 'recovery_required'
-            await self.store.finish(self.identity, job_id, status, cleanup_confirmed=cleanup,
-                                    error_code='run_failed' if status == 'failed' else None)
+            finished = await self.store.finish(self.identity, job_id, status, cleanup_confirmed=cleanup,
+                                               error_code='run_failed' if status == 'failed' else None)
+            await self.record_export(job_id, finished)
         except Exception as exc:
             # A failed readiness check can end before a run exists. An acquired
             # local guard means ownership is uncertain and must block the queue.
             run_file = self.service.folder(job_id) / 'run.json'
             guard = self.service.active.is_file()
             uncertain = run_file.is_file() or guard
-            await self.store.finish(self.identity, job_id,
-                                    'recovery_required' if uncertain else 'failed',
-                                    cleanup_confirmed=not uncertain, error_code=type(exc).__name__[:100])
+            finished = await self.store.finish(self.identity, job_id,
+                                               'recovery_required' if uncertain else 'failed',
+                                               cleanup_confirmed=not uncertain,
+                                               error_code=type(exc).__name__[:100])
+            await self.record_export(job_id, finished)
 
     async def run(self, *, once=False):
         await self.store.migrate()

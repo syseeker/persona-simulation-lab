@@ -2,7 +2,7 @@
 
 ## Authority and current state
 
-**17 December 2026 — H1–H4, Implementing: v1.0 hosted foundation.** The user
+**17 December 2026 — H1–H4, Local implementation verified; external acceptance open: v1.0 hosted foundation.** The user
 approved a working remote execution backend while reserving the complete
 browser **Simulate a Session** workflow for v2.0. Preserve the recorded guide,
 all three immutable recording packs, laptop startup and isolated SDK versions.
@@ -11,12 +11,14 @@ saved under `.private/history/2026-12-17-hosted-v1-e450927/`.
 
 Delivery order and verification gates:
 
-H1 is verified and published as `6a9816e` and H2 as `8b2400c` to both
-`origin/dev` and `gitlab/dev`. The earlier GitLab Auto DevOps build/test jobs
-did not start because they lacked an eligible runner. H3's execution service,
-PostgreSQL queue and remote-OpenShell adapter pass local integration and full
-regression checks; registry release and live remote smoke remain unverified.
-H4 remains open. The version stays 0.3.0.
+H1 is verified and published as `6a9816e`, H2 as `8b2400c`, and H3 as
+`a54d095` to both `origin/dev` and the NVIDIA-hosted `gitlab/dev`. H4's
+owner-protected results, optional bounded OTLP summary, operator-only Phoenix
+reference and hosting-team contract pass local integration and full regression
+checks. The earlier GitLab Auto DevOps build/test jobs did not start because
+they lacked an eligible runner. Registry-pullable image digests and approved
+live remote smoke remain unverified; H4 external acceptance is open. The
+application version stays 0.3.0.
 
 - **H1 — Builds and hosted URLs:** inspect pipeline `88174325`, repair verified
   failures, support a native build-time URL prefix, configurable runtime origin

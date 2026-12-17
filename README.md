@@ -18,6 +18,8 @@ Singapore learning and community activities are the concrete example. Isolated S
 ## Current review gate
 
 The [v1.0 hosted delivery contract](docs/hosting.md) is under implementation.
+The [hosting-team handoff](docs/hosted-handoff.md) lists images, platform inputs
+and verification steps.
 Hosted pages keep recorded lessons and dataset browsing available while browser
 simulation writes stay disabled. The complete hosted **Simulate a Session**
 workflow is reserved for v2.0; this checkout continues to declare v0.3.0 until

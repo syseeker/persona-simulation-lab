@@ -304,3 +304,13 @@ the separate historical routing, durable evaluation job and Helix-managed
 condition are explicitly not-run in this first hosted backend. Keep the laptop
 path intact. This reduced hosted scope must not be described as verification of
 the entire recorded retail comparison.
+
+## Hosted telemetry boundary · 17 December 2026
+
+Keep actual prompts, model replies, tool inputs/results and private simulator
+context in the owner-protected artifact volume. An explicitly configured remote
+OTLP collector receives one operational summary span after each completed job;
+it is not a substitute for the native execution trace. Collector failure never
+alters a saved execution result. Expose a configured Phoenix dashboard address
+only to verified operators, with no automatic import or browser link to private
+traces. Dashboard access outside the app remains the platform team's control.

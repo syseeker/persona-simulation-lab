@@ -43,7 +43,7 @@ ARTIFACT_NAMES = {
     'guardrails-config.json', 'guardrails-decisions.jsonl', 'guardrails-probe.json',
     'designer-configuration.json', 'designer-output.json', 'designer-generation.json', 'designer-lineage.json',
     'disclosure-audit.jsonl', 'helix-criteria.json', 'helix-evaluation.json', 'helix-job.json',
-    'routing-comparison.json', 'condition.json', 'platform-condition.json', 'platform-package.json',
+    'routing-comparison.json', 'observability-export.json', 'condition.json', 'platform-condition.json', 'platform-package.json',
     'platform-setup.json', 'platform-registration.json', 'platform-deployment.json', 'platform-session.json',
     'platform-invocation.json', 'platform-effective-policy.yaml', 'platform-effective-policy.json',
     'platform-boundary-probes.json', 'platform-session-close.json', 'platform-cleanup.json',

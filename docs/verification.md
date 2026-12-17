@@ -920,7 +920,7 @@ the recorded photography lesson and its preset list with HTTP 200; an unprefixed
 with a private 0400 service-token mount and were removed after inspection.
 Sampled idle memory was 160.4 MiB for Python and 20.21 MiB for Node. These
 review image IDs are recorded in the ignored `container-transport-smoke.json`;
-commit-linked digests are recorded after source publication. The Compose
+registry-pullable digests remain pending an eligible GitLab runner. The Compose
 configuration parses with explicit state, UID/GID, token and source revision.
 All 756 baseline recording and historical files retain their original hashes.
 The declared application version remains 0.3.0 until all v1.0 backend gates pass.
@@ -971,3 +971,44 @@ image storage. These tests did not invoke a remote OpenShell gateway, publish an
 OCI registry digest or exercise paid model calls. The legacy browser execution
 routes stay disabled in hosted mode. The GitLab runner and operator-provided
 remote gateway, approved advisor image and SSO remain acceptance dependencies.
+
+## H4 private evidence, telemetry and handoff · 17 December 2026
+
+The direct company Git remote is
+`git@gitlab-master.nvidia.com:boonpingl/persona-simulation-lab.git`; its
+`dev` branch returned H3 commit `a54d095d99bce4713727f532a71a447db1f02c93`
+before this round's publication. The generic GitLab connector directed to
+`gitlab.com/users/sign_in` and was therefore not used for this project.
+
+The owner-gated internal result and artifact routes expose saved execution
+records; the public hosted web routes remain read-only. A local OTLP collector
+accepted one deterministic, metadata-only Protobuf span. The test asserted
+that private profile, prompt and model-reply sentinels were absent and that
+no collector call occurred when OTLP was unset. A verified operator alone can
+read the configured Phoenix URL; this route neither imports history nor starts
+execution. The PostgreSQL-backed tests exercised two identities, ownership,
+queue serialization, cancellation and conservative recovery. The full Python
+suite passed **872/872**; Ruff passed.
+
+Svelte diagnostics reported zero errors and warnings, all **83/83** frontend
+tests passed, and root and `/review/persona-lab` production builds succeeded.
+The browser suite passed **45 cases** with **12 intentionally skipped historical
+review-fixture cases**; the active inspection cases made no inference or
+deployment request. Compose parsed, local Markdown and archive checks passed,
+and all **756** protected recording/history files retain baseline hashes.
+
+The review worker image built with the hosted OTLP dependency. Its image size
+was **4,526,490,339 bytes** and an isolated worker against an empty disposable
+PostgreSQL database idled at **170.6 MiB, 0.00% CPU** with zero jobs. The
+backend review image built too. These local image identifiers are not registry
+digests and the idle sample does not size a live simulation.
+
+The [hosting-team handoff](hosted-handoff.md) supplies service roles, mounts,
+SSO/model/gateway requirements and the verification sequence. NVIDIA GitLab
+CI has not supplied a verified release manifest or registry-pullable image
+digests; the previous Auto DevOps jobs had no eligible runner. No approved
+remote OpenShell gateway, digest-pinned advisor image, platform SSO tokens or
+operator approval for billable smoke were available in this local round. The
+three live scenario smokes, native remote cleanup, private trace access and
+live resource measurements remain acceptance work. The app retains version
+**0.3.0** and issue #1 remains open for the v2 browser workflow.

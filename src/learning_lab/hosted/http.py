@@ -14,6 +14,7 @@ from learning_lab.datasets import DatasetQuery, browse_personas, dataset_catalog
 from learning_lab.journey import JourneyService
 from learning_lab.settings import artifact_root, cache_root, data_root, model_id, recordings_root, role_endpoint, run_root
 from learning_lab.hosted.identity import IdentityVerifier, listed_owner
+from learning_lab.runtime_profiles import public_endpoint
 
 TOKEN_KEY = web.AppKey('service_token', str)
 GUIDE_KEY = web.AppKey('guide', JourneyService)
@@ -95,11 +96,19 @@ def capabilities() -> dict:
     execution = {'database_configured': bool(os.getenv('LAB_POSTGRES_DSN_FILE') or os.getenv('LAB_POSTGRES_DSN')),
                  'openshell_gateway_configured': bool(os.getenv('LAB_OPENSHELL_GATEWAY_URL')),
                  'advisor_image_configured': bool(os.getenv('LAB_ADVISOR_IMAGE'))}
+    def configured_url(name, suffix=''):
+        value = os.getenv(name)
+        try:
+            return bool(value and public_endpoint(value).endswith(suffix))
+        except ValueError:
+            return False
+    observability = {'otlp_traces_configured': configured_url('LAB_OTLP_TRACES_URL', '/v1/traces'),
+                     'phoenix_operator_url_configured': configured_url('LAB_PHOENIX_BASE_URL')}
     inputs_present = (all(paths.values()) and all(execution.values())
                       and models['assistant']['configured'] and models['user']['configured'])
     return {'status': 'inputs_present' if inputs_present else 'incomplete',
             'execution_ready': False, 'models': models, 'storage': paths,
-            'execution': execution, 'inference_calls': 0}
+            'execution': execution, 'observability': observability, 'inference_calls': 0}
 
 
 async def ready(request: web.Request):
@@ -116,6 +125,7 @@ async def ready(request: web.Request):
         except Exception:
             pass
     worker = report['worker'] or {}
+    report['worker_roles'] = worker.get('roles', {})
     report['execution_ready'] = bool(report['identity_configured'] and report['database_connected']
         and worker.get('ready') and worker.get('gateway') and worker.get('image_digest_pinned'))
     report['status'] = 'ready' if report['execution_ready'] else 'incomplete'
@@ -226,6 +236,21 @@ async def private_result(request: web.Request):
     return private_response(value)
 
 
+async def operator_observability(request: web.Request):
+    identity, _ = await private_context(request)
+    if not listed_owner('LAB_OPERATOR_OWNERS_FILE', identity.owner):
+        raise web.HTTPForbidden(text='Observability access requires an approved operator')
+    address = os.getenv('LAB_PHOENIX_BASE_URL')
+    try:
+        phoenix = public_endpoint(address) if address else None
+    except ValueError:
+        phoenix = None
+    return private_response({'phoenix_url': phoenix,
+                             'otlp_traces_configured': capabilities()['observability']['otlp_traces_configured'],
+                             'historical_import_started': False,
+                             'inference_calls_for_inspection': 0})
+
+
 def create_app(token: str | None = None) -> web.Application:
     app = web.Application(client_max_size=65536)
     app[TOKEN_KEY] = token or service_token()
@@ -248,6 +273,7 @@ def create_app(token: str | None = None) -> web.Application:
     app.router.add_get('/v1/jobs/{job_id}/result', private_result)
     app.router.add_get('/v1/jobs/{job_id}/artifacts', private_result)
     app.router.add_get('/v1/jobs/{job_id}/artifacts/{artifact_id}', private_result)
+    app.router.add_get('/v1/observability', operator_observability)
 
     async def close(application):
         await application[GUIDE_KEY].close()

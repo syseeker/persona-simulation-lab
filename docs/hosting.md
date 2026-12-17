@@ -161,8 +161,47 @@ commit them. No inference credentials enter the web image.
 An isolated local build verified the worker's installed versions: UserSim
 0.3.0, Fabric 0.6.1, Designer 0.10.0, local Helix 0.9.1, Platform Helix
 0.10.0 and OpenShell 0.1.6. The review worker image occupies 4.52 GB on this
-host. This is an image footprint, not a measured runtime RAM requirement;
-live worker memory and CPU must be measured with the approved remote smoke.
+host. The H4 review worker idled at 170.6 MiB and 0.00% CPU against an empty
+disposable PostgreSQL database with no model or gateway credentials. These are
+image and idle measurements, not a live execution sizing guarantee; worker
+memory, CPU, storage growth and model cost must be measured with the approved
+remote smoke.
+
+## Private results and optional operator telemetry
+
+Every finished job stores its actual public replies, native tool results,
+model-attempt usage, evaluation records, errors and cleanup receipt under the
+private artifact root. `GET /v1/jobs/{id}/result` assembles those saved records
+for the verified owner; `GET /v1/jobs/{id}/artifacts` lists bounded files and
+`GET /v1/jobs/{id}/artifacts/{artifact_id}` opens one. An unrelated verified
+identity gets 404 for each route, even if it knows a run ID or artifact ID.
+The public guide and hosted web server do not proxy these private responses.
+The full browser simulation and private-result workflow is reserved for v2.0.
+
+`LAB_OTLP_TRACES_URL` is optional and disabled when unset. When configured with
+an HTTPS collector URL ending `/v1/traces`, the worker posts **one metadata-only
+OTLP Protobuf span after a durable job result**. It contains the run ID,
+scenario, status, recorded model-attempt count, available evaluation counts and
+cleanup status. It contains no model prompt or reply, persona field, tool input
+or output, owner identity, token or credential. Those details remain in the
+owner-protected files. Set `LAB_OTLP_PROJECT` for the collector project and
+mount `otlp-headers.json` as a private JSON header map in the worker's model
+secret directory; use `{}` if the collector needs no header. A private CA can
+be mounted at `LAB_OTLP_CA_FILE`. A failed export is recorded separately in
+`observability-export.json` and never changes the job's actual result. There
+is no automatic historical import or repeat of a completed run.
+
+`LAB_PHOENIX_BASE_URL` identifies an operator-managed dashboard. Only an
+allowlisted operator can read `GET /v1/observability`, which returns that URL
+and whether OTLP is configured. This endpoint does not contact Phoenix or
+start an import. Keep dashboard network access limited to operators until the
+hosting team verifies Phoenix's own user-level access controls for private
+traces. The historical local Phoenix import remains a separate explicit tool.
+
+The worker's OTLP summary is **not** a model → tool → model trace. Use the
+owner-authorized result and native Relay artifacts to investigate that sequence.
+If the hosting team needs private content in a shared collector, design and
+review a separate per-user access policy before enabling such export.
 
 ## Build and publication contract
 

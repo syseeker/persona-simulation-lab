@@ -34,6 +34,7 @@ learning-advisor = "learning_lab.probe:LearningAdvisorProbe"
 
 [project.optional-dependencies]
 hosted = [
+    "opentelemetry-proto>=1.43,<2",
     "psycopg[binary]>=3.2,<4",
     "pyjwt[crypto]>=2.10,<3",
 ]

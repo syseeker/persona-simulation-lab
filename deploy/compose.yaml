@@ -41,6 +41,8 @@ services:
       LAB_OPERATOR_OWNERS_FILE: /run/identity/operators
       LAB_ALLOW_DEVELOPER_JOBS: ${LAB_ALLOW_DEVELOPER_JOBS:-0}
       LAB_HOSTED_MAX_MODEL_CALLS: ${LAB_HOSTED_MAX_MODEL_CALLS:-120}
+      LAB_OTLP_TRACES_URL: ${LAB_OTLP_TRACES_URL:-}
+      LAB_PHOENIX_BASE_URL: ${LAB_PHOENIX_BASE_URL:-}
     secrets: [backend-token, postgres-dsn]
     volumes:
       - ${LAB_DATASETS_DIR:-../data}:/mnt/datasets:ro
@@ -85,6 +87,10 @@ services:
       LAB_EVALUATION_BASE_URL: ${LAB_EVALUATION_BASE_URL:-}
       LAB_EVALUATION_MODEL: ${LAB_EVALUATION_MODEL:-}
       LAB_EVALUATION_API_KEY_FILE: /run/model-secrets/evaluation
+      LAB_OTLP_TRACES_URL: ${LAB_OTLP_TRACES_URL:-}
+      LAB_OTLP_PROJECT: ${LAB_OTLP_PROJECT:-citizen-lab-live}
+      LAB_OTLP_HEADERS_FILE: /run/model-secrets/otlp-headers.json
+      LAB_OTLP_CA_FILE: ${LAB_OTLP_CA_FILE:-}
     secrets: [postgres-dsn]
     volumes:
       - ${LAB_DATASETS_DIR:-../data}:/mnt/datasets:ro

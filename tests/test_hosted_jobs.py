@@ -135,6 +135,7 @@ async def test_oidc_private_routes_isolate_two_verified_identities(monkeypatch, 
         operator = tmp_path / 'operators'
         operator.write_text(owner_id(issuer, 'user-a') + '\n')
         monkeypatch.setenv('LAB_OPERATOR_OWNERS_FILE', str(operator))
+        monkeypatch.setenv('LAB_PHOENIX_BASE_URL', 'http://127.0.0.1:6006')
 
         def bearer(subject):
             from datetime import datetime, timedelta, timezone
@@ -146,6 +147,11 @@ async def test_oidc_private_routes_isolate_two_verified_identities(monkeypatch, 
 
         async with TestClient(TestServer(create_app('x' * 48))) as client:
             assert (await client.get('/v1/jobs')).status == 401
+            assert (await client.get('/v1/observability', headers=bearer('user-b'))).status == 403
+            operator_view = await (await client.get('/v1/observability',
+                                                    headers=bearer('user-a'))).json()
+            assert operator_view['phoenix_url'] == 'http://127.0.0.1:6006'
+            assert operator_view['historical_import_started'] is False
             body = {'request_key': 'identity-test', 'spec': SPEC, 'max_model_calls': 10}
             assert (await client.post('/v1/jobs', json={**body, 'owner_id': 'b' * 64},
                                       headers=bearer('user-a'))).status == 400
