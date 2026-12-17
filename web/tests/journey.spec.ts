@@ -565,9 +565,9 @@ test('routing condition references follow the displayed condition and never borr
   const fixture = recording('dreamjob'), inventory = metadata('dreamjob');
   const fixed = 'offline-fixed-comparison', missing = 'offline-missing-comparison';
   fixture.context['routing-comparison.json'] = {conditions: [
-    {condition_id: fixed, label: 'Fixed fixture', purpose: 'Offline fixed comparison', status: 'failed',
+    {condition_id: fixed, label: 'fixed-candidate', purpose: 'Offline fixed comparison', status: 'failed',
       cleanup_confirmed: true, calls: 0, usage: [], native_decisions: []},
-    {condition_id: missing, label: 'Missing fixture', purpose: 'Offline condition without a captured config', status: 'failed',
+    {condition_id: missing, label: 'switchyard', purpose: 'Offline condition without a captured config', status: 'failed',
       cleanup_confirmed: true, calls: 0, usage: [], native_decisions: []},
   ]};
   const baseline = inventory.rows.find((row: Data) => row.id === 'CAP-FAB-01');
@@ -625,7 +625,7 @@ test('autoplay clears comparison scope before teaching the next lesson', async (
   const fixture = recording('dreamjob'), inventory = metadata('dreamjob');
   const condition = 'offline-comparison-before-playback';
   fixture.context['routing-comparison.json'] = {conditions: [{condition_id: condition,
-    label: 'Offline comparison', purpose: 'Synthetic browser scope test', status: 'failed',
+    label: 'fixed-candidate', purpose: 'Synthetic browser scope test', status: 'failed',
     cleanup_confirmed: true, calls: 0, usage: [], native_decisions: []}]};
   inventory.conditions.push({id: condition, purpose: 'switchyard', execution_status: 'failed'});
   const baseline = inventory.rows.find((row: Data) => row.id === 'CAP-FAB-01');
@@ -645,12 +645,13 @@ function savedComparisonFixture() {
   const fixture=recording('dreamjob'),inventory=metadata('dreamjob');
   const conditions=['offline-first-comparison','offline-second-comparison'];
   fixture.context['routing-comparison.json']={conditions:conditions.map((id,index)=>({condition_id:id,
-    label:`Offline comparison ${index+1}`,purpose:'Saved comparison selection test',status:'failed',
+    label:index===0?'fixed-candidate':'capable-access',purpose:'Saved comparison selection test',status:'failed',
     cleanup_confirmed:true,calls:0,usage:[],native_decisions:[]}))};
   const baseline=inventory.rows.find((row:Data)=>row.id==='CAP-FAB-01');
-  for(const condition of conditions){
-    inventory.conditions.push({id:condition,purpose:'fixed-candidate',execution_status:'failed'});
-    inventory.rows.push({...baseline,condition_id:condition,condition_purpose:'fixed-candidate',artifacts:[{
+  for(const [index,condition] of conditions.entries()){
+    const purpose=index===0?'fixed-candidate':'capable-access';
+    inventory.conditions.push({id:condition,purpose,execution_status:'failed'});
+    inventory.rows.push({...baseline,condition_id:condition,condition_purpose:purpose,artifacts:[{
       ...baseline.artifacts[0],path:`${condition}-fabric-config.json`,
       url:`${repo}/blob/offline-saved-selection/recordings/dreamjob/${demos.dreamjob}/${condition}-fabric-config.json`,
     }]});

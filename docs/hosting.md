@@ -1,0 +1,86 @@
+# Hosted foundation and laptop operation
+
+The hosted foundation is being delivered for v1.0 developer review. The complete
+browser **Simulate a Session** workflow is reserved for v2.0. Existing curated
+recordings remain historical execution evidence, not hosted-backend acceptance.
+The hosting team owns Kubernetes integration; this repository supplies images,
+configuration and service contracts, not Helm charts or cluster credentials.
+
+## Local development stays available
+
+The existing `uv sync --locked`, `npm --prefix web ci` and
+`npm --prefix web run dev` commands retain their local Python stdio transport.
+No PostgreSQL service, company SSO or Kubernetes cluster is required to inspect
+the guide locally. Live developer commands still require their explicit model
+and execution prerequisites. Keep credentials and original datasets local.
+
+## Native URL prefixes
+
+Build the web application with `LAB_BASE_PATH` set to an empty string for root
+hosting, or a prefix such as `/team/persona-simulation-lab`. It must have no
+trailing slash. SvelteKit owns prefixed assets and routes; browser API requests
+use the same native prefix. External evidence links are not rewritten.
+
+The prefix is a **build parameter**, not an arbitrary runtime rewrite. Release
+metadata distinguishes root and hosted web images from the same source commit.
+Configure `HOST`, `PORT` and `ORIGIN` at runtime. For example, a public URL
+`https://example.org/team/persona-simulation-lab/` uses that build prefix and
+`ORIGIN=https://example.org`. Only configure forwarded-header support behind
+trusted proxies that remove spoofed incoming headers; never disable CSRF checks
+to compensate for an incorrect origin. See the
+[Node adapter](https://svelte.dev/docs/kit/adapter-node) and
+[native path configuration](https://svelte.dev/docs/kit/configuration#paths).
+The installed Node adapter also accepts `PROTOCOL_HEADER`, `HOST_HEADER`,
+`PORT_HEADER`, `ADDRESS_HEADER` and `XFF_DEPTH` at runtime. Set these only when
+the ingress strips client-supplied versions and sets its own trusted values;
+`ORIGIN` alone is sufficient for the reference deployment.
+
+## Separate web and Python processes
+
+The web image has no Python runtime, source datasets, inference credentials,
+Docker socket or Kubernetes credentials. Set `LAB_BACKEND_URL` to the internal
+Python service and mount the same high-entropy `LAB_BACKEND_TOKEN_FILE` into
+both services. Hosted mode refuses local-worker fallback. The HTTP transport
+preserves version-one request identities and bounds request sizes.
+
+`GET /healthz` reports process liveness. The internal authenticated
+`POST /internal/rpc` initially exposes only allowlisted guide and dataset reads;
+unknown or mutating calls fail closed. Neither health nor guide inspection starts
+models, downloads data, creates sandboxes or imports historical traces.
+
+The [Compose reference](../deploy/compose.yaml) illustrates service separation.
+Supply `SOURCE_REVISION` and a private backend token file; no secret defaults
+are provided. Bind the browser surface to loopback for local review. Backend
+ports remain internal. Configuration and execution services are extended in the
+following delivery rounds; this initial transport is not live-job readiness.
+
+Compose runs both services as `${LAB_UID:-1000}:${LAB_GID:-1000}`. For a local
+token file readable only by its owner, set `LAB_UID` and `LAB_GID` to the
+file owner's numeric IDs before starting Compose. Set `LAB_STATE_DIR` to a
+persistent directory owned by the same UID, with mode 0700; Compose mounts it
+for private run state. In a cluster, mount the service credential and state
+volume so that the selected non-root UID or group can read and write them.
+Do not make the token world-readable. A temporary local container test used a
+0400 token owned by the caller and verified the prefixed guide and health URLs.
+The sampled idle memory was 160.4 MiB for the backend and 20.21 MiB for the
+web process; these are startup measurements, not live execution sizing.
+
+## Build and publication contract
+
+The [GitLab pipeline](../.gitlab-ci.yml) replaces implicit Auto DevOps detection
+with locked Python checks, frontend checks, browser tests and OCI image builds.
+Its release job requires a Docker-capable CI runner with isolated DinD support
+and the project's Container Registry. Application containers do not need that
+permission. The release manifest records the complete source commit, image
+digests and each web image's prefix. Deploy the digest, not a mutable tag.
+
+`scripts/release_images.py` refuses a mismatched or dirty tracked checkout and
+publishes only an explicitly selected registry namespace. Never put deployment
+credentials in Git or build arguments. The registry login belongs to CI's
+masked credentials; the images contain no inference secrets or original data.
+
+Pipeline `88174325` used Auto DevOps. Read-only inspection on 17 December 2026
+found that build job `588559152` and test job `588559153` never acquired execution:
+both report stuck/timeout failure, long queue waits and **no job trace**. They do
+not establish an application build or test failure. The hosting/project team
+must supply an eligible runner before the replacement pipeline can be verified.

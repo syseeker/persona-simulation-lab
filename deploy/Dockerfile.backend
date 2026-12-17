@@ -1,0 +1,23 @@
+ARG PYTHON_IMAGE=ghcr.io/astral-sh/uv:0.9.9-python3.12-bookworm-slim@sha256:ff651de598f710bada7dddcfb3b9c71ba4ea34669024d60b4b25e1df3b7155b6
+FROM ${PYTHON_IMAGE} AS backend
+WORKDIR /opt/lab
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+COPY src ./src
+RUN uv sync --locked --no-dev
+COPY catalogue ./catalogue
+COPY runtime-skills ./runtime-skills
+COPY integrations ./integrations
+COPY recordings ./recordings
+COPY docs ./docs
+RUN groupadd --gid 1000 lab && useradd --uid 1000 --gid lab --create-home lab && \
+    mkdir -p /var/lib/persona-lab /tmp/persona-lab && chown lab:lab /var/lib/persona-lab /tmp/persona-lab
+ARG SOURCE_REVISION
+LABEL org.opencontainers.image.revision="${SOURCE_REVISION}"
+ENV PATH=/opt/lab/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    LAB_DEPLOYMENT_MODE=hosted LAB_SOURCE_REVISION=${SOURCE_REVISION} \
+    LAB_BACKEND_HOST=0.0.0.0 LAB_BACKEND_PORT=8081
+USER lab
+EXPOSE 8081
+HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz',timeout=3)"
+CMD ["python", "-m", "learning_lab.hosted.http"]

@@ -880,3 +880,47 @@ Production receipts are `production-verification.json`,
 `production-process-check.json` and `staged-scan.json` under the ignored W9
 review directory. The documentation-only completion adds no code, execution or
 recording changes.
+
+## H1 baseline and pipeline inspection · 17 December 2026
+
+The clean `dev` baseline is `e45092733e86033c528106994920fb563b575033`.
+A recoverable source archive and hashes of all 1,059 tracked files are saved in
+`.private/history/2026-12-17-hosted-v1-e450927/`. No recording or historical archive
+is rewritten. The pre-round `main` identity is retained there for final checking.
+
+The authenticated GitLab browser reports pipeline `88174325` as an Auto DevOps
+pipeline. Build job `588559152` and test job `588559153` each report a timeout or
+stuck job, a queue wait exceeding 17,500 minutes and no job trace. No test or
+compiler error was observed in these jobs. Runner availability remains an
+external verification dependency; no pipeline retry or deployment was triggered.
+
+The pre-change Python run reported **844 passed, 16 failed**. All sixteen
+failures depend on bundled course intakes whose registration/end dates have
+passed. Date-specific assertions now use a fixed test clock, and four native
+MCP/harness test cases use a temporary catalogue with no intake expiry. Production
+catalogue bytes, real expiry behaviour and explicit expiry tests remain unchanged.
+The focused transport/journey/runtime/workbench verification reports **73 passed**.
+The full Python suite subsequently passed **861 tests** on the host in 76.20 s.
+The restricted sandbox intermittently lost an `asyncio.to_thread` wakeup in a
+three-second offline adapter fixture; a direct host rerun of that fixture passed
+13/13 and the full host run passed. The persistent JSON-lines worker now reads
+actual pipes through the event loop; all three existing frontend worker tests
+pass, including repeated requests to one process.
+
+The web suite passed **83/83** tests, Svelte reported zero errors and warnings,
+and the root production build passed. A fresh loopback browser run passed
+**45 cases with 12 intentionally skipped review-fixture cases** in 1.7 minutes.
+Two older synthetic routing fixtures were updated to use the three approved
+review choices; their three affected browser cases then passed before the full
+rerun. Local documentation and archive checks passed.
+
+The reviewed prefixed web and Python backend images served `/review/persona-lab/healthz`,
+the recorded photography lesson and its preset list with HTTP 200; an unprefixed
+`/api/journey/presets` returned 404. The test containers ran as a non-root caller
+with a private 0400 service-token mount and were removed after inspection.
+Sampled idle memory was 160.4 MiB for Python and 20.21 MiB for Node. These
+review image IDs are recorded in the ignored `container-transport-smoke.json`;
+commit-linked digests are recorded after source publication. The Compose
+configuration parses with explicit state, UID/GID, token and source revision.
+All 756 baseline recording and historical files retain their original hashes.
+The declared application version remains 0.3.0 until all v1.0 backend gates pass.

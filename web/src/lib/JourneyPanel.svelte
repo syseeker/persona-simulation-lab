@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { apiPath } from './urls';
   import {onMount} from 'svelte';
   import {stages} from './content';
   import {componentUsed} from './lessonArchitecture';
@@ -20,7 +21,7 @@
   const evidenceCondition=$derived(scope.conditionId||'');
   const page=$derived(component?(detailed?detailedPage(scenarioId,component,operation||undefined):simplePage(scenarioId,component,operation||undefined)):lessonPage(scenarioId,stageId as LessonId,detailed));
   async function read(action:string,scenario:string,signal:AbortSignal){
-    const response=await fetch(`/api/journey/${action}?scenario_id=${encodeURIComponent(scenario)}`,{signal});
+    const response=await fetch(apiPath(`/api/journey/${action}?scenario_id=${encodeURIComponent(scenario)}`),{signal});
     const value=await response.json();if(!response.ok)throw new Error(value.error||'The recording could not be read.');return value;
   }
   onMount(()=>{mounted=true;});

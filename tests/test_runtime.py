@@ -21,7 +21,7 @@ async def test_budget_admission_is_atomic():
 
 
 @pytest.mark.parametrize("relay", [False, True])
-async def test_real_harness_uses_real_mcp_and_retains_one_thread(tmp_path, relay):
+async def test_real_harness_uses_real_mcp_and_retains_one_thread(tmp_path, relay, available_catalogue):
     from contextlib import AsyncExitStack
     import nemo_relay
 
@@ -45,7 +45,7 @@ async def test_real_harness_uses_real_mcp_and_retains_one_thread(tmp_path, relay
         }
 
 
-async def test_fabric_plan_and_stateful_invocations(tmp_path):
+async def test_fabric_plan_and_stateful_invocations(tmp_path, available_catalogue):
     from nemo_fabric import Fabric
 
     config = build_config(tmp_path / "workspace", "offline-scripted", "http://127.0.0.1:1/v1")

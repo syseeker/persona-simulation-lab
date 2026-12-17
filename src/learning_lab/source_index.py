@@ -1,6 +1,8 @@
 """Allowlisted integration entry points for the developer evidence browser."""
 
 from pathlib import Path
+import os
+import re
 import subprocess
 
 from .settings import ROOT
@@ -28,6 +30,11 @@ SOURCES = {
 
 
 def code_revision() -> str | None:
+    configured = os.environ.get('LAB_SOURCE_REVISION', '')
+    if configured:
+        if not re.fullmatch(r'[0-9a-f]{40,64}', configured):
+            raise ValueError('LAB_SOURCE_REVISION must be the full source commit identity')
+        return configured
     try:
         return subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=3,

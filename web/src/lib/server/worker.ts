@@ -1,6 +1,7 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
@@ -70,6 +71,10 @@ export class WorkerClient {
     if (this.datasetsOnly && !['dataset_catalogue', 'persona_facets', 'browse_personas'].includes(method)) {
       return Promise.reject(new Error('This worker only reads installed datasets.'));
     }
+    if (process.env.LAB_BACKEND_URL) return this.remote<T>(method, params);
+    if (process.env.LAB_DEPLOYMENT_MODE === 'hosted') {
+      return Promise.reject(new Error('Hosted mode requires LAB_BACKEND_URL; local worker fallback is disabled.'));
+    }
     this.start();
     const id = randomUUID();
     return new Promise((resolveResult, reject) => {
@@ -80,6 +85,28 @@ export class WorkerClient {
       this.pending.set(id, { resolve: (value) => resolveResult(value as T), reject, timer });
       this.child!.stdin.write(JSON.stringify({ version: 1, id, method, params }) + '\n');
     });
+  }
+
+  private async remote<T>(method: Operation, params: Record<string, unknown>): Promise<T> {
+    const base = new URL(process.env.LAB_BACKEND_URL!);
+    if (!['http:', 'https:'].includes(base.protocol) || base.username || base.password || base.search || base.hash) {
+      throw new Error('Configure a backend HTTP URL without credentials or query parameters.');
+    }
+    const file = process.env.LAB_BACKEND_TOKEN_FILE;
+    if (!file) throw new Error('Mount LAB_BACKEND_TOKEN_FILE for the backend service connection.');
+    const token = (await readFile(file, 'utf8')).trim();
+    if (token.length < 32 || token.length > 4096 || /\s/.test(token)) throw new Error('Invalid backend service credential file.');
+    const response = await fetch(new URL(base.href.replace(/\/$/, '') + '/internal/rpc'), {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ version: 1, id: randomUUID(), method, params,
+        scope: this.guideOnly ? 'guide' : this.datasetsOnly ? 'datasets' : 'legacy' })
+    });
+    if (!response.ok) throw new Error('The backend request was unavailable or denied.');
+    const value = await response.json();
+    if (value.version !== 1) throw new Error('Invalid backend protocol response.');
+    if (value.error) throw new Error(value.error.message ?? 'The backend operation failed.');
+    return value.result as T;
   }
 
   close() {

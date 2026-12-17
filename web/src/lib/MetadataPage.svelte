@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { apiPath } from './urls';
   import {onMount} from 'svelte';
   import type {CaptureAvailability, CapturePrivacy, GuideMetadata, MetadataRow} from './metadataTypes';
   import {conditionInfo} from './reviewScope';
@@ -36,7 +37,7 @@
   $effect(()=>{
     const scenario=scenarioId;if(!mounted)return;
     const controller=new AbortController();data=null;error='';loading=true;condition='';
-    void fetch(`/api/journey/metadata?scenario_id=${encodeURIComponent(scenario)}`,{signal:controller.signal})
+    void fetch(apiPath(`/api/journey/metadata?scenario_id=${encodeURIComponent(scenario)}`),{signal:controller.signal})
       .then(async response=>{
         const value=await response.json();
         if(!response.ok)throw new Error(value.error||'The capture inventory could not be read.');

@@ -7,6 +7,7 @@ import argparse
 import json
 import logging
 import sys
+from collections.abc import AsyncIterator
 from typing import Literal
 
 from pydantic import Field, ValidationError
@@ -38,6 +39,25 @@ class Request(StrictModel):
     params: dict = Field(default_factory=dict)
 
 
+async def _input_lines() -> AsyncIterator[str]:
+    """Read a persistent pipe without relying on executor-thread wakeups."""
+    try:
+        sys.stdin.fileno()
+    except (AttributeError, OSError):
+        # In-memory streams are used by the existing worker contract tests.
+        while line := sys.stdin.readline(1024 * 1024 + 1):
+            yield line
+        return
+    reader = asyncio.StreamReader(limit=1024 * 1024 + 1)
+    protocol = asyncio.StreamReaderProtocol(reader)
+    transport, _ = await asyncio.get_running_loop().connect_read_pipe(lambda: protocol, sys.stdin)
+    try:
+        while line := await reader.readline():
+            yield line.decode('utf-8')
+    finally:
+        transport.close()
+
+
 async def serve(*, datasets_only: bool = False, guide_only: bool = False):
     protocol = sys.stdout
     sys.stdout = sys.stderr
@@ -46,10 +66,7 @@ async def serve(*, datasets_only: bool = False, guide_only: bool = False):
     service = None if datasets_only or guide_only else LabService()
     guide = None
     try:
-        while True:
-            line = await asyncio.to_thread(sys.stdin.readline, 1024 * 1024 + 1)
-            if not line:
-                break
+        async for line in _input_lines():
             request_id = None
             try:
                 if len(line) > 1024 * 1024:

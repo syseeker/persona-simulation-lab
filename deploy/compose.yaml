@@ -1,0 +1,39 @@
+# Local reference only. The hosting team maps this contract to its platform.
+services:
+  web:
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+      args:
+        LAB_BASE_PATH: ${LAB_BASE_PATH:-}
+        SOURCE_REVISION: ${SOURCE_REVISION:?Set the verified source commit}
+    ports: ["127.0.0.1:8088:8080"]
+    environment:
+      ORIGIN: ${LAB_PUBLIC_ORIGIN:-http://127.0.0.1:8088}
+      LAB_BACKEND_URL: http://backend:8081
+      LAB_BACKEND_TOKEN_FILE: /run/secrets/backend-token
+    secrets: [backend-token]
+    read_only: true
+    tmpfs: [/tmp]
+    depends_on: [backend]
+    restart: unless-stopped
+  backend:
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+      args:
+        SOURCE_REVISION: ${SOURCE_REVISION:?Set the verified source commit}
+    environment:
+      LAB_BACKEND_TOKEN_FILE: /run/secrets/backend-token
+    secrets: [backend-token]
+    volumes:
+      - ${LAB_DATASETS_DIR:-../data}:/mnt/datasets:ro
+      - ${LAB_STATE_DIR:?Create a private writable state directory}:/var/lib/persona-lab
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+secrets:
+  backend-token:
+    file: ${LAB_BACKEND_TOKEN_FILE:?Create a private backend token file}

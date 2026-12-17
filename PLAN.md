@@ -2,6 +2,41 @@
 
 ## Authority and current state
 
+**17 December 2026 — H1–H4, Implementing: v1.0 hosted foundation.** The user
+approved a working remote execution backend while reserving the complete
+browser **Simulate a Session** workflow for v2.0. Preserve the recorded guide,
+all three immutable recording packs, laptop startup and isolated SDK versions.
+The recoverable `e450927` baseline, tracked-file hashes and `main` identity are
+saved under `.private/history/2026-12-17-hosted-v1-e450927/`.
+
+Delivery order and verification gates:
+
+- **H1 — Builds and hosted URLs:** inspect pipeline `88174325`, repair verified
+  failures, support a native build-time URL prefix, configurable runtime origin
+  and a remote Python transport, and publish SHA-linked non-root images with a
+  Compose reference. Preserve local stdio defaults.
+- **H2 — Data and runtime configuration:** configurable persistent roots,
+  explicit dataset preparation/validation, mounted secret files, role-specific
+  endpoints and offline capability readiness; no startup downloads or inference.
+- **H3 — Execution backend:** authenticated internal HTTP interfaces, verified
+  platform SSO identity, PostgreSQL queue/ownership/leases, one active execution,
+  durable cancellation and conservative restart recovery. Remote OpenShell must
+  not depend on the web host's Docker socket. Browser execution writes remain
+  disabled; approved developer smoke tests are separate explicit commands.
+- **H4 — Evidence and handoff:** owner-authorized saved results/traces/artifacts,
+  configurable remote OTLP and operator-only Phoenix, isolation/restart/privacy
+  checks, release artifacts and measured operating guidance. Promote application
+  declarations to `1.0.0 · Developer review` only after backend acceptance passes.
+
+Commit and push each verified round to both `origin/dev` and `gitlab/dev`, keep
+`main` unchanged, and keep private data and deployment secrets outside Git.
+The application team provides portable software and runtime contracts; the
+hosting team owns Kubernetes integration. No Helm charts or Kubernetes
+manifests are requested. Issue #1 remains open for its deferred v2.0 browser
+simulation acceptance criteria. Existing recorded results do not prove the new
+hosted execution path. Record actual checks, failures and unavailable external
+verification in `docs/verification.md`; never infer completion from configuration.
+
 **2 December 2026 — W9, Complete for developer review:** the user requests original saved
 MiniMax, Mistral and Nemotron answers in the retail UI instead of the
 application-rendered replacements, and correction of the misleading 24/24

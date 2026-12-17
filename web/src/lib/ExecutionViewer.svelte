@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { apiPath } from './urls';
   import {onMount} from 'svelte';
   import type {ReviewScope} from './reviewScope';
   import {conditionInfo,visibleReviewConditions} from './reviewScope';
@@ -18,7 +19,7 @@
     const controller=new AbortController();loading=true;
     const query=new URLSearchParams({scenario_id:scenarioId,condition_id:cid});
     if(deployment==='standalone')query.set('public_turn',String(publicTurn));
-    void fetch(`/api/journey/execution?${query}`,{signal:controller.signal}).then(async response=>{
+    void fetch(apiPath(`/api/journey/execution?${query}`),{signal:controller.signal}).then(async response=>{
       const value=await response.json();if(!response.ok)throw new Error(value.error||'Execution evidence could not be read.');
       if(value.scenario_id!==scenarioId||value.condition?.id!==cid)throw new Error('Execution evidence belongs to another condition.');
       if(!controller.signal.aborted)data=value;

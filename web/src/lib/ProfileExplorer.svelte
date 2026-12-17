@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { apiPath } from './urls';
   import { onMount } from 'svelte';
   import { fieldGroups } from './fieldGroups.ts';
   import type { DatasetMeta, PersonaSource, ProfilePage, ProfileOptions, SourceRecord } from './profileTypes.ts';
@@ -25,7 +26,7 @@
   })).filter(group => group.fields.length));
 
   async function read<T>(url: string, signal: AbortSignal): Promise<T> {
-    const response = await fetch(url, { signal, cache: 'no-store' });
+    const response = await fetch(apiPath(url), { signal, cache: 'no-store' });
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || 'The local dataset could not be read.');
     return body as T;

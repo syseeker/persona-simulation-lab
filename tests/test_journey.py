@@ -241,7 +241,7 @@ async def test_unverified_sandbox_cannot_call_provider(tmp_path):
 
 
 @pytest.mark.parametrize('variant,passes', [('exact-link', True), ('unknown-link', False), ('wrong-day', False), ('fabricated-native', False), ('missing-budget', False), ('invented-area', False), ('correct-area', True), ('wrong-fee', False), ('correct-fee', True), ('wrong-area-field', False), ('correct-area-field', True), ('unicode-area-field', True)])
-def test_saved_response_assertions_follow_facts_and_native_provenance(tmp_path, variant, passes):
+def test_saved_response_assertions_follow_facts_and_native_provenance(tmp_path, variant, passes, catalogue_fixture_date):
     from learning_lab.catalogue import freeze_catalogue, search_courses
     from learning_lab.journey_checks import evaluate_photography
     catalogue = tmp_path / 'catalogue.json'

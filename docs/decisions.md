@@ -249,3 +249,24 @@ subtrees use matched Fabric records, recorded tool UUIDs and native parent IDs;
 missing joins remain condition-scoped. Keep the two diagnostics discoverable in
 historical records, preserve whole-condition accounting and Phoenix ranges,
 and perform no inference, scenario replay, deployment or import.
+
+## Hosted foundation boundary · 17 December 2026
+
+The user approved v1.0 infrastructure and a developer-verifiable execution
+backend, with the complete browser simulation workflow deferred to v2.0.
+Preserve the local stdio worker and laptop commands; hosted operation is an
+additional transport and deployment profile. The platform supplies SSO,
+infrastructure and Kubernetes integration; the app does not acquire a Docker
+socket or cluster administration privileges.
+
+SvelteKit's URL prefix is native and selected at build time. Produce separate
+root and prefixed web images from the same verified commit, with runtime origin
+and proxy configuration. The web image uses a bounded authenticated internal
+HTTP transport instead of spawning Python, and refuses local fallback in hosted
+mode. Public source links use the image's validated full source commit.
+
+The inspected Auto DevOps build and test jobs in pipeline `88174325` never ran
+and have no traces. A source-level fix cannot make a missing or ineligible CI
+runner execute; record that platform dependency separately from the replacement
+application pipeline and local verification. Historical recordings and SDK
+pins do not change as part of this foundation.

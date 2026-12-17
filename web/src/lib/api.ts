@@ -1,5 +1,7 @@
+import { apiPath } from './urls';
+
 export async function labApi<T = any>(operation: string, body?: unknown): Promise<T> {
-  const response = await fetch('/api/' + operation, body === undefined ? {} : {
+  const response = await fetch(apiPath('/api/' + operation), body === undefined ? {} : {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   });
   const data = await response.json();

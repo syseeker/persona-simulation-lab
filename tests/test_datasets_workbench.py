@@ -262,7 +262,7 @@ def test_saved_overlay_reuse_verifies_original_profile_and_alias_identity(corpus
         resolved_workbench_profiles(changed)
 
 
-async def test_approved_designer_scenario_replaces_named_story_in_actual_offline_target(corpus, tmp_path):
+async def test_approved_designer_scenario_replaces_named_story_in_actual_offline_target(corpus, tmp_path, available_catalogue):
     from learning_lab.inference import Gateway
     from learning_lab.simulation import run_experiment
 

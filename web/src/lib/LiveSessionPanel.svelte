@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { apiPath } from './urls';
   import {onMount,untrack} from 'svelte';
   import {scenarios} from './content';
   import {renderMarkdown} from './markdown';
@@ -10,7 +11,7 @@
   const active=$derived(trace&&!['completed','failed','cancelled','interrupted'].includes(trace.run.status));
   async function api(action:string,data?:Data,signal?:AbortSignal){
     const write=['sample','start','cancel','recover'].includes(action);
-    const response=await fetch('/api/journey/'+action+(!write&&data?'?'+new URLSearchParams(data):''),write?
+    const response=await fetch(apiPath('/api/journey/'+action+(!write&&data?'?'+new URLSearchParams(data):'')),write?
       {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data||{}),signal}:{signal});
     const result=await response.json();if(!response.ok)throw new Error(result.error||'The operation failed.');return result;
   }
