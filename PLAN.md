@@ -16,9 +16,24 @@ H1 is verified and published as `6a9816e`, H2 as `8b2400c`, and H3 as
 owner-protected results, optional bounded OTLP summary, operator-only Phoenix
 reference and hosting-team contract pass local integration and full regression
 checks. The earlier GitLab Auto DevOps build/test jobs did not start because
-they lacked an eligible runner. Registry-pullable image digests and approved
-live remote smoke remain unverified; H4 external acceptance is open. The
+they lacked an eligible runner. Registry-pullable image digests and live remote
+execution remain unverified; H4 external acceptance is open. The
 application version stays 0.3.0.
+
+**17 December 2026 — recorded-only handoff correction.** The user confirmed
+that photography, board games and retail are fixed teaching recordings and
+must not be rerun as deployment smoke tests. The signed-in company
+[issue #1](https://gitlab-master.nvidia.com/boonpingl/persona-simulation-lab/-/issues/1)
+asks for a new live browser simulation capability; its recorded-guide
+milestone is only partial progress on that issue. Hand Evan the existing
+portable H1–H4 code and the recorded read path as-is. Verify hosted page
+delivery, evidence inspection and source-dataset browsing without creating a
+job, model call or OpenShell sandbox. Registry artifacts and mounted original
+datasets still need hosting-team verification. PostgreSQL, SSO, the execution
+worker, model endpoints and remote OpenShell are dependencies of the deferred
+live path, not prerequisites for viewing the recordings. Leave issue #1 open,
+retain the `0.3.0` application declaration and do not claim v1.0 release or
+live acceptance from the hosted guide.
 
 - **H1 — Builds and hosted URLs:** inspect pipeline `88174325`, repair verified
   failures, support a native build-time URL prefix, configurable runtime origin

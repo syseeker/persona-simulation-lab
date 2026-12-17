@@ -1,5 +1,21 @@
 # Verification Record
 
+## Recorded-guide handoff clarification · 17 December 2026
+
+Read [company GitLab issue #1](https://gitlab-master.nvidia.com/boonpingl/persona-simulation-lab/-/issues/1)
+in the signed-in browser. It reports that the three recorded lessons work on
+`sa-gps`, while a new live browser simulation, installed original datasets and
+deployable CI artifacts remain outstanding. This is Evan's issue report, not
+independent acceptance of those hosted capabilities. The handoff and plan now
+separate recorded-guide checks from future live-execution checks. No scenario,
+model, worker, deployment or import was started for this documentation round.
+
+`python3 scripts/check_docs.py`, `python3 scripts/check_archive.py`,
+`git diff --check` and `.venv/bin/python -m pytest -q
+tests/test_hosted_transport.py` (2 passed) succeeded. External URLs and the
+hosted runtime were not retested by these checks. Application code, recordings
+and version declarations were unchanged.
+
 ## v0.3.0 developer review · 27 November 2026
 
 The approved feedback 1–48 revision is implemented against recoverable baseline
