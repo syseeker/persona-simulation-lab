@@ -5,14 +5,14 @@ import json
 
 from huggingface_hub import hf_hub_download
 from learning_lab.personas import DATASET, REVISION, choose_review_panel, inspect_dataset
-from learning_lab.settings import ROOT
+from learning_lab.settings import data_root
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true")
     args = parser.parse_args()
-    folder = ROOT / "data" / "hf"
+    folder = data_root() / "hf"
     if args.download:
         for i in range(2):
             hf_hub_download(
@@ -24,10 +24,10 @@ def main():
             )
     paths = sorted((folder / "data").glob("*.parquet"))
     report = inspect_dataset(paths)
-    output = ROOT / "data" / "persona-audit.json"
+    output = data_root() / "persona-audit.json"
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + "\n")
-    (ROOT / "data" / "persona-review-panel.json").write_text(
+    (data_root() / "persona-review-panel.json").write_text(
         json.dumps(choose_review_panel(paths), indent=2) + "\n"
     )
     print(

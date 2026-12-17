@@ -21,7 +21,7 @@ import time
 from aiohttp import web
 import httpx
 
-from .settings import base_url, load_environment
+from .settings import credential, load_environment, role_endpoint, sensitive_values
 
 
 class BudgetExceeded(RuntimeError):
@@ -61,9 +61,8 @@ def _rate_limit_headers(headers):
     for name, value in headers.items():
         if name.lower() not in allowed:
             continue
-        for env_name, secret in os.environ.items():
-            if any(word in env_name.upper() for word in ('KEY', 'TOKEN', 'SECRET', 'PASSWORD')) and len(secret) >= 8:
-                value = value.replace(secret, '[redacted]')
+        for secret in sensitive_values():
+            value = value.replace(secret, '[redacted]')
         result[name.lower()] = sanitize(value[:256])
     return result
 
@@ -406,15 +405,17 @@ class Gateway:
                 result = scripted_completion(payload)
             else:
                 load_environment()
-                proxy = (self.proxy_url if self.proxy_url is not None else os.getenv("LAB_PROXY_BASE_URL", "")).rstrip("/")
-                if self.model_route == "switchyard" and not proxy:
+                endpoint, key, via_proxy = role_endpoint(role)
+                if self.proxy_url is not None:
+                    endpoint = self.proxy_url.rstrip('/')
+                    key, via_proxy = credential('LAB_PROXY_API_KEY'), True
+                if self.model_route == "switchyard" and not via_proxy:
                     raise ValueError("Switchyard requires LAB_PROXY_BASE_URL; no direct-provider fallback was used")
-                key = os.getenv("LAB_PROXY_API_KEY") if proxy else os.getenv("NVIDIA_API_KEY")
                 if not key:
-                    raise ValueError("Configure LAB_PROXY_API_KEY" if proxy else "NVIDIA_API_KEY is missing from the project .env")
-                endpoint = proxy or base_url()
-                record["provider_route"] = "litellm" if proxy else "nim-direct"
-                if proxy:
+                    raise ValueError('Configure an API credential for the selected model role')
+                record["provider_route"] = ('litellm' if via_proxy else
+                                            'role-endpoint' if os.getenv(f'LAB_{role.upper()}_BASE_URL') else 'nim-direct')
+                if via_proxy:
                     payload["model"] = (
                         self.assistant_alias if role == 'assistant' and self.assistant_alias else
                         "lab-advisor-routed" if role == "assistant" and self.model_route == "switchyard"
@@ -442,15 +443,14 @@ class Gateway:
                         # Provider diagnostics sometimes quote configuration. Remove
                         # actual process credentials as well as common key forms.
                         for field, value in safe_detail.items():
-                            for name, secret in os.environ.items():
-                                if any(word in name.upper() for word in ("KEY", "TOKEN", "SECRET", "PASSWORD")) and len(secret) >= 8:
-                                    value = value.replace(secret, "[redacted]")
+                            for secret in sensitive_values():
+                                value = value.replace(secret, "[redacted]")
                             safe_detail[field] = value
                         record["provider_error"] = sanitize(safe_detail)
                     except (ValueError, TypeError, AttributeError):
                         record["provider_error"] = {"message": "Non-JSON provider error; inspect local proxy logs"}
                     record["http_status"] = response.status_code
-                    message = f"{'LiteLLM' if proxy else 'NIM'} returned HTTP {response.status_code}; check the model, endpoint and access"
+                    message = f"{'LiteLLM' if via_proxy else 'Model endpoint'} returned HTTP {response.status_code}; check the model, endpoint and access"
                     if response.status_code == 429:
                         retry_after = _retry_after_seconds(response.headers.get('retry-after'))
                         if retry_after is not None:

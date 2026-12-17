@@ -70,7 +70,8 @@ def recovery_receipt(arguments: dict) -> Path:
     if not isinstance(value, str):
         raise ValueError("Recovery requires its server-owned job receipt path")
     path = Path(value)
-    base = ROOT / "runs" / "platform-jobs"
+    run_base = Path(os.getenv('LAB_RUN_DIR') or ROOT / 'runs').resolve()
+    base = run_base / "platform-jobs"
     if not path.is_absolute() or path.parent.parent != base or path.name != "recovery-receipt.json":
         raise ValueError("Recovery receipt must belong to a Platform job")
     try:
@@ -79,7 +80,7 @@ def recovery_receipt(arguments: dict) -> Path:
         raise ValueError("Recovery receipt requires a canonical Platform job identity") from exc
     if str(identity) != path.parent.name:
         raise ValueError("Recovery receipt requires a canonical Platform job identity")
-    if any(part.is_symlink() for part in (ROOT / "runs", base, path.parent, path)):
+    if any(part.is_symlink() for part in (run_base, base, path.parent, path)):
         raise ValueError("Recovery receipt paths cannot contain symlinks")
     if path.resolve(strict=False) != path:
         raise ValueError("Recovery receipt path must be canonical")

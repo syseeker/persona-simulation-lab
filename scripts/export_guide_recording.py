@@ -13,7 +13,7 @@ import os
 import re
 
 from learning_lab.journey import JourneyService, TERMINAL
-from learning_lab.settings import ROOT, load_environment
+from learning_lab.settings import ROOT, load_environment, recordings_root
 
 
 def pick(value, keys):
@@ -58,7 +58,7 @@ def export(run_id, *, note, destination=None):
         verify_capture_manifest(original, json.loads(path.read_text()))
     trace = service.trace(run_id)
     scenario_id = state['scenario_id']
-    target = destination or ROOT / 'recordings' / scenario_id / run_id
+    target = destination or recordings_root() / scenario_id / run_id
     if target.exists():
         raise ValueError("Recordings are immutable; choose a new condition instead of overwriting one")
     native = original / state["episode_id"]

@@ -18,7 +18,7 @@ import yaml
 
 from learning_lab.captures import REGISTRY, REQUIREMENTS, verify_capture_manifest
 from learning_lab.evidence import native_tool_records, relay_scopes, sanitize
-from learning_lab.settings import ROOT, load_environment
+from learning_lab.settings import ROOT, load_environment, recordings_root, run_root as configured_run_root
 
 
 TERMINAL = {'completed', 'failed', 'cancelled', 'interrupted'}
@@ -333,7 +333,7 @@ def projection(path, value, folder, row):
 def export(run_id, *, run_root: Path | None = None, destination: Path | None = None):
     load_environment()
     run_id = identity(run_id)
-    folder = (run_root or ROOT / 'runs/journeys') / run_id
+    folder = (run_root or configured_run_root() / 'journeys') / run_id
     if folder.is_symlink() or any(parent.is_symlink() for parent in folder.parents):
         raise ValueError('Symbolic run directories cannot be published')
     state = read(source_path(folder, 'run.json'))
@@ -351,7 +351,7 @@ def export(run_id, *, run_root: Path | None = None, destination: Path | None = N
         for artifact in row.get('artifacts', []):
             source_path(folder, artifact['location'])
     verify_capture_manifest(folder, manifest)
-    target = destination or ROOT / 'recordings/captures' / state['scenario_id'] / run_id
+    target = destination or recordings_root() / 'captures' / state['scenario_id'] / run_id
     if target.name != run_id or target.parent.name != state['scenario_id']:
         raise ValueError('The publication destination must identify this scenario/run')
     if target.exists() or target.is_symlink():

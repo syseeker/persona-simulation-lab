@@ -1,5 +1,21 @@
 # Architecture Decisions
 
+## 17 December 2026: Keep hosted data and model configuration explicit
+
+The hosted backend reads datasets and curated recordings from operator-selected
+mounts and keeps cache, run state and evidence on a private persistent volume.
+Startup performs no dataset download or model request. The dataset preparation
+command validates pinned HF audit hashes and the NGC Extended provenance before
+execution can be enabled. Mounted model secrets take precedence over environment
+credentials; advisor, learner, Designer and evaluation roles can select separate
+endpoints. Legacy laptop variables remain supported. Readiness reports configured
+capabilities without treating an endpoint or image setting as proof of execution.
+
+Hosted browser routes reject simulation and legacy execution writes before
+forwarding to Python. That boundary stays closed until the v2.0 browser design
+and ownership checks are accepted. Private backend execution is a separate
+explicit interface, never inferred from a recorded guide page.
+
 ## 22 November 2026: Preserve audit history and correct the represented execution scope
 
 Keep the full original audit as an immutable prefix and append new findings and

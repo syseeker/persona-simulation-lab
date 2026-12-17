@@ -7,7 +7,7 @@ import typer
 
 from .catalogue import Preferences, search_courses
 from .service import ChatSpec, LabService, RunSpec
-from .settings import ROOT, model_id
+from .settings import ROOT, data_root, model_id, run_root
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
 personas_app = typer.Typer(no_args_is_help=True, help="Browse and sample original local profiles.")
@@ -313,7 +313,7 @@ def doctor():
     service = LabService()
     status = service.status()
     plan = Fabric().plan(
-        build_config(ROOT / "runs/doctor/workspace", model_id(), "http://127.0.0.1:1/v1"), base_dir=ROOT
+        build_config(run_root() / "doctor/workspace", model_id(), "http://127.0.0.1:1/v1"), base_dir=ROOT
     )
     status["fabric_adapter"] = plan.adapter.adapter_id
     status["isolated_environments"] = {
@@ -422,7 +422,7 @@ def benchmark(live: bool = False):
     from uuid import uuid4
 
     async def run():
-        folder = ROOT / "runs/benchmarks" / str(uuid4())
+        folder = run_root() / "benchmarks" / str(uuid4())
         manifest = await compare_strategies(folder, "live" if live else "demo")
         result = await run_helix(folder / "criteria.json", folder / "helix-results.json")
         print(
@@ -452,7 +452,7 @@ def enrich(count: int = 3):
     from .enrichment import generate_overlays
 
     async def run():
-        result = await generate_overlays(ROOT / "data/learning-overlays.json", count)
+        result = await generate_overlays(data_root() / "learning-overlays.json", count)
         print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2))
 
     asyncio.run(run())
@@ -469,7 +469,7 @@ def ablate(live: bool = False):
     from .service import atomic_json
 
     async def run():
-        folder = ROOT / "runs/ablations" / str(uuid.uuid4())
+        folder = run_root() / "ablations" / str(uuid.uuid4())
         folder.mkdir(parents=True)
         rows = prepare_rows("hf-profile-only", 1)
         overlays = await generate_overlays(folder / "overlays.json", len(rows), resolved_rows=rows)

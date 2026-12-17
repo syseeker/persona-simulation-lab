@@ -65,6 +65,41 @@ Do not make the token world-readable. A temporary local container test used a
 The sampled idle memory was 160.4 MiB for the backend and 20.21 MiB for the
 web process; these are startup measurements, not live execution sizing.
 
+## Mounted data and offline capability checks
+
+Set `LAB_DATA_DIR`, `LAB_CACHE_DIR`, `LAB_RUN_DIR`, `LAB_ARTIFACT_DIR` and
+`LAB_RECORDINGS_DIR` to absolute paths. The defaults preserve existing laptop
+locations. Compose mounts source datasets and curated recording packs read-only,
+and sends cache, run state and artifacts to the persistent private volume. The
+recording mount contains only reviewed projections; private originals stay out
+of the image. A new deployment must create its state directory with the chosen
+UID/GID and restrictive permissions before startup. The web process receives
+only a service credential; model credentials belong to the execution boundary.
+
+Run `uv run python scripts/prepare_datasets.py --source hf` and `--source ngc`
+against mounted data before enabling execution. Validation is noninteractive:
+the HF audit must match the pinned revision, licence, local shard hashes and row
+count; the NGC Extended source must match its pinned provenance and full trait
+audit. An unavailable source produces a nonzero exit. To fetch a missing pinned
+source, add `--download` to one explicit source; this never runs at application
+startup and does not accept licence terms for the operator. The HF hashes are
+locally recorded audit evidence, not a repository-signed upstream checksum.
+
+`GET /readyz` inventories configured model roles, mounts and execution settings
+without contacting a provider, container engine, dataset host or OpenShell.
+It reports configuration, not a successful model or sandbox invocation.
+`GET /healthz` is process liveness and stays usable when execution is absent.
+Set each role's `LAB_<ROLE>_BASE_URL`, `LAB_<ROLE>_MODEL` and
+`LAB_<ROLE>_API_KEY_FILE` separately for `ASSISTANT`, `USER`, `DESIGNER` and
+`EVALUATION`; `JUDGE` and `SUMMARY` are additional support roles. Mounted secret
+files take priority over corresponding environment values. The older shared
+`LAB_PROXY_*` and `NIM_*` settings remain the laptop defaults. Runtime provider
+errors redact secret-file values as well as environment credentials.
+
+The [configuration example](../deploy/config.example.env) lists the hosted
+settings without values tied to an actual deployment. Its URLs and image names
+are examples only; passing readiness still requires real operator resources.
+
 ## Build and publication contract
 
 The [GitLab pipeline](../.gitlab-ci.yml) replaces implicit Auto DevOps detection

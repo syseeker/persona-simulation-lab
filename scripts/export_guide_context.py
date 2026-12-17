@@ -12,7 +12,7 @@ from pathlib import Path
 
 from learning_lab import recordings
 from learning_lab.guide_lessons import CANONICAL_DEMOS, CONTEXT_ROOT
-from learning_lab.settings import ROOT, load_environment
+from learning_lab.settings import load_environment, run_root as configured_run_root
 from scripts.export_capture_evidence import BOUNDARY_FIELDS, project_decisions, public_turn
 from scripts.export_guide_recording import clean, pick
 
@@ -60,7 +60,7 @@ def export(scenario_id='photography', *, run_root: Path | None = None, destinati
     pack = recordings.load(run_id)
     if pack is None:
         raise ValueError('The immutable recording must exist first')
-    folder = (run_root or ROOT / 'runs/journeys') / run_id
+    folder = (run_root or configured_run_root() / 'journeys') / run_id
     state = json.loads((folder / 'run.json').read_text())
     if state['run_id'] != run_id or state['scenario_id'] != scenario_id or not state.get('cleanup_confirmed'):
         raise ValueError('Native run identity or cleanup does not match the demo')

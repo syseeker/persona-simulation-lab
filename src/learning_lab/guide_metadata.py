@@ -15,9 +15,9 @@ from .captures import REGISTRY, REQUIREMENTS, RULES
 from .guide_sources import _git, published_file_url, repository_url
 from .capture_semantics import artifact_semantics
 from .guide_review_context import companion as review_companion
-from .settings import ROOT
+from .settings import ROOT, published_relative, recordings_root
 
-PACKS = ROOT / 'recordings/captures'
+PACKS = recordings_root() / 'captures'
 HASH = re.compile(r'[a-f0-9]{64}')
 ARTIFACT_ID = re.compile(r'[a-f0-9]{24}')
 IDENTITY = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}')
@@ -61,7 +61,7 @@ def _public_url(path: Path, digest: str, repository: str | None, revision: str |
     if not repository or not revision or not re.fullmatch(r'[a-f0-9]{40,64}', revision):
         return None
     try:
-        relative = path.relative_to(ROOT).as_posix()
+        relative = published_relative(path, ROOT).as_posix()
         committed = subprocess.check_output(['git', 'show', f'{revision}:{relative}'],
             cwd=ROOT, stderr=subprocess.DEVNULL, timeout=3)
     except (ValueError, OSError, subprocess.SubprocessError):

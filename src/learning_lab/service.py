@@ -20,7 +20,7 @@ from pydantic import Field, model_validator
 from .catalogue import Preferences, StrictModel, all_courses, search_courses
 from .fabric_target import FabricTarget
 from .inference import Budget, BudgetExceeded, Gateway
-from .settings import ROOT, load_environment, model_id, inference_configured
+from .settings import load_environment, model_id, inference_configured, run_root, data_root
 from .simulation import run_experiment
 from .target import DirectTarget, relay_config, relay_evidence
 
@@ -98,7 +98,7 @@ class ChatSpec(StrictModel):
 
 class LabService:
     def __init__(self, runs: Path | None = None):
-        self.runs = runs or ROOT / "runs"
+        self.runs = runs or run_root()
         self.tasks: dict[str, asyncio.Task] = {}
         self.run_state: dict[str, dict] = {}
         self.lock = asyncio.Lock()
@@ -156,7 +156,7 @@ class LabService:
             "catalogue_count": len(all_courses()),
             "snapshot_date": "2026-11-10",
             "active_run": next((k for k, task in self.tasks.items() if not task.done()), None),
-            "personas_audited": (ROOT / "data/persona-audit.json").exists(),
+            "personas_audited": (data_root() / "persona-audit.json").exists(),
             "limits": {"calls": 120, "output_tokens_per_call": 1024, "turns": 3, "concurrent_episodes": 1},
             "proxy_configured": bool(os.getenv("LAB_PROXY_BASE_URL")),
             "provider_route": "litellm" if os.getenv("LAB_PROXY_BASE_URL") else "nim-direct",

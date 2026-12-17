@@ -8,7 +8,7 @@ import re
 import subprocess
 
 from .guide_sources import _git, published_file_url, repository_url
-from .settings import ROOT
+from .settings import ROOT, published_relative, recordings_base
 
 SCHEMA = 'citizen-review-context/v1'
 FILES = {'managed-client-config.json': 'CAP-PLAT-01', 'managed-agent-config.json': 'CAP-PLAT-02'}
@@ -20,7 +20,8 @@ def companion(scenario_id: str, run_id: str, *, root: Path = ROOT) -> dict:
     for value in (scenario_id, run_id):
         if not isinstance(value, str) or not IDENTITY.fullmatch(value) or value in {'.', '..'}:
             raise ValueError('Invalid review-context identity')
-    folder = root / 'recordings/review-context' / scenario_id / run_id
+    base = recordings_base(root)
+    folder = base / 'review-context' / scenario_id / run_id
     manifest_path = folder / 'manifest.json'
     if not manifest_path.exists():
         return {'available': False, 'data': {}, 'artifacts': []}
@@ -29,8 +30,8 @@ def companion(scenario_id: str, run_id: str, *, root: Path = ROOT) -> dict:
     if manifest_path.stat().st_size > 128 * 1024:
         raise ValueError('Review-context manifest exceeds its bound')
     manifest = json.loads(manifest_path.read_text())
-    native_manifest = root / 'recordings' / scenario_id / run_id / 'manifest.json'
-    capture_manifest = root / 'recordings/captures' / scenario_id / run_id / 'manifest.json'
+    native_manifest = base / scenario_id / run_id / 'manifest.json'
+    capture_manifest = base / 'captures' / scenario_id / run_id / 'manifest.json'
     if (manifest.get('schema') != SCHEMA or manifest.get('scenario_id') != scenario_id
             or manifest.get('run_id') != run_id or not native_manifest.is_file() or not capture_manifest.is_file()
             or any(p.is_symlink() for p in (native_manifest, capture_manifest))
@@ -75,7 +76,7 @@ def companion(scenario_id: str, run_id: str, *, root: Path = ROOT) -> dict:
                 or value.get('condition_id') != condition or value.get('source_sha256') != binding['source_sha256']
                 or value.get('secondary_source_sha256') != secondary):
             raise ValueError('Review-context content has inconsistent provenance')
-        relative = path.relative_to(root).as_posix()
+        relative = published_relative(path, root).as_posix()
         url = None
         if repository and revision and re.fullmatch(r'[a-f0-9]{40,64}', revision):
             try:

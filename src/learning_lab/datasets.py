@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 import secrets
 from typing import Literal
@@ -20,7 +21,7 @@ from pydantic import Field, model_validator
 from .catalogue import StrictModel
 from .ngc_personas import CATALOGUE_URL, audit_installed_source, resolve_ngc
 from .personas import DATASET, OCEAN, REVISION
-from .settings import ROOT, load_environment
+from .settings import ROOT, data_root, load_environment
 
 PersonaSource = Literal["hf-profile-only", "ngc"]
 
@@ -53,7 +54,8 @@ def profile_hash(profile: dict) -> str:
 
 def _paths(source: PersonaSource):
     if source == "hf-profile-only":
-        return sorted((ROOT / "data/hf/data").glob("*.parquet"))
+        base = data_root() if os.getenv('LAB_DATA_DIR') else ROOT / 'data'
+        return sorted((base / "hf/data").glob("*.parquet"))
     if source != "ngc":
         raise ValueError("Choose hf-profile-only or Singapore NGC Extended")
     location = resolve_ngc(ROOT)

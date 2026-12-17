@@ -10,6 +10,10 @@
 !docs/**
 !web/**
 !deploy/**
+!scripts/
+!scripts/prepare_datasets.py
+!scripts/inspect_personas.py
+!scripts/install_ngc_personas.py
 !README.md
 **/.git/**
 **/.venv/**

@@ -17,9 +17,9 @@ import socket
 from urllib.parse import parse_qsl, urlencode, urlparse
 
 from . import guide_metadata, recordings
-from .settings import ROOT
+from .settings import ROOT, run_root
 
-PHOENIX_RECEIPT = ROOT / 'runs/observability/import-receipt.json'
+PHOENIX_RECEIPT = run_root() / 'observability/import-receipt.json'
 MAX_RECEIPT_BYTES = 2 * 1024 * 1024
 
 

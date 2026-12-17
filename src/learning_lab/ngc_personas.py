@@ -32,7 +32,11 @@ LICENSE_URL = "https://assets.ngc.nvidia.com/products/api-catalog/legal/Personas
 
 
 def install_folder(root: Path) -> Path:
-    return root / "data" / "ngc" / LOCALE / VERSION
+    # Keep explicit alternate roots used by local tools and tests. Hosted
+    # installs are selected through the operator's LAB_DATA_DIR mount.
+    from .settings import ROOT, data_root
+    base = data_root() if root == ROOT else root / 'data'
+    return base / "ngc" / LOCALE / VERSION
 
 
 def file_sha256(path: Path) -> str:

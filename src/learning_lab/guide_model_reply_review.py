@@ -13,7 +13,7 @@ import subprocess
 
 from .guide_sources import _git, published_file_url, repository_url
 from .model_reply_evaluation import review_model_replies
-from .settings import ROOT
+from .settings import ROOT, published_relative, recordings_base
 
 SCHEMA = 'citizen-model-reply-review/v1'
 NAME = 'model-reply-review.json'
@@ -83,8 +83,9 @@ def public_conditions(root: Path, scenario_id: str, run_id: str) -> dict:
     """Resolve the complete same-run retail condition set from public packs."""
     if scenario_id != 'dreamjob' or not IDENTITY.fullmatch(run_id or '') or run_id in {'.', '..'}:
         raise ValueError('Invalid model-reply review identity')
-    native = root / 'recordings' / scenario_id / run_id
-    captures_folder = root / 'recordings/captures' / scenario_id / run_id
+    base = recordings_base(root)
+    native = base / scenario_id / run_id
+    captures_folder = base / 'captures' / scenario_id / run_id
     manifest = read_json(native / 'manifest.json')
     captures = read_json(captures_folder / 'manifest.json')
     if (manifest.get('schema') != 'citizen-recording/v1' or manifest.get('run_id') != run_id
@@ -203,7 +204,7 @@ def companion(scenario_id: str, run_id: str, *, root: Path = ROOT) -> dict:
         return empty
     if not isinstance(run_id, str) or not IDENTITY.fullmatch(run_id) or run_id in {'.', '..'}:
         raise ValueError('Invalid model-reply review identity')
-    folder = root / 'recordings/model-reply-review' / scenario_id / run_id
+    folder = recordings_base(root) / 'model-reply-review' / scenario_id / run_id
     if not (folder / 'manifest.json').exists():
         return empty
     manifest = read_json(folder / 'manifest.json')
@@ -229,7 +230,7 @@ def companion(scenario_id: str, run_id: str, *, root: Path = ROOT) -> dict:
                      for turn in supplied.get('turns', []) if turn.get('execution_kind') == 'native_agent']
         if supplied != build_condition(item, proposals, source, evidence['catalogue']):
             raise ValueError('Model-reply review content differs from its same-condition evidence')
-    relative = (folder / NAME).relative_to(root).as_posix()
+    relative = published_relative(folder / NAME, root).as_posix()
     repository, revision, url = repository_url(), _git('rev-parse', 'HEAD'), None
     if repository and revision and re.fullmatch(r'[a-f0-9]{40,64}', revision):
         try:

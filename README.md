@@ -17,6 +17,12 @@ Singapore learning and community activities are the concrete example. Isolated S
 
 ## Current review gate
 
+The [v1.0 hosted delivery contract](docs/hosting.md) is under implementation.
+Hosted pages keep recorded lessons and dataset browsing available while browser
+simulation writes stay disabled. The complete hosted **Simulate a Session**
+workflow is reserved for v2.0; this checkout continues to declare v0.3.0 until
+the remote backend acceptance checks pass.
+
 The [master plan and delivery ledger](PLAN.md) track the verified scenario recordings and developer review of the [teaching UX revision](docs/ux-review-spec.md) and [scenario-aware artifact inventory](docs/configuration-evidence-inventory.md). The redesigned teaching panel and Metadata tab are implemented with separate, complete capture packs for all three selected demos. Developer review of the resulting UI, code, configuration and evidence remains the next gate. Chat summaries do not replace the saved detailed specifications.
 
 The Integration Guide runs in this checkout's **SvelteKit application**. It has five tabs: **Why NeMo Stack**, **Integration Map**, **Q&A**, **Datasets** and **Metadata**. Datasets retains **Data schema** and the read-only **Explore profiles** browser for installed HF and Singapore NGC originals. The default is **Trace a Request → Find a photography class**. One scenario selector supplies a fixed preset; its summary can be collapsed to focus on the walkthrough. The nine-step process chart uses an alternating timeline with three phase bands without horizontal scrolling.

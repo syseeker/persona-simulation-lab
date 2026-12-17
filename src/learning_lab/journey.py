@@ -27,7 +27,7 @@ from .guide_sources import source_excerpt, repository_url, SOURCES
 from .guide_scenarios import PRESETS, scenario_presets
 from .inference import Budget, Gateway
 from .sandbox import NativeSandbox, native_readiness
-from .settings import ROOT, load_environment
+from .settings import ROOT, load_environment, run_root
 from .simulation import hosted_episode, prepare_rows
 from . import recordings
 
@@ -119,7 +119,7 @@ class PublicTarget:
 
 class JourneyService:
     def __init__(self, root: Path | None = None):
-        self.root = root or ROOT / 'runs/journeys'
+        self.root = root or run_root() / 'journeys'
         self.tasks = {}
         self.active = self.root / 'active.json'
         self._lease = None

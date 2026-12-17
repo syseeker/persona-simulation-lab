@@ -18,13 +18,13 @@ from .datasets import DatasetQuery, _dataset, profile_hash
 from .guide_sources import _git, operation_links, published_file_url, repository_url
 from .guide_review_context import companion as review_companion
 from .guide_model_reply_review import companion as model_reply_companion
-from .settings import ROOT
+from .settings import ROOT, cache_root, published_relative, recordings_root
 
 CANONICAL_DEMOS = {'photography': '94e49df8-7dfa-445b-9614-d79e31f2c024',
                    'boardgames': 'aa445222-7127-41f0-a451-685874bf343c',
                    'dreamjob': '8ce3ace2-0bb4-46f7-898c-795bc7da4794'}
-CONTEXT_ROOT = ROOT / 'recordings/guide-context'
-INDEX_PATH = ROOT / '.private/cache/guide-original-index.json'
+CONTEXT_ROOT = recordings_root() / 'guide-context'
+INDEX_PATH = cache_root() / 'guide-original-index.json'
 
 
 def _scenario(scenario_id):
@@ -48,7 +48,7 @@ def companion(scenario_id: str, run_id: str) -> dict:
             or value.get('scenario_id') != scenario_id or value.get('run_id') != run_id
             or value.get('recording_manifest_sha256') != hashlib.sha256(native_manifest.read_bytes()).hexdigest()):
         raise ValueError('Teaching context does not match the selected recording')
-    relative = folder.relative_to(ROOT).as_posix()
+    relative = published_relative(folder, base=CONTEXT_ROOT.parent).as_posix()
     revision = _git('log', '-1', '--format=%H', '--', relative)
     repository = repository_url()
     data, artifacts = {}, []

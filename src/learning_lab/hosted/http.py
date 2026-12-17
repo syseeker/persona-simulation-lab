@@ -12,6 +12,7 @@ from aiohttp import web
 from learning_lab.catalogue import all_courses
 from learning_lab.datasets import DatasetQuery, browse_personas, dataset_catalogue, persona_facets
 from learning_lab.journey import JourneyService
+from learning_lab.settings import artifact_root, cache_root, data_root, model_id, recordings_root, role_endpoint, run_root
 
 TOKEN_KEY = web.AppKey('service_token', str)
 GUIDE_KEY = web.AppKey('guide', JourneyService)
@@ -74,12 +75,41 @@ async def health(request: web.Request):
     return web.json_response({'status': 'ok', 'service': 'persona-lab-backend', 'inference_calls': 0})
 
 
+def capabilities() -> dict:
+    """Filesystem/configuration inventory only: no DNS, container inspection or inference."""
+    models = {}
+    for role in ('assistant', 'user', 'judge', 'summary', 'designer', 'evaluation'):
+        try:
+            endpoint, key, proxy = role_endpoint(role)
+            models[role] = {'configured': bool(endpoint and key), 'model': model_id(role),
+                            'route': 'proxy' if proxy else 'direct'}
+        except (OSError, ValueError):
+            models[role] = {'configured': False, 'model': model_id(role), 'route': 'unavailable'}
+    paths = {'datasets': data_root().is_dir(), 'recordings': recordings_root().is_dir(),
+             'cache_writable': os.access(cache_root(), os.W_OK),
+             'runs_writable': os.access(run_root(), os.W_OK),
+             'artifacts_writable': os.access(artifact_root(), os.W_OK)}
+    execution = {'database_configured': bool(os.getenv('LAB_POSTGRES_DSN_FILE') or os.getenv('LAB_POSTGRES_DSN')),
+                 'openshell_gateway_configured': bool(os.getenv('LAB_OPENSHELL_GATEWAY_URL')),
+                 'advisor_image_configured': bool(os.getenv('LAB_ADVISOR_IMAGE'))}
+    inputs_present = (all(paths.values()) and all(execution.values())
+                      and models['assistant']['configured'] and models['user']['configured'])
+    return {'status': 'inputs_present' if inputs_present else 'incomplete',
+            'execution_ready': False, 'models': models, 'storage': paths,
+            'execution': execution, 'inference_calls': 0}
+
+
+async def ready(request: web.Request):
+    report = capabilities()
+    return web.json_response(report, status=503, headers={'Cache-Control': 'no-store'})
+
+
 def create_app(token: str | None = None) -> web.Application:
     app = web.Application(client_max_size=65536)
     app[TOKEN_KEY] = token or service_token()
     app[GUIDE_KEY] = JourneyService()
     app.router.add_get('/healthz', health)
-    app.router.add_get('/readyz', health)
+    app.router.add_get('/readyz', ready)
     app.router.add_post('/internal/rpc', rpc)
 
     async def close(application):

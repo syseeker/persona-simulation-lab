@@ -3,6 +3,9 @@ import type { RequestHandler } from './$types';
 import { worker, type Operation } from '#lib/server/worker.ts';
 
 export const GET: RequestHandler = async ({ params, url }) => {
+  if (process.env.LAB_DEPLOYMENT_MODE === 'hosted' && !['catalogue', 'datasets'].includes(params.operation)) {
+    return json({ error: 'Private and live results are unavailable in the hosted review browser' }, { status: 403 });
+  }
   const operations: Record<string, Operation> = { status: 'status', catalogue: 'catalogue', runs: 'runs', run: 'get_run', trace: 'get_trace',
     stories: 'stories', sources: 'sources', source: 'source', evidence: 'get_evidence', artifact: 'get_artifact',
     datasets: 'dataset_catalogue', 'workbench-job': 'get_workbench', 'workbench-history': 'list_workbench', profiles: 'runtime_profiles' };
@@ -24,6 +27,9 @@ export const GET: RequestHandler = async ({ params, url }) => {
 };
 
 export const POST: RequestHandler = async ({ params, request }) => {
+  if (process.env.LAB_DEPLOYMENT_MODE === 'hosted' && params.operation !== 'dataset-browse') {
+    return json({ error: 'Browser execution writes are reserved for a later release' }, { status: 403 });
+  }
   const operations: Record<string, Operation> = { chat: 'chat', runs: 'start_run', cancel: 'cancel_run', evaluate: 'evaluate_run',
     'dataset-browse': 'browse_personas', 'persona-sample': 'sample_personas', 'persona-lock': 'lock_personas',
     workbench: 'start_workbench', 'workbench-cancel': 'cancel_workbench', platform: 'platform_action' };

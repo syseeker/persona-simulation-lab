@@ -924,3 +924,30 @@ commit-linked digests are recorded after source publication. The Compose
 configuration parses with explicit state, UID/GID, token and source revision.
 All 756 baseline recording and historical files retain their original hashes.
 The declared application version remains 0.3.0 until all v1.0 backend gates pass.
+
+## H2 mounted data and capability configuration · 17 December 2026
+
+Both locally installed source distributions passed explicit validation without
+network access or inference: HF Singapore's two shards match the existing audit
+and total 148,000 rows; pinned NGC Singapore Extended matches its manifest,
+SHA-256 and full behavioural audit for 148,000 rows. The validator reports the
+HF licence and NGC licence URL but does not accept terms on behalf of an
+operator. Download remains an explicit single-source command, never a startup
+side effect.
+
+The final full Python run passed **865/865** in 75.44 seconds after adjusting
+the existing simulator/UserSim role spelling to the new USER endpoint contract.
+The web test suite passed **83/83**, Svelte diagnostics found zero errors and
+warnings, and a production build under `/review/persona-lab` passed. A
+temporary hosted web process returned HTTP 200 from its prefixed health route
+and HTTP 403 for five live/private browser routes, with zero backend requests.
+The guide and Metadata path tests for mounted recordings passed after correcting
+their repository-relative link mapping. Ruff, Compose parsing, diff whitespace,
+local Markdown and archive checks passed. The `/readyz` report intentionally
+returns 503 until the durable execution service exists, even if all operator
+settings are present; `/healthz` remains a liveness check.
+
+A local H2 backend review image then served the photography guide from a
+read-only recording mount outside the checkout, returned 503 from `/readyz` and
+validated both mounted sources through the packaged noninteractive script. It
+did not download data or start execution. The temporary container was removed.

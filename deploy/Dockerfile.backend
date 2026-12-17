@@ -10,6 +10,7 @@ COPY runtime-skills ./runtime-skills
 COPY integrations ./integrations
 COPY recordings ./recordings
 COPY docs ./docs
+COPY scripts/prepare_datasets.py scripts/inspect_personas.py scripts/install_ngc_personas.py ./scripts/
 RUN groupadd --gid 1000 lab && useradd --uid 1000 --gid lab --create-home lab && \
     mkdir -p /var/lib/persona-lab /tmp/persona-lab && chown lab:lab /var/lib/persona-lab /tmp/persona-lab
 ARG SOURCE_REVISION

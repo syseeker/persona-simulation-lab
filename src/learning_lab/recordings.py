@@ -9,9 +9,9 @@ import uuid
 from urllib.parse import quote
 
 from .guide_sources import _git, published_file_url, repository_url
-from .settings import ROOT
+from .settings import recordings_root
 
-PACKS = ROOT / "recordings"
+PACKS = recordings_root()
 SCENARIOS = ('photography', 'boardgames', 'dreamjob')
 
 

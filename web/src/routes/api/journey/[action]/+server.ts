@@ -12,6 +12,9 @@ const writes = new Set(['sample', 'start', 'cancel', 'recover']);
 const headers = { 'Cache-Control': 'no-store' };
 
 export const GET: RequestHandler = async ({ params, url }) => {
+  if (process.env.LAB_DEPLOYMENT_MODE === 'hosted' && !['presets', 'source', 'lesson', 'demo-persona', 'metadata', 'execution'].includes(params.action)) {
+    return json({ error: 'Live and private run inspection is unavailable in the hosted review browser' }, { status: 403, headers });
+  }
   if (!(params.action in reads)) return json({ error: 'Unknown read operation' }, { status: 404, headers });
   const args: Record<string, string> = { action: params.action };
   for (const key of url.searchParams.keys()) {
@@ -30,6 +33,9 @@ export const GET: RequestHandler = async ({ params, url }) => {
 };
 
 export const POST: RequestHandler = async ({ params, request, url }) => {
+  if (process.env.LAB_DEPLOYMENT_MODE === 'hosted') {
+    return json({ error: 'Browser simulation writes are reserved for v2.0' }, { status: 403, headers });
+  }
   if (!writes.has(params.action)) return json({ error: 'Unknown write operation' }, { status: 404, headers });
   const origin = request.headers.get('origin');
   if (origin && origin !== url.origin) return json({ error: 'Use the local application origin' }, { status: 403, headers });
