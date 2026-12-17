@@ -24,6 +24,8 @@ python-checks:
   script:
     - uv run --locked --extra hosted ruff check src tests scripts integrations
     - uv run --locked --extra hosted python -m pytest -q
+    # The archive records 0644 files; a restrictive runner checkout can create 0600 files.
+    - find docs/history/v0.2 -type f -exec chmod 0644 {} +
     - uv run --locked python scripts/check_docs.py
     - uv run --project integrations/helix --locked python integrations/helix/validate_agent.py
 
@@ -31,6 +33,11 @@ web-checks:
   stage: check
   tags: [os/linux, type/docker]
   image: node:22.21.1-bookworm-slim@sha256:25b3eb23a00590b7499f2a2ce939322727fcce1b15fdd69754fcd09536a3ae2c
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends curl git
+    - curl -LsSf https://astral.sh/uv/0.9.9/install.sh | sh
+    - export PATH="$HOME/.local/bin:$PATH"
+    - uv sync --locked
   script:
     - npm --prefix web ci
     - npm --prefix web run check
@@ -45,6 +52,8 @@ browser-checks:
   stage: check
   tags: [os/linux, type/docker]
   image: mcr.microsoft.com/playwright:v1.65.0-noble
+  variables:
+    LAB_REPOSITORY_URL: https://github.com/syseeker/persona-simulation-lab
   before_script:
     - apt-get update && apt-get install -y --no-install-recommends curl git
     - curl -LsSf https://astral.sh/uv/0.9.9/install.sh | sh

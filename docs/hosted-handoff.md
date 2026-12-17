@@ -55,9 +55,10 @@ For this handoff, verify the hosted URL and all three recorded lessons, their
 Metadata/evidence links, and profile browsing once the originals are mounted.
 Confirm that ordinary browser inspection creates no inference, deployment or
 job requests. Preserve the recordings and their manifest hashes; do not start
-jobs from the three fixed packs. Evan's team still needs an eligible company CI
-runner and registry to publish deployable image digests. The existing local
-image IDs are not pullable registry artifacts.
+jobs from the three fixed packs. Company CI checks now reach enabled instance
+runners using `os/linux` and `type/docker` tags. The release job remains manual;
+its Docker-in-Docker support and registry-pullable digests are still unverified.
+The existing local image IDs are not pullable registry artifacts.
 
 ## Inputs for deferred live execution
 

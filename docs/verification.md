@@ -1042,3 +1042,39 @@ confirmed all four tag lists and the manual release rule; `git diff --check`
 passed. The next company pipeline must still demonstrate actual runner pickup,
 checks and, separately, an approved image build. No model or scenario run was
 started for this CI change.
+
+Pipeline `91814238` at `dd949a9` established runner pickup and then failed all
+three check jobs. The user-provided job summaries report 870 passed and 2
+skipped Python tests followed by a v0.2 archive `Size or mode differs` error
+for `.agents/skills/persona-lab-coach/SKILL.md`; web reported 2 failures of
+83 tests; browser reported the three scenario evidence-link failures with 42
+passes and 12 skips. The summary does not include the web/browser assertion
+details. Local diagnosis reproduced the two web failures when `.venv/bin/python`
+was unavailable. The web CI job had installed Node but not Python. The browser
+job used the GitLab checkout as `remote.origin`, so its generated `blob` links
+targeted company GitLab while those tests require the published GitHub view.
+With the GitLab repository URL selected locally, the photography case
+reproduced the same test at line 41 and rejected all 25 artifact links at
+line 50; with the GitHub URL selected, all three scenario cases passed.
+All 173 archive entries have recorded mode `0644`; changing one copied file to
+`0600` reproduced the exact archive error, and restoring `0644` passed strict
+verification. That supports a restrictive CI checkout mode as the Python cause;
+the failed job summary does not expose its actual file mode.
+
+The corrective CI change installs the locked Python environment in web checks,
+sets the browser job's public evidence repository URL, and restores only the
+archived checkout file modes before the existing strict validator. It does not
+modify the archived source, relax validation, execute a scenario, or start an
+image release. A new company pipeline must confirm these fixes; the local
+diagnosis alone is not a CI pass.
+
+Local checks for the correction: CI YAML parsed with the four two-tag job lists,
+the new web setup commands and the browser's GitHub override; web unit tests
+passed 83/83; Svelte reported 0 errors and warnings; the three previously
+failing evidence-link browser cases passed with the override; the archive and
+offline documentation checks passed; and root and hosted-prefix production
+builds both passed sequentially. A deliberately copied archive with one
+`0600` file failed at the same entry and passed after normalizing all 173
+entries to `0644`. The two builds were initially launched concurrently during
+local verification and collided in their shared output directory; rerunning
+them sequentially passed. No scenario execution or model call was made.
