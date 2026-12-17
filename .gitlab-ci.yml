@@ -34,7 +34,7 @@ web-checks:
   tags: [os/linux, type/docker]
   image: node:22.21.1-bookworm-slim@sha256:25b3eb23a00590b7499f2a2ce939322727fcce1b15fdd69754fcd09536a3ae2c
   before_script:
-    - apt-get update && apt-get install -y --no-install-recommends curl git
+    - apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git
     - curl -LsSf https://astral.sh/uv/0.9.9/install.sh | sh
     - export PATH="$HOME/.local/bin:$PATH"
     - uv sync --locked

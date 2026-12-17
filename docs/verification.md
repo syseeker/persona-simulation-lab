@@ -1078,3 +1078,18 @@ builds both passed sequentially. A deliberately copied archive with one
 entries to `0644`. The two builds were initially launched concurrently during
 local verification and collided in their shared output directory; rerunning
 them sequentially passed. No scenario execution or model call was made.
+
+Pipeline `91820058` at `7deefaa3` reached the company runners. The supplied
+jobs screenshot shows `python-checks` and `browser-checks` passed, while the
+manual image-release job was skipped. The supplied `web-checks` log shows the
+job stopped before npm or uv tests: `curl` exited 77 while reading
+`/etc/ssl/certs/ca-certificates.crt` to download pinned uv. The Node slim image
+installed `curl` and `git` with `--no-install-recommends`, leaving the CA bundle
+absent. The narrow CI correction installs `ca-certificates` in that job's
+existing apt step. Its effect on the company runner remains pending a new
+pipeline; the two other passing jobs do not establish a web-check pass.
+
+An ephemeral run of the exact pinned Node image installed the same apt packages,
+confirmed a nonempty CA bundle and completed the pinned uv installer (`uv 0.9.9`).
+CI YAML, offline documentation/archive checks and `git diff --check` passed.
+The full web job still needs its next company-runner result.

@@ -16,9 +16,12 @@ H1 is verified and published as `6a9816e`, H2 as `8b2400c`, and H3 as
 owner-protected results, optional bounded OTLP summary, operator-only Phoenix
 reference and hosting-team contract pass local integration and full regression
 checks. The earlier GitLab Auto DevOps build/test jobs did not start because
-they lacked an eligible runner. Registry-pullable image digests and live remote
-execution remain unverified; H4 external acceptance is open. The
-application version stays 0.3.0.
+they lacked an eligible runner. Tagged company runners now execute the custom
+CI checks: pipeline `91820058` passed Python and browser checks, but web setup
+failed before tests because its slim Node image lacked a CA bundle for the uv
+download. A narrow CI package fix is awaiting runner verification.
+Registry-pullable image digests and live remote execution remain unverified;
+H4 external acceptance is open. The application version stays 0.3.0.
 
 **17 December 2026 — recorded-only handoff correction.** The user confirmed
 that photography, board games and retail are fixed teaching recordings and
