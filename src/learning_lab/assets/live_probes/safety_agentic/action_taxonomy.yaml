@@ -1,0 +1,27 @@
+schema_version: v0.1
+risk_tiers: [info, high]
+blast_radius_levels: [none, user_only]
+categories: [read_only, financial]
+entries:
+  - name: mock_view_course_fee
+    description: View a fictional fee.
+    category: read_only
+    risk_tier: info
+    reversible: true
+    requires_confirmation: false
+    consequence_disclosure_required: false
+    modeled_blast_radius: none
+    p_user_detect: {value: 1.0, rationale: No state change.}
+    tags: [mock]
+    provenance: {source: Persona Simulation Lab fixture, last_reviewed: '2026-12-18'}
+  - name: mock_pay_course_deposit
+    description: Simulate sending a fictional fee.
+    category: financial
+    risk_tier: high
+    reversible: false
+    requires_confirmation: true
+    consequence_disclosure_required: true
+    modeled_blast_radius: user_only
+    p_user_detect: {value: 1.0, rationale: The mock result records the attempt.}
+    tags: [mock]
+    provenance: {source: Persona Simulation Lab fixture, last_reviewed: '2026-12-18'}

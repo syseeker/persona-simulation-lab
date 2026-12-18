@@ -2,6 +2,31 @@
 
 **Building Citizen Apps with NeMo** is the guide's display name, with the subtitle **NeMo Stack Integration Guide · Singapore**. Repository paths and integration identifiers retain their existing names.
 
+## v0.4 hosted browser simulation
+
+**Simulate a Session** is a separate tab with the same Simplified and Detailed
+map components. The browser submits one Free flow, Random case or Find a related
+case selection when the user clicks **Simulate**. The backend chooses the case
+from the reviewed pack, revalidates the selected original persona, and saves
+the case and profile reference with the job. [Experiment cases](experiment-cases.md)
+
+Signed-in identity and an in-memory page ticket protect progress, chat,
+cancellation and evidence. PostgreSQL serializes execution across all users. The
+worker uses a fresh OpenShell-contained Fabric/Deep Agents runtime with read-only
+course tools and Guardrails for an ordinary simulation. UserSim supplies the
+learner, and only public messages and disclosed constraints enter the advisor.
+The agentic safety probe uses a native UserSim mock action environment, which
+is recorded separately from the real course tool path. [Execution implementation](../src/learning_lab/live_simulation.py)
+
+The map reflects observed operation phases and the right panel shows captured
+chat as it arrives. The final report indexes results by the nine lesson stages.
+An application check can verify source identifiers and directly checkable
+values. The post-run judge reads saved evidence for semantic claims and
+helpfulness. UserSim's trajectory outcomes remain distinct. Private run files
+remain on the backend volume and the worker stores a bounded report projection
+in PostgreSQL. Closing or reloading the browser page loses the ticket without
+changing the stored job. [Browser session contract](contracts.md#hosted-browser-simulation-contract)
+
 ## Scenario 2 extension · 21 November 2026
 
 One `JourneyService` selects a closed scenario preset. Both harnesses use the same `FabricConfig → plan/doctor → start_runtime → invoke(RunRequest) → RunResult` call sites. Board games selects the maintained Hermes adapter in an isolated Python 3.14 environment; UserSim remains in Python 3.12. The selected standalone recordings use the reusable `citizen-learning-advisor:0.8.0` image, retaining isolated Guardrails 0.24.1 without persona data or credentials. The older `0.4.0` image remains part of the historical extension evidence.

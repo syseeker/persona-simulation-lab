@@ -9,7 +9,7 @@
   import {integrationNodes,matchesPreviousDefaultLayout} from './integrationLayout';
   import {flowAppearance,type FlowKind} from './flowAppearance';
   import {routeConnections,absoluteRectangles,rectanglesOverlap,type RoutedLink} from './orthogonalRouter';
-  import { components, componentById, operationById, componentTitle, componentUsed, simpleBlocks, edgesFor, preset, hostCallerPosition } from './lessonArchitecture';
+  import { components, componentById, operationById, componentTitle, componentUsed, simpleBlocks, edgesFor, preset, hostCallerPosition, isLiveMap } from './lessonArchitecture';
   import {conceptOperations} from './teaching/selection';
 
   let { applicationOnly=false,managedCondition=false,detailed=false, scenarioId='photography', active=[], focused=false, search='', labels=true, selected=null, oninspect=()=>{} }:
@@ -23,7 +23,7 @@
   let viewport=$state<Viewport>({x:20,y:20,zoom:.8});
   let width=$state(0),height=$state(0),mounted=$state(false);
   let restoredViewport=false,currentView='';
-  const storagePrefix='persona-lab-guide-wireframe:integration-map:v2:';
+  const storagePrefix=$derived(isLiveMap(scenarioId)?'persona-lab-live:integration-map:v1:':'persona-lab-guide-wireframe:integration-map:v2:');
   const inspect=(component:string,operation?:string)=>oninspect(component,operation);
 
   function updateEmphasis(options:{detail:boolean;scenario:string;operations:string[];focus:boolean;query:string;labels:boolean;selection:string|null}) {
@@ -46,8 +46,8 @@
       const text=`${title} ${members.map(m=>componentTitle(m,options.scenario)).join(' ')} ${operations.map(o=>o.title).join(' ')}`.toLocaleLowerCase();
       let badge='';
       const recorded=['photography','boardgames','dreamjob'].includes(options.scenario);
-      if(!used)badge='Not used in this preset';
-      else if(!recorded&&['designer','routing','guardrails','helix','platform'].includes(node.id))badge='Planned · no scenario evidence';
+      if(!used)badge=isLiveMap(options.scenario)?'Not used in this run':'Not used in this preset';
+      else if(!recorded&&!isLiveMap(options.scenario)&&['designer','routing','guardrails','helix','platform'].includes(node.id))badge='Planned · no scenario evidence';
       else if(node.id==='harness')badge='Selected harness';
       return {...node,data:{title,kind:simple?.kind||component.kind,subtitle:simple?.purpose,
         modules,active:options.focus&&isActive,dim:(!!query&&!text.includes(query))||(options.focus&&!isActive),

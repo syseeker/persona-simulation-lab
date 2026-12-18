@@ -1,8 +1,9 @@
 # Hosted foundation and laptop operation
 
-The hosted foundation is being delivered for v1.0 developer review. The complete
-browser **Simulate a Session** workflow is reserved for v2.0. Existing curated
-recordings remain historical execution evidence, not hosted-backend acceptance.
+The hosted foundation supplies the deployment inputs for v0.4 **Simulate a
+Session**. The browser route and hosting acceptance are described in the
+[v0.4 handoff](hosted-handoff.md#v04-browser-simulation-handoff). The curated
+recordings remain historical execution evidence.
 The hosting team owns Kubernetes integration; this repository supplies images,
 configuration and service contracts, not Helm charts or cluster credentials.
 
@@ -129,7 +130,8 @@ inputs fails. The fixed scenario spec names `scenario_id`, `source`, `source_id`
 and `original_sha256`. The server caps model calls at the lower of 120 and
 `LAB_HOSTED_MAX_MODEL_CALLS`. Submissions require both
 `LAB_ALLOW_DEVELOPER_JOBS=1` and the verified owner's hash in the private
-`developers` allowlist. Ordinary browser execution routes stay disabled.
+`developers` allowlist. The hosted legacy browser routes stay disabled. V0.4
+browser starts use the dedicated [live simulation contract](contracts.md#hosted-browser-simulation-contract).
 Owners can use `GET /v1/jobs`, `GET /v1/jobs/{id}`,
 `GET /v1/jobs/{id}/result`, `GET /v1/jobs/{id}/artifacts`,
 `GET /v1/jobs/{id}/artifacts/{artifact_id}` and
@@ -175,8 +177,10 @@ private artifact root. `GET /v1/jobs/{id}/result` assembles those saved records
 for the verified owner; `GET /v1/jobs/{id}/artifacts` lists bounded files and
 `GET /v1/jobs/{id}/artifacts/{artifact_id}` opens one. An unrelated verified
 identity gets 404 for each route, even if it knows a run ID or artifact ID.
-The public guide and hosted web server do not proxy these private responses.
-The full browser simulation and private-result workflow is reserved for v2.0.
+The browser simulation has a separate page-scoped status and evidence contract.
+The worker stores its final bounded evidence in `lab_jobs.live_evidence` and
+keeps its detailed artifacts on the private run volume. The developer job
+listing does not include these browser runs.
 
 `LAB_OTLP_TRACES_URL` is optional and disabled when unset. When configured with
 an HTTPS collector URL ending `/v1/traces`, the worker posts **one metadata-only

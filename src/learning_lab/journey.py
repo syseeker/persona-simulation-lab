@@ -177,7 +177,7 @@ class JourneyService:
 
     async def readiness(self):
         load_environment()
-        if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted':
+        if os.getenv('LAB_DEPLOYMENT_MODE') in {'hosted', 'local-simulation'}:
             from .settings import role_endpoint
             native = await native_readiness()
             roles = {}
@@ -292,6 +292,14 @@ class JourneyService:
         write_json(folder / 'run.json', state)
         self.tasks[run_id] = asyncio.create_task(self._execute(state, lock))
         return self.get(run_id)
+
+    async def start_hosted_job(self, data, *, run_id, max_model_calls):
+        if data.get('scenario_id') == 'live':
+            from .live_simulation import start_live
+
+            return await start_live(self, {key: value for key, value in data.items() if key != 'request'},
+                                    run_id=run_id, max_model_calls=max_model_calls)
+        return await self.start(data, run_id=run_id, max_model_calls=max_model_calls)
 
     async def _execute(self, state, lock):
         run_id = state['run_id']
@@ -536,14 +544,21 @@ class JourneyService:
         else:
             if state['owner_pid'] != os.getpid():
                 raise ValueError('The recorded owner is alive; do not steal its workload')
-        native = NativeSandbox(run_id, self.folder(run_id) / state['episode_id'], None,
-                               catalogue=self.folder(run_id) / 'catalogue-snapshot.json')
-        identity = native.folder / 'sandbox-identity.json'
-        if identity.is_file():
-            native.identity = json.loads(identity.read_text())
-            if native.identity.get('name'):
-                native.name = native.identity['name']
-        await native.cleanup_native()
+        folder = self.folder(run_id)
+        episode = folder / state['episode_id']
+        identity = episode / 'sandbox-identity.json'
+        # Live OpenShell writes its intended identity before requesting a sandbox.
+        # Mock tools and earlier failures therefore have no native work to recover.
+        needs_native_cleanup = state.get('kind') != 'live' or (
+            identity.is_file() and not state.get('cleanup_confirmed')
+        )
+        if needs_native_cleanup:
+            native = NativeSandbox(run_id, episode, None, catalogue=folder / 'catalogue-snapshot.json')
+            if identity.is_file():
+                native.identity = json.loads(identity.read_text())
+                if native.identity.get('name'):
+                    native.name = native.identity['name']
+            await native.cleanup_native()
         for other_id in state.get('comparison_conditions', []):
             other = NativeSandbox(other_id, self.folder(run_id) / 'comparisons' / str(uuid.UUID(other_id)) / 'runtime', None,
                                   catalogue=self.folder(run_id) / 'catalogue-snapshot.json', scenario_id='dreamjob')

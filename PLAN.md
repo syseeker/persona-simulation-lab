@@ -2,6 +2,41 @@
 
 ## Authority and current state
 
+**18 December 2026 · Active delivery · v0.4 browser simulation.** The first
+milestone is a complete [local browser simulation](docs/local-simulation.md)
+using an original Nemotron Persona SG profile and a fresh UserSim session.
+Evan's team owns the subsequent `sa-gps` deployment and can reuse the same
+worker and browser API. The three fixed recordings and their Integration Map
+lessons remain separate. The application release number stays at `0.3.0`
+until a fresh signed-in `sa-gps` run verifies the shared deployment.
+
+- **Prepare experiments offline.** The [Python generator](scripts/generate_experiments.py)
+  drafts situations (S), learner behaviours (L) and advisor strategies (A) with
+  the configured design model. The script validates the references to registered
+  probes (R). Each case binds to an original persona (P) at simulation start.
+  Review cases offline and publish a versioned pack. The authored starter pack
+  includes cases across eight probe types and has a [review index](docs/experiment-cases.md).
+- **Run a session.** A single **Simulate** button resolves the selected radio
+  option, Free flow, Random case or Find a related case, and submits one job.
+  The hosted worker executes one simulation at a time while signed-in teammates
+  configure and queue their own sessions independently. Use a default of three
+  public turns with a ceiling of ten. Case preparation and evidence inspection do
+  not start a run. Payment and enrolment actions in the agentic probe use a mock.
+- **Inspect what happened.** Display progress, chat and an automatic report with
+  the nine steps as an evidence index. Keep deterministic checks, the evidence
+  judge, and UserSim's native outcomes separately attributable. Browser access
+  lasts for the page that started the session. Retain run state and the safe
+  report projection in PostgreSQL, and retain private detailed artifacts in the
+  run store for backend inspection and recovery.
+- **Verify locally and hand over.** Exercise selection, probe paths, cancellation,
+  owner isolation, report failure and the page lifetime boundary. Verify a
+  native run through the local browser, including its evidence and cleanup.
+  Provide Evan's team with the [hosting contract](docs/hosted-handoff.md) and
+  configuration placeholders for the later shared deployment. Keep issue #1
+  open for signed-in browser acceptance.
+
+## Previous hosted checkpoints · historical
+
 **17 December 2026 — H1–H4, Local implementation verified; external acceptance open: v1.0 hosted foundation.** The user
 approved a working remote execution backend while reserving the complete
 browser **Simulate a Session** workflow for v2.0. Preserve the recorded guide,

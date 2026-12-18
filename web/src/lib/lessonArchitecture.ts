@@ -320,8 +320,19 @@ export const componentById = Object.fromEntries(components.map(c => [c.id,c]));
 export const operationById = Object.fromEntries(components.flatMap(c => c.operations.map(o => [o.id,{...o,component:c.id}])));
 export const lessonIds = stages.map(s=>s.id) as LessonId[];
 export const scenarioIds = scenarios.map(s=>s.id) as ScenarioId[];
-export function preset(id:string) { return scenarios.find(s=>s.id===id)!.preset; }
+export const liveMapId = 'live-session';
+export const liveMockMapId = 'live-mock-session';
+const livePreset = {
+  persona: 'Original Singapore persona', harness: 'deepagents', designer: false,
+  routing: 'fixed', guardrails: true, helix: false, execution: 'standalone',
+  baseline: 'Live session', constraints: 'Selected case', lesson: 'Follow the current run'
+} satisfies (typeof scenarios)[number]['preset'];
+const liveMockPreset = {...livePreset, guardrails:false};
+const mockComponents = new Set(['personas','situation','usersim','gateway','litellm','records','checks']);
+export function isLiveMap(id:string) { return id===liveMapId || id===liveMockMapId; }
+export function preset(id:string) { return id===liveMapId ? livePreset : id===liveMockMapId ? liveMockPreset : scenarios.find(s=>s.id===id)!.preset; }
 export function componentUsed(id:string, scenario:string) {
+  if(scenario===liveMockMapId)return mockComponents.has(id);
   const p=preset(scenario);
   return id==='designer' ? p.designer : id==='routing' ? p.routing==='switchyard' : id==='guardrails' ? p.guardrails : ['helix','platform'].includes(id) ? p.helix : true;
 }
@@ -448,6 +459,7 @@ export const architectureEdges:ArchitectureEdge[]=[
 export function edgesFor(scenario:string) {
   const p=preset(scenario);
   return architectureEdges.filter(e=>(!e.guard||p.guardrails)&&(!e.routed||p.routing==='switchyard')&&(!e.managed||p.helix)
+    && (scenario!==liveMockMapId || (mockComponents.has(e.source)&&mockComponents.has(e.target)))
     && !(p.guardrails&&['learner-advisor','advisor-learner'].includes(e.id)));
 }
 

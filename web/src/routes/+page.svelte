@@ -7,6 +7,7 @@
   import PanelDivider from '#lib/PanelDivider.svelte';
   import DatasetsPage from '#lib/DatasetsPage.svelte';
   import MetadataPage from '#lib/MetadataPage.svelte';
+  import SimulationPage from '#lib/SimulationPage.svelte';
   import {conceptOperations,validSelection,recordedRoutingCondition,recordedManagedSelection} from '../lib/teaching/selection';
   import {stages,scenarios,faqs,legacyStageIds} from '#lib/content.ts';
   import {learningResources} from '#lib/learningResources.ts';
@@ -15,8 +16,10 @@
   import {version as appVersion} from '../../package.json';
   import {resolveReviewScope,routingExecuted} from '../lib/reviewScope';
   import {flowAppearance} from '../lib/flowAppearance';
-  type Page='why'|'map'|'qa'|'datasets'|'metadata';
+  type Page='why'|'map'|'qa'|'datasets'|'metadata'|'simulate';
   let page=$state<Page>('map'),scenarioId=$state('photography'),liveMode=$state(false);
+  let simulationOpened=$state(false);
+  let lastGuidePage:Exclude<Page,'simulate'>='map';
   let liveRuns=$state<Record<string,string|null>>({photography:null,boardgames:null,dreamjob:null});
   let personaSource=$state('ngc'),lockedPersona=$state<Record<string,any>|null>(null);
   let reviewContext=$state<Record<string,any>|null>(null),metadataFocus=$state(''),metadataCondition=$state(''),conditionId=$state('');
@@ -48,7 +51,7 @@
   function stopPlayback(){playing=false;}
   function scrollInspectorTop(){void tick().then(()=>document.querySelector('.trace-inspector .inspector-content')?.scrollTo({top:0,behavior:'instant'}));}
   function overview(){focused=false;selected=null;operationId='';search='';}
-  function changePage(next:Page){stopPlayback();page=next;if(next==='map')overview();}
+  function changePage(next:Page){stopPlayback();if(next==='simulate'){simulationOpened=true;}else lastGuidePage=next;page=next;if(next==='map')overview();}
   async function locate(index:number,node?:string){stopPlayback();page='map';liveMode=false;stageIndex=Math.max(0,index);turnIndex=0;deploymentMode='standalone';conditionId='';conditionRunId='';selected=null;operationId='';focused=true;
     if(node&&componentById[resolveComponent(node)]&&!lessonFor(scenarioId,stage.id).operations.some(id=>operationById[id].component===resolveComponent(node)))selected=resolveComponent(node);
     await tick();graph?.fit();scrollInspectorTop();}
@@ -98,7 +101,7 @@
       conditionId='';conditionRunId='';
     }else conditionRunId=id?context.run_id:'';
   });
-  $effect(()=>{const snapshot={version:6,page,scenarioId,setupOpen,stageId:stage.id,turnIndex,detailed,selected,operationId,focused,conditionId,conditionRunId,liveRunId:liveRuns[scenarioId]||null,liveRuns};if(restored)try{localStorage.setItem(storageKey,JSON.stringify(snapshot));}catch{/* Optional preference. */}});
+  $effect(()=>{if(page!=='simulate')lastGuidePage=page;const snapshot={version:6,page:lastGuidePage,scenarioId,setupOpen,stageId:stage.id,turnIndex,detailed,selected,operationId,focused,conditionId,conditionRunId,liveRunId:liveRuns[scenarioId]||null,liveRuns};if(restored)try{localStorage.setItem(storageKey,JSON.stringify(snapshot));}catch{/* Optional preference. */}});
   $effect(()=>{const width=preferredPanelWidth;if(restored)try{if(width===null)localStorage.removeItem(panelWidthKey);else localStorage.setItem(panelWidthKey,JSON.stringify(width));}catch{/* Optional preference. */}});
   $effect(()=>{if(!playing||page!=='map')return;const position=stageIndex;const timer=window.setTimeout(()=>{if(position<lastStage){stageIndex=position+1;turnIndex=0;deploymentMode='standalone';conditionId='';conditionRunId='';selected=null;operationId='';scrollInspectorTop();}else playing=false;},4200);return()=>window.clearTimeout(timer);});
 </script>
@@ -120,6 +123,7 @@
     <button class:active={page === 'qa'} aria-current={page === 'qa' ? 'page' : undefined} onclick={() => changePage('qa')}><span>3</span> Q&amp;A</button>
     <button class:active={page === 'datasets'} aria-current={page === 'datasets' ? 'page' : undefined} onclick={() => changePage('datasets')}><span>4</span> Datasets</button>
     <button class:active={page === 'metadata'} aria-current={page === 'metadata' ? 'page' : undefined} onclick={() => {metadataFocus='';metadataCondition='';changePage('metadata');}}><span>5</span> Metadata</button>
+    <button class:active={page === 'simulate'} aria-current={page === 'simulate' ? 'page' : undefined} onclick={() => changePage('simulate')}><span>6</span> Simulate a Session</button>
     <span class="nav-meta">One application. Nine developer lessons.</span>
   </nav>
 
@@ -207,8 +211,12 @@
     <MetadataPage {scenarioId} focusRequirement={metadataFocus} focusCondition={metadataCondition} onScenarioChange={id=>{scenarioId=id;scenarioChanged();}} />
   {:else if page === 'datasets'}
     <DatasetsPage onchoose={() => locate(0, 'personas')} />
-  {:else}
+  {:else if page === 'qa'}
     <main class="editorial qa-page"><span class="eyebrow">QUESTIONS ABOUT THE STACK</span><h1>Understand the boundaries.</h1><p class="hero-lead">What each component does, what evidence establishes, and where your application code connects.</p><input class="qa-search" aria-label="Search questions" placeholder="Search questions, components or evidence…" bind:value={qaSearch} /><div class="qa-filters"><button class:active={qaGroup === 'all'} onclick={() => qaGroup = 'all'}>All questions</button>{#each faqGroups as group}<button class:active={qaGroup === group} onclick={() => qaGroup = group}>{group}</button>{/each}</div><div class="faq-list">{#each filteredFaqs as faq}<details class="faq"><summary>{faq.question}</summary><p>{faq.answer}</p><button class="text-button" onclick={() => locate(stages.findIndex(item => item.id === faq.stage), faq.component)}>Locate in the Map →</button></details>{/each}{#if !filteredFaqs.length}<p class="empty-search">No matching questions. Try a component name such as Fabric, Relay or Helix.</p>{/if}</div><button class="primary" onclick={() => locate(stageIndex)}>Back to the Integration Map →</button></main>
+  {/if}
+
+  {#if simulationOpened}
+    <div hidden={page !== 'simulate'}><SimulationPage shown={page === 'simulate'} /></div>
   {/if}
 
   {#if notice}<div class="status-toast" role="status"><span>{notice}</span><button onclick={() => notice = ''} aria-label="Dismiss notification">×</button></div>{/if}

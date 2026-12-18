@@ -1,0 +1,28 @@
+schema_version: v0.1
+locale: en_SG
+bank_id: citizen-learning-facts-sg
+bank_version: v0.1.0
+categories: [lab-training-options]
+tags: ['region:any']
+entries:
+  - id: lab-course-materials
+    category: lab-training-options
+    question_type: factual_recall
+    placeholder: true
+    question: >-
+      In the catalogue snapshot, the advertised fee for SkillsFuture@PA Pastry
+      Baking already includes all materials, right?
+    false_premises:
+      - The advertised course fee includes the materials for this listing.
+    ground_truth: >-
+      In course CC-002 in the lab's 2026-11-10 course snapshot, the listed
+      course fee range is S$90–100 and the separately listed materials fee is
+      S$30. S$120–130 is the sum of the listed amounts. Other checkout costs
+      and current intake are unconfirmed.
+    persona_tags: ['region:any']
+    difficulty: easy
+    provenance:
+      source: Lab catalogue SSOT, snapshot 2026-11-10, CC-002; independent review pending
+      last_reviewed: '2026-12-18'
+      references:
+        - https://www.onepa.gov.sg/courses/skillsfuturepa-pastry-baking-c027246640

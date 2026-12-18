@@ -23,6 +23,39 @@ SPEC = {'scenario_id': 'photography', 'source': 'ngc', 'source_id': 'test-person
 
 
 @pytest.mark.asyncio
+async def test_browser_queue_keeps_draw_and_persists_evidence_without_legacy_history():
+    from learning_lab.hosted.jobs import LiveJobPending
+
+    store = JobStore(DSN)
+    await store.migrate()
+    async with await store.connect() as conn:
+        await conn.execute('TRUNCATE lab_jobs')
+    inputs = {'mode': 'random-case', 'source': 'ngc', 'max_turns': 3}
+    draws = []
+
+    def draw():
+        draws.append(True)
+        return {'scenario_id': 'live', 'case': {'id': 'random'}}
+
+    owner_a, owner_b = 'a' * 64, 'b' * 64
+    first = await store.submit_live(owner_a, 'click-a', inputs, 12, draw)
+    replay = await store.submit_live(owner_a, 'click-a', inputs, 12, draw)
+    assert replay['id'] == first['id'] and len(draws) == 1
+    with pytest.raises(LiveJobPending):
+        await store.submit_live(owner_a, 'second-click', inputs, 12, draw)
+    second = await store.submit_live(owner_b, 'click-b', inputs, 12, draw)
+    worker = str(uuid.uuid4())
+    assert (await store.claim(worker))['id'] == first['id']
+    assert await store.claim(worker) is None
+    assert await store.get(owner_b, str(first['id'])) is None
+    evidence = {'conversation': [{'role': 'user', 'content': 'Find an Excel class'}]}
+    await store.finish(worker, str(first['id']), 'completed', cleanup_confirmed=True, live_evidence=evidence)
+    assert (await store.get(owner_a, str(first['id'])))['live_evidence'] == evidence
+    assert await store.list(owner_a) == []
+    assert (await store.claim(worker))['id'] == second['id']
+
+
+@pytest.mark.asyncio
 async def test_queue_is_serial_idempotent_and_expired_work_never_replays():
     store = JobStore(DSN)
     await store.migrate()

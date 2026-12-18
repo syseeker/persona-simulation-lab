@@ -24,13 +24,24 @@ class ExecutionWorker:
         if refresh:
             try:
                 report = await self.service.readiness()
+                native_image = bool(report['native']['image'])
                 self.report = {'ready': bool(report['ready']),
                                'roles': report.get('roles', {}),
                                'datasets': {item['source']: item['ready'] for item in report.get('datasets', [])},
                                'gateway': bool(report['native']['gateway']),
-                               'image_digest_pinned': bool(report['native']['image'])}
+                               'image_digest_pinned': native_image and os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted'}
+                roles = self.report['roles']
+                checks = {
+                    'OpenShell gateway': self.report['gateway'],
+                    'advisor image': native_image,
+                    'model roles': all(roles.get(role) for role in ('assistant', 'user', 'judge', 'summary', 'evaluation')),
+                    'original persona dataset': any(self.report['datasets'].values()),
+                }
+                self.report['browser_missing'] = [label for label, ready in checks.items() if not ready]
+                self.report['browser_ready'] = not self.report['browser_missing']
             except Exception as exc:
                 self.report = {'ready': False, 'reason': type(exc).__name__}
+        self.report['browser_live'] = True
         await self.store.announce(self.identity, self.report)
 
     async def _heartbeat(self, job_id: str, task: asyncio.Task):
@@ -65,6 +76,19 @@ class ExecutionWorker:
 
     async def execute(self, row: dict):
         job_id = str(row['id'])
+
+        async def finish(status, *, cleanup_confirmed, error_code=None):
+            options = {'cleanup_confirmed': cleanup_confirmed, 'error_code': error_code}
+            if row.get('scenario_id') == 'live':
+                from learning_lab.live_report import evidence_snapshot
+
+                try:
+                    state = self.service.get(job_id)
+                except (OSError, ValueError, KeyError):
+                    state = {}
+                options['live_evidence'] = evidence_snapshot(self.service.folder(job_id), state, row['spec']['case'])
+            return await self.store.finish(self.identity, job_id, status, **options)
+
         if row['status'] == 'recovering':
             try:
                 if not (self.service.folder(job_id) / 'run.json').is_file():
@@ -77,16 +101,16 @@ class ExecutionWorker:
                     result_status, cleanup = 'interrupted', bool(state['cleanup_confirmed'])
             except Exception:
                 result_status, cleanup = 'recovery_required', False
-            finished = await self.store.finish(self.identity, job_id, result_status, cleanup_confirmed=cleanup,
-                                               error_code=None if cleanup else 'native_cleanup_unconfirmed')
+            finished = await finish(result_status, cleanup_confirmed=cleanup,
+                                    error_code=None if cleanup else 'native_cleanup_unconfirmed')
             await self.record_export(job_id, finished)
             return
         if row['cancel_requested']:
-            finished = await self.store.finish(self.identity, job_id, 'cancelled', cleanup_confirmed=True)
+            finished = await finish('cancelled', cleanup_confirmed=True)
             await self.record_export(job_id, finished)
             return
         try:
-            await self.service.start(row['spec'], run_id=job_id, max_model_calls=row['max_model_calls'])
+            await self.service.start_hosted_job(row['spec'], run_id=job_id, max_model_calls=row['max_model_calls'])
             execution = self.service.tasks[job_id]
             monitor = asyncio.create_task(self._heartbeat(job_id, execution))
             try:
@@ -97,8 +121,8 @@ class ExecutionWorker:
             state = self.service.get(job_id)
             cleanup = bool(state['cleanup_confirmed'])
             status = state['status'] if cleanup else 'recovery_required'
-            finished = await self.store.finish(self.identity, job_id, status, cleanup_confirmed=cleanup,
-                                               error_code='run_failed' if status == 'failed' else None)
+            finished = await finish(status, cleanup_confirmed=cleanup,
+                                    error_code='run_failed' if status == 'failed' else None)
             await self.record_export(job_id, finished)
         except Exception as exc:
             # A failed readiness check can end before a run exists. An acquired
@@ -106,10 +130,8 @@ class ExecutionWorker:
             run_file = self.service.folder(job_id) / 'run.json'
             guard = self.service.active.is_file()
             uncertain = run_file.is_file() or guard
-            finished = await self.store.finish(self.identity, job_id,
-                                               'recovery_required' if uncertain else 'failed',
-                                               cleanup_confirmed=not uncertain,
-                                               error_code=type(exc).__name__[:100])
+            finished = await finish('recovery_required' if uncertain else 'failed',
+                                    cleanup_confirmed=not uncertain, error_code=type(exc).__name__[:100])
             await self.record_export(job_id, finished)
 
     async def run(self, *, once=False):
@@ -143,8 +165,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--once', action='store_true', help='Claim at most one queued or recovery job')
     args = parser.parse_args()
-    if os.getenv('LAB_DEPLOYMENT_MODE') != 'hosted':
-        parser.error('The hosted worker requires LAB_DEPLOYMENT_MODE=hosted')
+    if os.getenv('LAB_DEPLOYMENT_MODE') not in {'hosted', 'local-simulation'}:
+        parser.error('Choose LAB_DEPLOYMENT_MODE=hosted or local-simulation')
     worker = ExecutionWorker(JobStore())
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)

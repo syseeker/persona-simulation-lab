@@ -1,6 +1,7 @@
 """PostgreSQL-backed private jobs with a conservative, globally serial queue."""
 from __future__ import annotations
 
+import asyncio
 from datetime import datetime
 import json
 import uuid
@@ -32,6 +33,7 @@ CREATE TABLE IF NOT EXISTS lab_jobs (
     UNIQUE(owner_id, request_key)
 );
 CREATE INDEX IF NOT EXISTS lab_jobs_queue ON lab_jobs(status, created_at, id);
+ALTER TABLE lab_jobs ADD COLUMN IF NOT EXISTS live_evidence jsonb;
 CREATE TABLE IF NOT EXISTS lab_worker_state (
     id uuid PRIMARY KEY,
     seen_at timestamptz NOT NULL DEFAULT now(),
@@ -49,6 +51,10 @@ def utc(value):
 def public(row: dict) -> dict:
     return {key: utc(row.get(key)) for key in ('id', 'scenario_id', 'status', 'cancel_requested',
             'created_at', 'started_at', 'ended_at', 'error_code', 'cleanup_confirmed', 'max_model_calls')}
+
+
+class LiveJobPending(ValueError):
+    """One account already owns an unfinished browser simulation."""
 
 
 class JobStore:
@@ -110,9 +116,32 @@ class JobStore:
             result = await conn.execute('SELECT * FROM lab_jobs WHERE id=%s AND owner_id=%s', (identity, owner))
             return await result.fetchone()
 
+    async def submit_live(self, owner: str, request_key: str, request: dict, max_calls: int, prepare):
+        """Draw and lock a case once for this click, even when the HTTP response is lost."""
+        async with await self.connect() as conn, conn.transaction():
+            await conn.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))', (owner,))
+            existing = await conn.execute('SELECT * FROM lab_jobs WHERE owner_id=%s AND request_key=%s',
+                                          (owner, request_key))
+            row = await existing.fetchone()
+            if row is not None:
+                if (row['scenario_id'] != 'live' or row['spec'].get('request') != request
+                        or row['max_model_calls'] != max_calls):
+                    raise ValueError('This click already belongs to a different request')
+                return row
+            pending = await conn.execute("""SELECT 1 FROM lab_jobs WHERE owner_id=%s AND scenario_id='live'
+                AND status IN ('queued','running','recovering','recovery_pending','recovery_required') LIMIT 1""",
+                (owner,))
+            if await pending.fetchone():
+                raise LiveJobPending('This account already has a queued or active simulation')
+            spec = await asyncio.to_thread(prepare)
+            result = await conn.execute("""INSERT INTO lab_jobs(id, owner_id, request_key, scenario_id, spec,
+                max_model_calls, status) VALUES (%s, %s, %s, 'live', %s, %s, 'queued') RETURNING *""",
+                (str(uuid.uuid4()), owner, request_key, json.dumps({**spec, 'request': request}), max_calls))
+            return await result.fetchone()
+
     async def list(self, owner: str):
         async with await self.connect() as conn:
-            result = await conn.execute('SELECT * FROM lab_jobs WHERE owner_id=%s ORDER BY created_at DESC LIMIT 50',
+            result = await conn.execute("SELECT * FROM lab_jobs WHERE owner_id=%s AND scenario_id <> 'live' ORDER BY created_at DESC LIMIT 50",
                                         (owner,))
             return [public(row) for row in await result.fetchall()]
 
@@ -122,7 +151,8 @@ class JobStore:
             result = await conn.execute(
                 """UPDATE lab_jobs SET cancel_requested=true,
                    status=CASE WHEN status='queued' THEN 'cancelled' ELSE status END,
-                   ended_at=CASE WHEN status='queued' THEN now() ELSE ended_at END
+                   ended_at=CASE WHEN status='queued' THEN now() ELSE ended_at END,
+                   cleanup_confirmed=CASE WHEN status='queued' AND scenario_id='live' THEN true ELSE cleanup_confirmed END
                    WHERE id=%s AND owner_id=%s AND status IN ('queued','running') RETURNING *""",
                 (identity, owner))
             row = await result.fetchone()
@@ -134,6 +164,15 @@ class JobStore:
             result = await conn.execute(
                 """UPDATE lab_jobs SET status='recovery_pending' WHERE id=%s AND owner_id=%s
                    AND status='recovery_required' RETURNING *""", (identity, owner))
+            row = await result.fetchone()
+            return public(row) if row else None
+
+    async def request_live_recovery(self, job_id: str):
+        identity = str(uuid.UUID(job_id))
+        async with await self.connect() as conn:
+            result = await conn.execute("""UPDATE lab_jobs SET status='recovery_pending',
+                cancel_requested=true WHERE id=%s AND scenario_id='live' AND status='recovery_required' RETURNING *""",
+                (identity,))
             row = await result.fetchone()
             return public(row) if row else None
 
@@ -175,14 +214,16 @@ class JobStore:
             return await result.fetchone()
 
     async def finish(self, worker_id: str, job_id: str, status: str, *, cleanup_confirmed: bool,
-                     error_code: str | None = None):
+                     error_code: str | None = None, live_evidence: dict | None = None):
         if status not in {'completed', 'failed', 'cancelled', 'interrupted', 'recovery_required'}:
             raise ValueError('Unknown terminal job state')
         async with await self.connect() as conn:
             result = await conn.execute("""UPDATE lab_jobs SET status=%s, ended_at=now(),
-                cleanup_confirmed=%s, error_code=%s, lease_owner=NULL, lease_until=NULL
+                cleanup_confirmed=%s, error_code=%s, lease_owner=NULL, lease_until=NULL,
+                live_evidence=COALESCE(%s::jsonb, live_evidence)
                 WHERE id=%s AND lease_owner=%s AND status IN ('running','recovering') RETURNING *""",
-                (status, cleanup_confirmed, error_code, job_id, worker_id))
+                (status, cleanup_confirmed, error_code, json.dumps(live_evidence) if live_evidence is not None else None,
+                 job_id, worker_id))
             return await result.fetchone()
 
     async def recover_expired(self):

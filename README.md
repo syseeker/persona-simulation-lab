@@ -17,19 +17,18 @@ Singapore learning and community activities are the concrete example. Isolated S
 
 ## Current review gate
 
-The [v1.0 hosted delivery contract](docs/hosting.md) is under implementation.
-The [hosting-team handoff](docs/hosted-handoff.md) lists images, platform inputs
-and verification steps.
-Hosted pages keep recorded lessons and dataset browsing available while browser
-simulation writes stay disabled. The complete hosted **Simulate a Session**
-workflow is reserved for v2.0; this checkout continues to declare v0.3.0 until
-the remote backend acceptance checks pass.
+V0.4 adds **Simulate a Session**, starting with [local laptop setup](docs/local-simulation.md).
+Select an original Singapore persona, start a fresh conversation and inspect the
+saved evidence before closing the page. Case generation and review happen
+offline. Evan's team owns the later `sa-gps` rollout, which requires an enabled
+worker and verified platform identity. The application version remains `0.3.0`
+pending hosted acceptance. [Case index](docs/experiment-cases.md) · [Hosting-team handoff](docs/hosted-handoff.md#v04-browser-simulation-handoff)
 
 The [master plan and delivery ledger](PLAN.md) track the verified scenario recordings and developer review of the [teaching UX revision](docs/ux-review-spec.md) and [scenario-aware artifact inventory](docs/configuration-evidence-inventory.md). The redesigned teaching panel and Metadata tab are implemented with separate, complete capture packs for all three selected demos. Developer review of the resulting UI, code, configuration and evidence remains the next gate. Chat summaries do not replace the saved detailed specifications.
 
-The Integration Guide runs in this checkout's **SvelteKit application**. It has five tabs: **Why NeMo Stack**, **Integration Map**, **Q&A**, **Datasets** and **Metadata**. Datasets retains **Data schema** and the read-only **Explore profiles** browser for installed HF and Singapore NGC originals. The default is **Trace a Request → Find a photography class**. One scenario selector supplies a fixed preset; its summary can be collapsed to focus on the walkthrough. The nine-step process chart uses an alternating timeline with three phase bands without horizontal scrolling.
+The Integration Guide runs in this checkout's **SvelteKit application**. Its five teaching tabs are **Why NeMo Stack**, **Integration Map**, **Q&A**, **Datasets** and **Metadata**. **Simulate a Session** is the sixth tab. Datasets retains **Data schema** and the read-only **Explore profiles** browser for installed HF and Singapore NGC originals. The default is **Trace a Request → Find a photography class**. One scenario selector supplies a fixed preset; its summary can be collapsed to focus on the walkthrough. The nine-step process chart uses an alternating timeline with three phase bands without horizontal scrolling.
 
-**All three scenarios have their own execution evidence.** Trace uses one explicitly selected recording per scenario, never a latest-run fallback. Missing evidence remains unavailable. **Simulate a Session** opens prerequisites, original-persona selection and a separate start action. Photography runs one UserSim turn with Fabric/Deep Agents; board games runs two with Fabric/Hermes and native Guardrails. Retail learning adds three public turns, source-seeded Designer generation with a completed native profiling report, native Helix evaluation/jobs, verified MiniMax/Mistral fixed/routed comparisons and a separate Helix-managed OpenShell session. Its salary-only second reply is an application clarification with zero advisor inference; native Fabric runs on public turns 1 and 3. Earlier Gemma/GLM failures and separate Nemotron diagnostics remain distinct historical evidence. Playback and inspection start no inference. See the [selected demos and capture coverage](docs/configuration-evidence-inventory.md#current-demos-and-location-keys) and [dated verification](docs/verification.md).
+**All three scenarios have their own execution evidence.** Trace uses one explicitly selected recording per scenario, never a latest-run fallback. Missing evidence remains unavailable. The photography recording has one UserSim turn with Fabric/Deep Agents. Board games has two with Fabric/Hermes and native Guardrails. Retail learning adds three public turns, source-seeded Designer generation with a completed native profiling report, native Helix evaluation/jobs, verified MiniMax/Mistral fixed/routed comparisons and a separate Helix-managed OpenShell session. Its salary-only second reply is an application clarification with zero advisor inference; native Fabric runs on public turns 1 and 3. Earlier Gemma/GLM failures and separate Nemotron diagnostics remain distinct historical evidence. Playback and inspection start no inference. See the [selected demos and capture coverage](docs/configuration-evidence-inventory.md#current-demos-and-location-keys) and [dated verification](docs/verification.md).
 
 The three presets teach distinct lessons:
 

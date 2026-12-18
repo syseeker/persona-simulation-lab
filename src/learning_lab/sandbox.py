@@ -34,7 +34,7 @@ def native_environment() -> dict:
                'OPENSHELL_GATEWAY', 'OPENSHELL_GATEWAY_ENDPOINT', 'OPENSHELL_WORKSPACE',
                'OPENSHELL_LOCAL_TLS_DIR', 'OPENSHELL_OIDC_CLIENT_ID', 'OPENSHELL_OIDC_CLIENT_SECRET'}
     env = {key: value for key, value in os.environ.items() if key in allowed}
-    if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted' and os.getenv('LAB_OPENSHELL_GATEWAY_URL'):
+    if os.getenv('LAB_DEPLOYMENT_MODE') in {'hosted', 'local-simulation'} and os.getenv('LAB_OPENSHELL_GATEWAY_URL'):
         from .runtime_profiles import public_endpoint
         env.setdefault('OPENSHELL_GATEWAY_ENDPOINT', public_endpoint(os.environ['LAB_OPENSHELL_GATEWAY_URL']))
     local = Path(os.getenv('LAB_OPENSHELL_STATE_DIR', str(ROOT / '.private/openshell')))
@@ -79,7 +79,9 @@ async def native_readiness() -> dict:
         result['gateway'] = code == 0
         if code:
             result['reason'] = sanitize(error[:400])
-        if os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted':
+        if (os.getenv('LAB_DEPLOYMENT_MODE') == 'hosted'
+                or (os.getenv('LAB_DEPLOYMENT_MODE') == 'local-simulation'
+                    and os.getenv('LAB_OPENSHELL_GATEWAY_URL'))):
             # The remote gateway pulls the approved image. This host has no Docker socket.
             result['image'] = bool(re.fullmatch(r'[^\s]+@sha256:[a-f0-9]{64}', result['image_name']))
             if not result['image']:
@@ -94,15 +96,20 @@ async def native_readiness() -> dict:
 
 class NativeSandbox:
     def __init__(self, run_id: str, folder: Path, gateway, *, catalogue: Path,
-                 scenario_id='photography', harness='deepagents', model_route='fixed', model=None):
+                 scenario_id='photography', harness='deepagents', model_route='fixed', model=None,
+                 advisor_instructions: str | None = None):
         if str(uuid.UUID(run_id)) != run_id:
             raise ValueError('A canonical run identity is required')
         self.run_id, self.folder, self.gateway, self.catalogue = run_id, folder, gateway, catalogue
-        if (scenario_id, harness) not in {('photography', 'deepagents'), ('boardgames', 'hermes'), ('dreamjob', 'deepagents')}:
+        if (scenario_id, harness) not in {('photography', 'deepagents'), ('boardgames', 'hermes'),
+                                         ('dreamjob', 'deepagents'), ('live', 'deepagents')}:
             raise ValueError('Choose an implemented scenario/harness preset')
         if model_route not in {'fixed', 'switchyard'}:
             raise ValueError('Unknown model route')
         self.scenario_id, self.harness, self.model_route = scenario_id, harness, model_route
+        if advisor_instructions is not None and (scenario_id != 'live' or len(advisor_instructions) > 2000):
+            raise ValueError('Advisor instructions require the bounded live runtime')
+        self.advisor_instructions = advisor_instructions
         self.requested_model = model
         # OpenShell 0.1.6 permits at most 19 characters. Full identity remains
         # in the mandatory ownership label and persisted receipt.
@@ -115,6 +122,7 @@ class NativeSandbox:
         self.thread_id = None
         self.closing = False
         self.image_verified = False
+        self.creation_requested = False
         self.creation_uncertain = False
         self.invocation_count = 0
 
@@ -142,6 +150,7 @@ class NativeSandbox:
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/:@-]{0,250}', image):
             raise ValueError('Choose a configured container image, not a filesystem path')
         self.event('creation_requested', image=image)
+        self.creation_requested = True
         try:
             creation = asyncio.create_task(self.cli('sandbox', 'create', '--name', self.name, '--from', image,
                            '--policy', str(policy), '--detach', '--no-tty', '--no-auto-providers',
@@ -173,7 +182,7 @@ class NativeSandbox:
             await self.probe_boundary()
             self.stderr = (self.folder / 'sandbox-stderr.log').open('ab')
             self.process = await asyncio.create_subprocess_exec(str(self.binary), 'sandbox', 'exec', self.name,
-                '--no-tty', '--no-login-shell', '--timeout', '3600' if self.scenario_id == 'dreamjob' else '900', '--',
+                '--no-tty', '--no-login-shell', '--timeout', '3600' if self.scenario_id in {'dreamjob', 'live'} else '900', '--',
                 '/opt/lab/.venv/bin/python', '-u', '-m', 'learning_lab.sandbox_runtime',
                 env=self.env, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                 stderr=self.stderr, limit=4 * 1024 * 1024)
@@ -182,7 +191,8 @@ class NativeSandbox:
             from .settings import model_id
             receipt = await self.request('init', catalogue=raw_catalogue,
                         catalogue_sha256=hashlib.sha256(raw_catalogue.encode()).hexdigest(), model=self.requested_model or model_id(),
-                        scenario_id=self.scenario_id, harness=self.harness, model_route=self.model_route)
+                        scenario_id=self.scenario_id, harness=self.harness, model_route=self.model_route,
+                        **({'advisor_instructions': self.advisor_instructions} if self.scenario_id == 'live' else {}))
             manifest = receipt.get('image_manifest', {})
             required = ['src/learning_lab/' + name for name in (
                 'fabric_target.py', 'sandbox_runtime.py', 'inference.py', 'course_mcp.py',
@@ -193,6 +203,8 @@ class NativeSandbox:
                              'integrations/guardrails/config.yml', 'integrations/guardrails/rails.co']
             if self.scenario_id == 'dreamjob':
                 required += ['src/learning_lab/retail_policy.py', 'src/learning_lab/retail_responses.py']
+            if self.scenario_id == 'live':
+                required.append('src/learning_lab/learning_rules.py')
             if manifest.get('version') != 1 or any(
                 manifest.get('files', {}).get(relative) != hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
                 for relative in required
@@ -300,7 +312,8 @@ class NativeSandbox:
     async def reply(self, message, preferences):
         self.gateway.tool_rounds = 0
         self.invocation_count += 1
-        return await self.request('invoke', message=message, preferences=preferences.model_dump(mode='json'))
+        return await self.request('invoke', message=message,
+                                  preferences=preferences.model_dump(mode='json') if preferences is not None else None)
 
     async def probe_boundary(self, python='/opt/lab/.venv/bin/python'):
         script = '''import json,errno,socket

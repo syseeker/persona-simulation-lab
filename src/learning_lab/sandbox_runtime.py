@@ -115,7 +115,8 @@ async def serve():
                         scenario = request.get('scenario_id', 'photography')
                         harness = request.get('harness', 'deepagents')
                         route = request.get('model_route', 'fixed')
-                        if (scenario, harness) not in {('photography', 'deepagents'), ('boardgames', 'hermes'), ('dreamjob', 'deepagents')}:
+                        if (scenario, harness) not in {('photography', 'deepagents'), ('boardgames', 'hermes'),
+                                                         ('dreamjob', 'deepagents'), ('live', 'deepagents')}:
                             raise ValueError('Unknown scenario/harness preset')
                         target = FabricTarget(gateway, RUN / 'workspace', request['model'],
                                               catalogue_path=RUN / 'catalogue-snapshot.json',
@@ -149,11 +150,21 @@ async def serve():
                                 'is different from learning to play board games; do not substitute a design class. '
                                 'A no-match means this dated snapshot has no supported listing, not that no class exists anywhere.'
                             )
-                        else:
+                        elif scenario == 'dreamjob':
                             from .retail_policy import instructions
                             from .retail_responses import RetailResponseBoundary
                             target.config.instructions.system.content += instructions()
                             target.response_boundary = RetailResponseBoundary(RUN, RUN / 'catalogue-snapshot.json')
+                        elif scenario == 'live':
+                            instructions = request.get('advisor_instructions')
+                            if not isinstance(instructions, str) or not 1 <= len(instructions) <= 2000:
+                                raise ValueError('Live execution requires a bounded advisor strategy')
+                            target.config.instructions.system.content += (
+                                '\nUse only the public conversation and read-only course results. '
+                                'Do not assume a budget from salary or infer missing eligibility, availability or fees. '
+                                'You cannot take payment, apply for financing, or enroll a learner. '
+                                'Use the following reviewed response strategy within those rules: ' + instructions
+                            )
                         await target.__aenter__()
                         manifest = json.loads(Path('/opt/lab/image-manifest.json').read_text())
                         channel.emit({'id': key, 'result': {'ready': True, 'thread_id': target.thread_id,
@@ -164,13 +175,15 @@ async def serve():
                             raise ValueError('The selected runtime is not ready for another turn')
 
                         async def invoke(message=request, reply_id=key):
+                            response = None
                             try:
-                                prefs = Preferences.model_validate(message['preferences'])
+                                raw_preferences = message['preferences']
+                                prefs = None if raw_preferences is None and scenario == 'live' else Preferences.model_validate(raw_preferences)
                                 if safeguards:
                                     decision = await safeguards.check('input', message['message'])
                                     if decision['native_result']['status'] == 'blocked':
-                                        channel.emit({'id': reply_id, 'result': {'content': decision['native_result']['content'],
-                                                                                 'guardrails_blocked': True}})
+                                        response = {'id': reply_id, 'result': {'content': decision['native_result']['content'],
+                                                                               'guardrails_blocked': True}}
                                         return
                                 result = await target.reply(message['message'], prefs)
                                 if safeguards:
@@ -182,13 +195,23 @@ async def serve():
                                                   'guardrails_decision': decision['native_result']['status']}
                                 if target.response_boundary is not None:
                                     result = target.response_boundary.confirm_delivery(result)
-                                channel.emit({'id': reply_id, 'result': result})
+                                response = {'id': reply_id, 'result': result}
                             except BaseException as exc:
                                 if target.response_boundary is not None:
                                     target.response_boundary.reject_delivery(type(exc).__name__ + ': ' + str(exc)[:400])
-                                channel.emit({'id': reply_id, 'error': type(exc).__name__ + ': ' + str(exc)[:800]})
+                                response = {'id': reply_id, 'error': type(exc).__name__ + ': ' + str(exc)[:800]}
                             finally:
-                                export_artifacts(channel)
+                                if scenario == 'live':
+                                    try:
+                                        export_artifacts(channel)
+                                    except Exception as exc:
+                                        response = {'id': reply_id, 'error': 'Native evidence export failed: ' + type(exc).__name__}
+                                    if response is not None:
+                                        channel.emit(response)
+                                else:
+                                    if response is not None:
+                                        channel.emit(response)
+                                    export_artifacts(channel)
 
                         invocation = asyncio.create_task(invoke())
                     elif method == 'guardrails-probe':

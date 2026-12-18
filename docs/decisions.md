@@ -1,5 +1,22 @@
 # Architecture Decisions
 
+## 18 December 2026 · Prepare experiments offline and expose one private live session
+
+V0.4 brings live simulation to the hosted app. The new tab accepts one of
+three ways to choose a case when the user starts. The generator stays offline
+and produces reviewable S, L and A case dimensions wired to registered probes.
+The browser binds an approved case or user goal to one original Singapore
+persona. Preserve UserSim's native outcome alongside report checks of actual
+advisor replies. [Experiment cases](experiment-cases.md)
+
+Each signed-in teammate owns the job they submit. The shared worker runs one
+simulation at a time and the browser holds only a page-scoped ticket to its own
+run. Persist evidence for backend review and recovery. Closing a page therefore
+ends the user's access to that report while leaving the stored run inspectable
+by an operator. The dedicated launch route is opt-in and requires platform
+identity verification. This supersedes the earlier deferral of all browser
+execution. [Hosted handoff](hosted-handoff.md#v04-browser-simulation-handoff)
+
 ## 17 December 2026: Keep hosted data and model configuration explicit
 
 The hosted backend reads datasets and curated recordings from operator-selected

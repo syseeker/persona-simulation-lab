@@ -1,5 +1,28 @@
 # Verification Record
 
+## v0.4 local browser milestone · 18 December 2026
+
+The local launcher brought up the app, the private HTTP backend, a separate
+worker and persistent PostgreSQL 17.7 on loopback. Both installed Singapore
+persona distributions were readable. The existing LiteLLM proxy and OpenShell
+gateway were reachable, and the dedicated advisor image built from the current
+runtime sources.
+
+- Chromium opened the recorded Integration Map and the new simulation tab,
+  selected an original profile and enabled the single **Simulate** button. The
+  browser made zero start requests during selection. The local endpoint
+  rejected a missing origin, a foreign origin and a mismatched Host header.
+- The browser regression run passed 49 tests with 12 opt-in tests skipped.
+  The 83 web unit tests, root and prefixed builds, Svelte checks, Ruff,
+  documentation checks and the 173-file source archive passed.
+- The PostgreSQL suite passed 900 Python tests before the local launcher
+  checks were added. A focused follow-up passed 28 tests including the
+  loopback-only identity, probe lifecycles, scoring and private evidence.
+
+These checks include scripted UserSim episodes. The fresh model-backed local
+browser check and signed-in `sa-gps` acceptance are tracked separately.
+[Local setup](local-simulation.md) · [Hosting handoff](hosted-handoff.md)
+
 ## Recorded-guide handoff clarification · 17 December 2026
 
 Read [company GitLab issue #1](https://gitlab-master.nvidia.com/boonpingl/persona-simulation-lab/-/issues/1)

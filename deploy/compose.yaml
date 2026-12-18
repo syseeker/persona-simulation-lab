@@ -13,6 +13,7 @@ services:
       ORIGIN: ${LAB_PUBLIC_ORIGIN:-http://127.0.0.1:8088}
       LAB_BACKEND_URL: http://backend:8081
       LAB_BACKEND_TOKEN_FILE: /run/secrets/backend-token
+      LAB_LIVE_IDENTITY_HEADER: ${LAB_LIVE_IDENTITY_HEADER:-authorization}
       LAB_DEPLOYMENT_MODE: hosted
     secrets: [backend-token]
     read_only: true
@@ -40,6 +41,7 @@ services:
       LAB_DEVELOPER_OWNERS_FILE: /run/identity/developers
       LAB_OPERATOR_OWNERS_FILE: /run/identity/operators
       LAB_ALLOW_DEVELOPER_JOBS: ${LAB_ALLOW_DEVELOPER_JOBS:-0}
+      LAB_ENABLE_BROWSER_SIMULATION: ${LAB_ENABLE_BROWSER_SIMULATION:-0}
       LAB_HOSTED_MAX_MODEL_CALLS: ${LAB_HOSTED_MAX_MODEL_CALLS:-120}
       LAB_OTLP_TRACES_URL: ${LAB_OTLP_TRACES_URL:-}
       LAB_PHOENIX_BASE_URL: ${LAB_PHOENIX_BASE_URL:-}

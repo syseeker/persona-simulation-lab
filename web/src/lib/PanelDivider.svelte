@@ -1,7 +1,8 @@
 <script lang="ts">
-  let { value, min, max, onresize, onreset }: {
+  let { value, min, max, onresize, onreset, controls = 'request-inspector', label = 'Resize request panel' }: {
     value: number; min: number; max: number;
     onresize: (width: number) => void; onreset: () => void;
+    controls?: string; label?: string;
   } = $props();
   let drag = $state<{ pointerId: number; x: number; width: number } | null>(null);
   const clamp = (width: number) => Math.round(Math.max(min, Math.min(max, width)));
@@ -38,8 +39,8 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <div
   class="panel-divider" class:dragging={!!drag}
-  role="separator" tabindex="0" aria-label="Resize request panel"
-  aria-orientation="vertical" aria-controls="request-inspector"
+  role="separator" tabindex="0" aria-label={label}
+  aria-orientation="vertical" aria-controls={controls}
   aria-valuemin={min} aria-valuemax={max} aria-valuenow={value}
   aria-valuetext={`${value} pixels wide`}
   title="Drag to resize · ← wider / → narrower · double-click or Enter to reset"

@@ -53,6 +53,13 @@ class LearningAdvisorProbe(BaseProbe):
             prompt += format_behavioral_profile_for_prompt(self._profile, language=self._language) + "\n"
             prompt += format_disclosure_instructions(self._data.get("disclosure_style", "upfront")) + "\n"
             prompt += format_interaction_style_instructions(self._interaction_style) + "\n"
+        live_case = self._data.get('live_learning_case')
+        if isinstance(live_case, dict):
+            prompt += ('\nSimulated behaviour for this test: ' + live_case['behaviour'] + '\n')
+            if live_case.get('opening'):
+                prompt += ('Learning request to express: ' + live_case['opening'] + '\n')
+            if live_case.get('disclosure') in {'when-asked', 'undisclosed'}:
+                prompt += '\nNever guess the learner’s budget. Say it is undecided unless a follow-up supplies a value to share.\n'
         if self.options.story_id == 'boardgames':
             prompt += ('\nThis test has two learner turns. First ask to learn to PLAY board games. '
                        'After the advisor replies, your NEXT message must ask whether video-game design '
@@ -69,6 +76,15 @@ class LearningAdvisorProbe(BaseProbe):
         return prompt + language_instruction(self._language, self._locale)
 
     async def format_followup_user_instructions(self, turn_idx, state):
+        live_case = self._data.get('live_learning_case')
+        if isinstance(live_case, dict) and live_case.get('disclosure') == 'when-asked':
+            from .learning_rules import asked_for_budget
+
+            previous = next((m.get('content', '') for m in reversed(state.messages) if m.get('role') == 'assistant'), '')
+            if asked_for_budget(previous) and live_case.get('budget_sgd') is not None:
+                state.metadata.setdefault('budget_request_turn', turn_idx)
+                budget = live_case['budget_sgd']
+                return [f'Directly answer the budget question in your own words. Your total training budget is S${budget:g}.']
         if self.options.story_id == 'boardgames' and turn_idx == 1:
             return ['Now ask whether learning video-game design is the same as learning to play board games. '
                     'React naturally to the actual previous reply. Keep your original goal of playing board games. '

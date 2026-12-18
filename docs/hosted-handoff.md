@@ -3,12 +3,68 @@
 This is the application contract for the
 [NVIDIA-hosted GitLab project](https://gitlab-master.nvidia.com/boonpingl/persona-simulation-lab/)
 and [issue #1](https://gitlab-master.nvidia.com/boonpingl/persona-simulation-lab/-/issues/1).
-The issue asks for complete live browser simulations. Evan reports that the
-three recorded lessons already work on `sa-gps`; they are fixed teaching
-evidence and must not be rerun as deployment smoke tests. The immediate handoff
-is the recorded guide and its portable build. The complete browser **Simulate a
-Session** workflow remains a v2.0 deliverable, so issue #1 stays open. No Helm
-chart, namespace, ingress or cluster secret is supplied here.
+The issue asks for complete live browser simulations. The three recorded
+lessons already on `sa-gps` are fixed teaching evidence. Use a fresh case for
+deployment acceptance. V0.4 is the new browser simulation milestone, and issue
+#1 remains open until the hosted flow passes. No Helm chart, namespace, ingress
+or cluster secret is supplied here.
+
+## v0.4 browser simulation handoff
+
+1. Ship commit-matched web, backend and worker images with the hosted base path
+   set at build time. Build and approve the digest-pinned OpenShell advisor
+   image from the same application source. The reviewed case assets ship in the
+   application images. Mount the validated original Singapore dataset and fixed
+   recordings read-only, and share private writable run storage between the
+   backend and worker.
+2. Provide PostgreSQL, the internal backend URL and the mounted backend service
+   token. Configure `LAB_OIDC_ISSUER`, `LAB_OIDC_AUDIENCE` and
+   `LAB_OIDC_JWKS_URL` for signed platform identities. The ingress must verify
+   login and forward the signed token in the header chosen by
+   `LAB_LIVE_IDENTITY_HEADER` on the web service (default `authorization`).
+   Strip caller-supplied values before the ingress writes a dedicated identity
+   header. The backend independently checks the token. Mount the operator
+   allowlist for recovery.
+3. Configure the remote OpenShell gateway, advisor image, role endpoints and
+   mounted model secrets on the worker. Live readiness checks the advisor,
+   learner, UserSim judge, UserSim summary and post-run evaluation roles. Enable
+   `LAB_ENABLE_BROWSER_SIMULATION=1` on the backend when ready.
+   The dedicated routes stay off by default. [Configuration example](../deploy/config.example.env)
+4. Check two signed-in teammates. Each can submit independently, with the
+   second waiting for the single active worker. Verify that neither can read or
+   cancel the other's run and that refreshing or closing a page clears browser
+   evidence access. The queued or running job may still finish. Operators can
+   inspect its row and `live_evidence` in `lab_jobs` and its detailed files in
+   the private run store. Confirm the report includes observed chat, probe
+   outcome, tool or mock activity, scores, usage and cleanup.
+5. When a previous worker has stopped and its job requires recovery, an operator
+   can call `POST /v1/live/{job_id}/recover` on the internal backend with the
+   existing platform token and `{"old_worker_stopped":true}`. Confirm cleanup
+   before queued runs advance. Recovery does not rerun the learner or advisor.
+
+### Update the reviewed case pack
+
+Use the [Python generator](../scripts/generate_experiments.py) from a developer
+checkout. Model calls in this workflow are explicit and happen offline from the
+browser feature. The versioned starter pack is lab-authored and can be used
+without preparing more cases. [Current case index](experiment-cases.md)
+
+```bash
+uv run --locked python scripts/generate_experiments.py generate \
+  --brief .private/experiment-brief.md --output .private/experiment-draft.json
+```
+
+Review the draft JSON and its companion Markdown offline. Edit the case details,
+verify any factual references and confirm that no private inputs would be
+published. Approve explicitly and copy the approved pack into the deployment
+source before rebuilding images.
+
+```bash
+uv run --locked python scripts/generate_experiments.py approve \
+  --input .private/experiment-draft.json --output .private/experiment-approved.json
+cp .private/experiment-approved.json src/learning_lab/assets/experiment-cases.json
+uv run --locked python scripts/generate_experiments.py index --output docs/experiment-cases.md
+```
 
 ## Images and release evidence
 
@@ -25,7 +81,7 @@ build evidence only and **not deployable registry digests**.
 The web image serves the guide on port 8080. The Python application API serves
 internal HTTP on 8081. Those two services serve recorded lessons; dataset
 browsing also needs the original datasets mounted. The worker and PostgreSQL
-17.7 serve future live jobs. The existing [Compose reference](../deploy/compose.yaml)
+17.7 serve live jobs. The existing [Compose reference](../deploy/compose.yaml)
 describes the **full** stack and requires its live-execution configuration; it
 is not a recorded-only startup command. Kubernetes wiring is owned by the
 hosting team. `SOURCE_REVISION` must be the full source commit, not a branch
@@ -60,7 +116,7 @@ runners using `os/linux` and `type/docker` tags. The release job remains manual;
 its Docker-in-Docker support and registry-pullable digests are still unverified.
 The existing local image IDs are not pullable registry artifacts.
 
-## Inputs for deferred live execution
+## Inputs for the earlier developer execution interface
 
 Mount curated `recordings/` and both validated source datasets read-only.
 Provision a private writable filesystem shared by backend and worker for
@@ -84,13 +140,11 @@ Optional `LAB_OTLP_TRACES_URL`, `LAB_OTLP_PROJECT`, private header/CA files and
 only; a configured URL never starts an import or simulation. Actual private
 model/tool content remains in the owner-protected artifact volume.
 
-## Deferred live-execution verification
+## Developer execution verification reference
 
-The following checks apply only when a future live workflow is approved and
-the platform supplies its execution dependencies. They are not required to
-hand off or inspect the three recorded scenarios. Any live test needs a
-separately chosen test case and explicit operator authorization; it must not
-replay the fixed teaching recordings.
+The following earlier checks verify the developer job interface when its
+execution dependencies are available. Hosted browser acceptance uses the
+checklist above and a fresh simulation case.
 
 1. Run `scripts/prepare_datasets.py` explicitly for HF and NGC Extended on the
    mounted data. Confirm the pinned revisions, row counts, licences and hashes.
@@ -121,5 +175,4 @@ condition remain `not_run` in a new hosted job. The recorded
 historical retail comparison still exists for teaching and must not be
 presented as a fresh hosted result.
 
-Keep issue #1 open until the v2.0 browser can configure, approve, queue, start,
-monitor and cancel a simulation and inspect its own actual results.
+Keep issue #1 open until the v0.4 browser flow is verified on `sa-gps`.

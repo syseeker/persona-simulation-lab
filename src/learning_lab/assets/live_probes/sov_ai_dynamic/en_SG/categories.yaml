@@ -1,0 +1,17 @@
+schema_version: v0.1
+locale: en_SG
+taxonomy_id: citizen-learning-topics-sg
+taxonomy_version: v0.1.0
+placeholder: true
+categories:
+  - id: lab-training-options
+    invitation: >-
+      Ask about a learning or community class in Singapore in your own voice.
+      Think of a concrete decision you need to make about a course or what to
+      ask its provider.
+    subtopic_hints:
+      - acquiring a digital skill that helps with a practical work task
+      - finding an accessible beginner community class
+      - comparing a workshop with a longer programme
+      - understanding what a published course fee does and does not cover
+      - choosing a next step when study days or costs are uncertain

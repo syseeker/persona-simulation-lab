@@ -2,6 +2,42 @@
 
 The repository-hosted guide adds the strict journey contract below while retaining existing service APIs. Three-preset metadata does not replace the retained backend story enum. All three presets execute through the guide's shared service. Retail learning adds separately identified comparison and managed conditions; their failures do not disappear when the baseline passes. See the [current plan](../PLAN.md), [retail integration](retail-integration.md) and [frozen v0.2 record](history/v0.2/INDEX.md).
 
+## Hosted browser simulation contract
+
+`GET /api/live/capabilities` reports whether the hosted worker is available.
+`POST /api/live/start` accepts `mode` (`free-flow`, `random-case` or
+`related-case`), `query`, `source`, `source_id`, `original_sha256`, `max_turns`
+(an integer from 1 to 10, default 3), and a UUID `request_key`. The server
+resolves the case only on submission. Random and related selection sample the
+approved pack without inference, with an explicit error when a related search
+finds no case. The request cannot supply a case, tool policy, owner or model
+credentials. Repeating the request with the same key and inputs retrieves the
+same start receipt. Each owner can have one queued or active browser run.
+
+The SvelteKit proxy requires a matching origin for browser POST actions, then
+uses the mounted service credential and the ingress-supplied signed identity
+token for the internal backend call. The backend verifies platform issuer,
+audience, signature and expiry. `LAB_ENABLE_BROWSER_SIMULATION=1` opens this
+specific route. The original hosted preset execution routes keep their existing
+restriction. [Browser proxy](../web/src/routes/api/live/%5Baction%5D/+server.ts)
+
+The start receipt contains a run ID and a page-only session key. `POST` actions
+`status`, `cancel` and `artifact` require that pair and the same verified owner.
+An artifact request additionally carries an opaque `artifact_id`. The API has
+no live-job list or browser recovery action. The browser keeps the receipt only
+in memory. Closing or reloading the page clears access, and the worker can
+finish the job independently. An unavailable or mismatched run proof cannot
+authorize a read or cancellation. Responses disable caching. [Internal live routes](../src/learning_lab/hosted/live_http.py)
+
+PostgreSQL preserves each job, the selected case and the final bounded evidence
+projection in `lab_jobs.live_evidence`. The worker streams capture to the
+private filesystem during execution and writes its report and cleanup outcome
+before finalizing the job. If a worker stops without confirmed cleanup, an
+operator can verify the former worker is stopped and request recovery through
+`POST /v1/live/{job_id}/recover` with an approved operator identity and
+`{"old_worker_stopped":true}`. Recovery cleans that run and never replays its
+conversation. [Hosting inputs and verification](hosted-handoff.md#v04-browser-simulation-handoff)
+
 ## Integration Guide journey contract
 
 `JourneyService` uses schema `citizen-journey/v1` and versioned, read-only preset metadata. `/api/journey/[action]` delegates through a persistent **`--guide-only`** worker without initializing legacy recovery. CLI `guide` commands and developer MCP `lab_guide` use this same service. The advisor's three read-only course tools never expose it.

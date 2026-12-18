@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hmac
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -13,13 +14,18 @@ from learning_lab.catalogue import all_courses
 from learning_lab.datasets import DatasetQuery, browse_personas, dataset_catalogue, persona_facets
 from learning_lab.journey import JourneyService
 from learning_lab.settings import artifact_root, cache_root, data_root, model_id, recordings_root, role_endpoint, run_root
-from learning_lab.hosted.identity import IdentityVerifier, listed_owner
+from learning_lab.hosted.identity import Identity, IdentityVerifier, listed_owner, owner_id
 from learning_lab.runtime_profiles import public_endpoint
 
 TOKEN_KEY = web.AppKey('service_token', str)
 GUIDE_KEY = web.AppKey('guide', JourneyService)
 IDENTITY_KEY = web.AppKey('identity', IdentityVerifier)
 JOBS_KEY = web.AppKey('jobs', object)
+LOCAL_MODE = 'local-simulation'
+
+
+def local_simulation() -> bool:
+    return os.getenv('LAB_DEPLOYMENT_MODE') == LOCAL_MODE
 
 
 def service_token() -> str:
@@ -113,7 +119,7 @@ def capabilities() -> dict:
 
 async def ready(request: web.Request):
     report = capabilities()
-    report['identity_configured'] = request.app[IDENTITY_KEY].configured
+    report['identity_configured'] = local_simulation() or request.app[IDENTITY_KEY].configured
     report['database_connected'] = False
     report['worker'] = None
     if JOBS_KEY in request.app:
@@ -126,8 +132,10 @@ async def ready(request: web.Request):
             pass
     worker = report['worker'] or {}
     report['worker_roles'] = worker.get('roles', {})
-    report['execution_ready'] = bool(report['identity_configured'] and report['database_connected']
-        and worker.get('ready') and worker.get('gateway') and worker.get('image_digest_pinned'))
+    execution_ready = worker.get('browser_ready') if local_simulation() else (
+        worker.get('ready') and worker.get('gateway') and worker.get('image_digest_pinned')
+    )
+    report['execution_ready'] = bool(report['identity_configured'] and report['database_connected'] and execution_ready)
     report['status'] = 'ready' if report['execution_ready'] else 'incomplete'
     return web.json_response(report, status=200 if report['execution_ready'] else 503,
                              headers={'Cache-Control': 'no-store'})
@@ -140,6 +148,30 @@ async def private_context(request: web.Request):
         raise web.HTTPServiceUnavailable(text='Platform identity is not configured') from None
     except ValueError:
         raise web.HTTPUnauthorized(text='Platform identity could not be verified') from None
+    return identity, await private_jobs(request)
+
+
+def local_browser_identity(request: web.Request) -> Identity:
+    transport = request.transport
+    peer = transport.get_extra_info('peername') if transport else None
+    listener = transport.get_extra_info('sockname') if transport else None
+    try:
+        loopback = peer and listener and all(ipaddress.ip_address(addr[0]).is_loopback for addr in (peer, listener))
+    except ValueError:
+        loopback = False
+    if not local_simulation() or not loopback:
+        raise web.HTTPUnauthorized(text='The local simulation must use loopback.')
+    # The dedicated local database has one workstation owner. Browser request
+    # data and forwarded headers never participate in its identity.
+    return Identity(owner_id('persona-lab:loopback', 'workstation'))
+
+
+async def local_browser_context(request: web.Request):
+    # The internal route has already authenticated the web service.
+    return local_browser_identity(request), await private_jobs(request)
+
+
+async def private_jobs(request: web.Request):
     if JOBS_KEY not in request.app:
         raise web.HTTPServiceUnavailable(text='Private job storage is not configured')
     store = request.app[JOBS_KEY]
@@ -147,7 +179,7 @@ async def private_context(request: web.Request):
         await store.probe()
     except Exception:
         raise web.HTTPServiceUnavailable(text='Private job storage is unavailable') from None
-    return identity, store
+    return store
 
 
 def private_response(value, *, status=200):
@@ -183,7 +215,7 @@ async def owned_job(request: web.Request):
         row = await store.get(identity.owner, request.match_info['job_id'])
     except (ValueError, TypeError):
         row = None
-    if row is None:
+    if row is None or row.get('scenario_id') == 'live':
         raise web.HTTPNotFound(text='Private job not found')
     return identity, store, row
 
@@ -216,6 +248,30 @@ async def recover_job(request: web.Request):
     if result is None:
         raise web.HTTPConflict(text='Only a held interrupted job can be recovered')
     return private_response(result, status=202)
+
+
+async def recover_live_job(request: web.Request):
+    if local_simulation():
+        if not authorized(request):
+            raise web.HTTPUnauthorized()
+        _, store = await local_browser_context(request)
+    else:
+        identity, store = await private_context(request)
+        if not listed_owner('LAB_OPERATOR_OWNERS_FILE', identity.owner):
+            raise web.HTTPForbidden(text='Recovery requires an approved operator')
+    try:
+        body = await request.json()
+    except (ValueError, TypeError):
+        body = None
+    if body != {'old_worker_stopped': True}:
+        raise web.HTTPBadRequest(text='Confirm the previous worker is stopped before native cleanup')
+    try:
+        recovered = await store.request_live_recovery(request.match_info['job_id'])
+    except (ValueError, TypeError):
+        recovered = None
+    if recovered is None:
+        raise web.HTTPConflict(text='Only a held interrupted browser run can be recovered')
+    return private_response(recovered, status=202)
 
 
 async def private_result(request: web.Request):
@@ -252,6 +308,8 @@ async def operator_observability(request: web.Request):
 
 
 def create_app(token: str | None = None) -> web.Application:
+    from learning_lab.hosted.live_http import register as register_live
+
     app = web.Application(client_max_size=65536)
     app[TOKEN_KEY] = token or service_token()
     app[GUIDE_KEY] = JourneyService()
@@ -265,11 +323,14 @@ def create_app(token: str | None = None) -> web.Application:
     app.router.add_get('/healthz', health)
     app.router.add_get('/readyz', ready)
     app.router.add_post('/internal/rpc', rpc)
+    register_live(app, token_key=TOKEN_KEY, guide_key=GUIDE_KEY,
+                  context=local_browser_context if local_simulation() else private_context)
     app.router.add_post('/v1/jobs', submit_job)
     app.router.add_get('/v1/jobs', list_jobs)
     app.router.add_get('/v1/jobs/{job_id}', get_job)
     app.router.add_post('/v1/jobs/{job_id}/cancel', cancel_job)
     app.router.add_post('/v1/jobs/{job_id}/recover', recover_job)
+    app.router.add_post('/v1/live/{job_id}/recover', recover_live_job)
     app.router.add_get('/v1/jobs/{job_id}/result', private_result)
     app.router.add_get('/v1/jobs/{job_id}/artifacts', private_result)
     app.router.add_get('/v1/jobs/{job_id}/artifacts/{artifact_id}', private_result)
@@ -287,6 +348,8 @@ def main():
     parser.add_argument('--host', default=os.getenv('LAB_BACKEND_HOST', '127.0.0.1'))
     parser.add_argument('--port', type=int, default=int(os.getenv('LAB_BACKEND_PORT', '8081')))
     args = parser.parse_args()
+    if local_simulation() and args.host not in {'127.0.0.1', '::1'}:
+        parser.error('Local simulation must bind to a loopback IP address')
     web.run_app(create_app(), host=args.host, port=args.port, access_log=None, shutdown_timeout=25)
 
 
