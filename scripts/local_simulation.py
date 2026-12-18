@@ -118,6 +118,9 @@ def serve(args, token_file, web_origin, backend_origin, processes, database):
         'LAB_ARTIFACT_DIR': str(STATE / 'runs'),
         'LAB_OTLP_TRACES_URL': '',
     }
+    revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True)
+    if revision.returncode == 0:
+        backend['LAB_SOURCE_REVISION'] = revision.stdout.strip()
     if args.postgres_dsn_file:
         backend['LAB_POSTGRES_DSN_FILE'] = str(args.postgres_dsn_file.expanduser().resolve(strict=True))
     else:
